@@ -43,12 +43,37 @@ Constats vérifiés sur le registry et la doc (15/12/2026) :
 | `@mui/lab` | **9.0.0-beta.11** | toujours en beta ; il ne reste que **Masonry** et **Timeline** |
 | `@mui/x-date-pickers` | **9.19.0** | peer `@mui/material: ^7.3.0 || ^9.0.0` (donc incompatible avec v5/v6) |
 | `@mui/system` / `@mui/icons-material` | 9.6.0 | à suivre |
+| `@mui/x-scheduler` | **9.0.0-beta.17** | Event Calendar **MIT** (vues, ressources, drag & drop, resize, thème) ; Premium pour récurrence, timeline, lazy loading |
 
 **Le blocage n'est pas la version de MUI mais `@mui/lab`** : notre code importe
 `@mui/lab/AdapterDateFns`, `@mui/lab/LocalizationProvider` et `@mui/lab/StaticDatePicker`,
 qui ont disparu (depuis v5 stable) au profit de `@mui/x-date-pickers` :
 `AdapterDateFns` + `LocalizationProvider` + **`DateCalendar`** (remplaçant de `StaticDatePicker`).
 Seul `Timeline*` reste dans le lab v9, en **beta** → décision : Timeline maison (aucune dépendance beta).
+
+### Paysage : MUI X Scheduler (impact produit)
+
+MUI X v9 livre désormais un **scheduler officiel** : `@mui/x-scheduler@9.0.0-beta.17`,
+Event Calendar **MIT** (jour/semaine/mois, ressources, drag & drop, resize, thème,
+localisation, timezones), et `@mui/x-scheduler-premium` pour la récurrence,
+la timeline ressource et le lazy loading.
+
+Conséquences assumées pour notre gamme MUI :
+
+- **Ne pas réécrire un clone** : on garde `react-mui-scheduler` comme scheduler
+  *léger et autonome* — 8 locales, 4 vues, aucune dépendance X/Premium,
+  quelques dizaines de ko, API v2 → v3 documentée. C'est la seule zone où MUI X
+  ne joue pas (il impose X et une licence pour la récurrence/timeline).
+- **Interop plutôt que concurrence** : ajouter un adaptateur de forme
+  d'événement (`fromXEvents` / `toXEvents`) dans `@rouftomb/core` pour faciliter
+  l'arrivée et le départ des utilisateurs de MUI X, + une page de comparaison
+  dans `apps/docs`.
+- **La gamme Tailwind est le vrai différenciant** : hors MUI (Radix/shadcn/
+  Tailwind v4), MUI X n'est pas une option ; c'est là que se concentre l'effort
+  produit (Phases 2-3).
+- **Veille** : si MUI X Scheduler stabilise son Event Calendar MIT, la gamme MUI
+  se positionne en « migration / léger / multilingue », pas en « plus de
+  fonctionnalités ».
 
 ### Ruptures v5 → v9 déjà localisées dans notre code
 
@@ -142,6 +167,8 @@ license-keygen → rouftom/license-keygen-next
 | UI gamme Tailwind | **Tailwind v4 CSS-first** + **Radix** + **CVA** + `clsx`/`tailwind-merge` | pattern de `@sarkiai/ui` (`org/amana/dev`) : tokens `@theme inline`, `cva`, `data-slot`, `cn()` |
 | UI gamme MUI | **MUI v9.6** + `@mui/x-date-pickers` **v9** + `@mui/icons-material` v9 | lab v9 réduit à Masonry/Timeline ; x-date-pickers v9 exige `@mui/material ^7.3 || ^9` |
 | Timeline (MUI) | composant maison | évite une dépendance à `@mui/lab@9.0.0-beta` |
+| Positionnement scheduler MUI | léger, 8 locales, 4 vues, sans MUI X ni Premium | MUI X Scheduler couvre déjà le besoin MUI « riche » ; notre valeur est le poids, le coût zéro et la migration |
+| Interop MUI X | adaptateur `fromXEvents`/`toXEvents` dans `@rouftomb/core` | évite l'enfermement, facilite l'adoption et la sortie |
 | Dates | **date-fns v4** | compatible x-date-pickers v9 (`^2.25 || ^3.2 || ^4`) et tree-shakable |
 | Calendrier picker (Tailwind) | **react-day-picker v10** | même composant que `Calendar.tsx` de sarkiai |
 | Drag & drop / resize | **@atlaskit/pragmatic-drag-and-drop** | framework-agnostique, accessible clavier |
@@ -248,7 +275,8 @@ Migration **v5 → v9 en une passe** (pas de v8 Material UI), par paquet, codemo
    - `browserslist` aligné v9 (Chrome 117, Safari 17).
 4. **TypeScript** : migration complète du scheduler (#12), `prop-types` supprimé, `forwardRef` conservé, types exportés ; fileuploader déjà TS.
 5. **Correctifs partagés** : `@rouftomb/core` fournit dates/locales/layout chevauchements → #5/#21 aussi côté MUI ; double-clic #10, clic cellule #20, SSR #17, locale custom #15.
-6. **Publications** : `react-mui-fileuploader@1.0.0` (dist propre, `exports`, props dépréciées supprimées), `react-mui-webcam@0.1.0` (nouveau), `react-mui-scheduler@3.0.0` + guide v2 → v3.
+6. **Interop MUI X** : adaptateur `fromXEvents`/`toXEvents` (`@rouftomb/core`) + page de comparaison dans `apps/docs` ; notre scheduler reste sans dépendance `@mui/x-*`.
+7. **Publications** : `react-mui-fileuploader@1.0.0` (dist propre, `exports`, props dépréciées supprimées), `react-mui-webcam@0.1.0` (nouveau), `react-mui-scheduler@3.0.0` + guide v2 → v3.
 
 **Sortie** : les 3 paquets tournent sous React 19 + MUI 9, démos Vite équivalentes, `npm ls` sans peer warnings.
 
@@ -311,6 +339,7 @@ Uploader : upload résumable, glisser-déposer entre listes, réordonnancement, 
 |---|---|---|
 | Disque à 98 % | bloquant | purge avant install, store unique bun |
 | `@mui/lab@9` encore en **beta** | moyen | ne conserver que ce qui est promu ; Timeline maison |
+| `@mui/x-scheduler` (MIT) concurrence la gamme MUI | moyen | positionnement « léger / multilingue / sans Premium », interop `toXEvents`, effort produit sur Tailwind |
 | Pas de v8 Material UI : saut v5 → v9 direct | moyen | codemods officiels + relecture, migration paquet par paquet |
 | `@mui/x-date-pickers@9` exige `@mui/material ^7.3 || ^9` | moyen | migration MUI et X ensemble, pas de demi-mesure |
 | Miroirs `git subtree` (historique aplati à l'import) | faible | monorepo = source ; pas de push sur `main` sans validation |
