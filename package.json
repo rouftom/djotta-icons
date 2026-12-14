@@ -1,0 +1,22 @@
+{
+  "name": "djotta-libs-oss",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Monorepo des libs React open source Djotta : gamme Tailwind (@rouftomb/*) et gamme MUI historique",
+  "license": "MIT",
+  "packageManager": "bun@1.4.2",
+  "engines": {
+    "node": ">=20",
+    "bun": ">=1.4.2"
+  },
+  "workspaces": [
+    "packages/mui/*",
+    "packages/tailwind/*"
+  ],
+  "scripts": {
+    "build": "echo \"Phase 0: scripts turbo à câbler\" && exit 1",
+    "typecheck": "echo \"Phase 0: scripts turbo à câbler\" && exit 1",
+    "lint": "echo \"Phase 0: scripts turbo à câbler\" && exit 1",
+    "test": "echo \"Phase 0: scripts turbo à câbler\" && exit 1"
+  }
+}

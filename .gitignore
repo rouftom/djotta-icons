@@ -1,0 +1,27 @@
+# dépendances
+node_modules/
+.pnp
+.pnp.js
+
+# builds
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+
+# tests
+coverage/
+playwright-report/
+test-results/
+
+# secrets & environnement (ne jamais committer de valeur)
+.env
+.env.*
+!.env.example
+
+# divers
+*.log
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
