@@ -44,6 +44,13 @@ complet depuis leurs dépôts d'origine (`rouftom/react-mui-scheduler`,
 traînait. `apps/demo-scheduler` provient de
 `rouftom/react-mui-scheduler-demo`.
 
+L'import a été fait par `git merge -s ours` + `git read-tree --prefix`, donc
+pour suivre un fichier à travers l'import il faut `-m` :
+
+```bash
+git log --follow -m -- packages/mui/scheduler/src/MonthModeView.jsx
+```
+
 ## Licence
 
 MIT — voir `LICENSE`.
