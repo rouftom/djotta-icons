@@ -15,13 +15,12 @@ import {
   Hidden,
   Typography,
   useMediaQuery,
-  TypographyProps, PaperProps,
+  TypographyProps, PaperProps, Stack,
 } from '@mui/material'
 import { useTheme, styled } from '@mui/material/styles'
 // eslint-disable-next-line
 // @ts-ignore
 import uploadImage from '../public/Files And Folder_Two Color_2.svg'
-import FileAttachment from './FileAttachment'
 import {
   ExtendedFileProps,
   FileActionProps,
@@ -30,6 +29,7 @@ import {
   ContextProps,
   FileUploadProps,
 } from "./index.types"
+import FileAttachment from './FileAttachment'
 
 const StyledContainer: React.FC<TypographyProps> = styled(Typography)(() => ({
   "&::-webkit-scrollbar": {
@@ -68,8 +68,8 @@ function FileUpload(props: FileUploadProps) {
     getBase64,
     imageSrcAlt,
     multiFile,
-    leftLabel,
-    rightLabel,
+    // leftLabel,
+    // rightLabel,
     buttonLabel,
     maxFileSize,
     bannerProps,
@@ -77,6 +77,7 @@ function FileUpload(props: FileUploadProps) {
     acceptedType,
     defaultFiles,
     onFilesChange,
+    disableDragDrop,
     maxUploadFiles = 0,
     containerProps,
     ContainerProps,
@@ -300,7 +301,7 @@ function FileUpload(props: FileUploadProps) {
     // @ts-ignore
   const handleDragEnter = useCallback<React.DragEventHandler<HTMLElement>>((event: DragEvent<HTMLElement>) => {
       event.preventDefault()
-      setAnimate(true)
+      if (!disableDragDrop) { setAnimate(true)  }
     }, [])
 
   /**
@@ -326,12 +327,14 @@ function FileUpload(props: FileUploadProps) {
       event.stopPropagation()
       event.preventDefault()
 
-      setAnimate(false)
+      if (!disableDragDrop) { 
+        setAnimate(false)
 
-      setAction({
-        event,
-        files: event.dataTransfer?.files,
-      })
+        setAction({
+          event,
+          files: event.dataTransfer?.files,
+        })
+       }
     }, [])
 
   /**
@@ -340,7 +343,7 @@ function FileUpload(props: FileUploadProps) {
    * @returns void
    */
   const handleDragLeave = useCallback((): void => {
-    setAnimate(false)
+    if (!disableDragDrop) { setAnimate(false) }
   }, [])
 
   /**
@@ -368,7 +371,7 @@ function FileUpload(props: FileUploadProps) {
   useEffect(() => {
     const dragDiv = filesCardRef.current
 
-    if (dragDiv && !dragDiv.ondrop && !disabled) {
+    if (dragDiv && !dragDiv.ondrop && !disabled && !disableDragDrop) {
       // eslint-disable-next-line
       // @ts-ignore
       dragDiv.ondrop = handleDrop
@@ -414,7 +417,7 @@ function FileUpload(props: FileUploadProps) {
   }, [files, action])
 
   const background: string = animate ?
-    theme.palette.secondary.light : theme.palette.primary.light
+    theme.palette.background.paper : theme.palette.background.default
 
   return (
     <>
@@ -446,81 +449,67 @@ function FileUpload(props: FileUploadProps) {
 
         <Paper
           elevation={0}
-          sx={{ p: 1, transition: 500, background }}
+          sx={{
+            p: 1,
+            transition: 500,
+            borderWidth: 2,
+            borderStyle: "dashed",
+            background
+        }}
           { ...bannerCompatibilityProps }
         >
-          <Grid
-            container
-            spacing={2}
-            alignItems="center"
-            justifyContent="center"
-          >
-            {showPlaceholderImage &&
-            <Grid
-              item
-              xs={12} sm={3} md={4}
-              sx={{ textAlign: 'center', mt: { xs: -3, sm: 2 } }}
-              {...PlaceholderGridProps}
-            >
-              <img
-                alt={imageSrcAlt}
-                src={imageSrc || uploadImage}
-                width={imageDimension.width}
-                height={imageDimension.height}
-              />
-            </Grid>}
-
-            <Grid
-              item
-              xs={12} sm md
-              sx={{
-                color: "#fff",
-                textAlign: 'center',
-                mt: { xs: showPlaceholderImage ? -4 : 0, sm: 2 }
-              }}
-              {...LabelsGridProps}
-            >
-              <Hidden smDown>
-                <Typography variant="h5">
-                  <b>{header}</b>
+          {showPlaceholderImage &&
+            <Stack direction="column" textAlign="center">
+              <Box sx={{textAlign: "center"}}>
+                <img
+                  alt={imageSrcAlt}
+                  src={imageSrc || uploadImage}
+                  width={imageDimension.width}
+                  height={imageDimension.height}
+                />
+              </Box>
+              <Box>
+                <Hidden smDown>
+                  <Typography variant="h5">
+                    <b>{header}</b>
+                  </Typography>
+                </Hidden>
+                <Hidden smUp>
+                  <Typography variant="h6">
+                    <b>{header}</b>
+                  </Typography>
+                </Hidden>
+                <Typography variant="caption">
+                  {/*leftLabel*/}
+                  <Button
+                    size="small"
+                    color="primary"
+                    variant="text"
+                    disabled={disabled}
+                    onClick={(): void => inputRef.current?.click()}
+                    sx={{
+                      m: .5,
+                      // color: theme.palette.grey["50"],
+                      // borderColor: theme.palette.grey["50"],
+                      '&:hover': {
+                        // borderColor: theme.palette.grey["50"]
+                      }
+                    }}
+                  >
+                    {buttonLabel}
+                  </Button>
+                  {/*rightLabel*/}
                 </Typography>
-              </Hidden>
-              <Hidden smUp>
-                <Typography variant="h6">
-                  <b>{header}</b>
-                </Typography>
-              </Hidden>
-              <Typography variant="caption">
-                {leftLabel}
-                <Button
-                  size="small"
-                  color="secondary"
-                  variant="outlined"
-                  disabled={disabled}
-                  onClick={(): void => inputRef.current?.click()}
-                  sx={{
-                    m: .5,
-                    color: theme.palette.grey["50"],
-                    borderColor: theme.palette.grey["50"],
-                    '&:hover': {
-                      borderColor: theme.palette.grey["50"]
-                    }
-                  }}
-                >
-                  {buttonLabel}
-                </Button>
-                {rightLabel}
-              </Typography>
-              <input
-                type="file"
-                ref={inputRef}
-                onChange={(event) => addFile(event)}
-                multiple={multiFile}
-                accept={acceptedType}
-                style={{ display: "none" }}
-              />
-            </Grid>
-          </Grid>
+                <input
+                  type="file"
+                  ref={inputRef}
+                  multiple={multiFile}
+                  accept={acceptedType}
+                  style={{ display: "none" }}
+                  onChange={(event) => addFile(event)}
+                />
+              </Box>
+            </Stack>}
         </Paper>
 
         {error &&
@@ -592,6 +581,7 @@ FileUpload.propTypes = {
   buttonLabel: PropTypes.string,
   multiFile: PropTypes.bool,
   disabled: PropTypes.bool,
+  disableDragDrop: PropTypes.bool,
   defaultFiles: PropTypes.array,
   maxFileSize: PropTypes.number,
   maxFilesContainerHeight: PropTypes.number,
@@ -622,11 +612,11 @@ FileUpload.defaultProps = {
   acceptedType: "*/*",
   defaultFiles: [],
   allowedExtensions: [],
-  title: "My awesome file uploader",
-  header: ">[Drag to drop]<",
+  title: "React Mui file uploader",
+  header: "Drag and drop your document here",
   leftLabel: "or",
   rightLabel: "to select files",
-  buttonLabel: "click here",
+  buttonLabel: "Choose a file",
   imageSrcAlt: "Placeholder image",
   maxFilesContainerHeight: 300,
   showPlaceholderImage: true,

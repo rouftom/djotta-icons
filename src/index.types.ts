@@ -61,6 +61,7 @@ export interface FileUploadProps extends PaperProps{
   header?: string
   onError?: (error: string) => void
   disabled?: boolean
+  disableDragDrop?: boolean
   imageSrc?: string
   getBase64?: boolean
   multiFile?: boolean

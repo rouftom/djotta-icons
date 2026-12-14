@@ -43,6 +43,7 @@
     "acceptance-tests",
     "jest",
     "src/setupTests.ts",
+    "src/react-app-env.in.ts",
     "**/rollup.config.js"
   ] // *** The files to not type check ***
 }

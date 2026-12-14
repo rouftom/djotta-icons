@@ -1,4 +1,4 @@
-import React, {  useRef } from 'react'
+import React, { useRef } from 'react'
 import PropTypes from 'prop-types'
 import { useTheme } from '@mui/material/styles'
 import { Typography, Avatar, IconButton, Box } from "@mui/material"
@@ -21,17 +21,25 @@ function FileAttachment(props: FileAttachmentProps) {
 
   const avatarRef = useRef<HTMLDivElement | null>(null)
 
-  let icon: React.ReactNode =
+  // eslint-disable-next-line react/display-name
+  let DefaultIcon: React.FC = () => (
     <InsertDriveFileOutlinedIcon color="primary" fontSize="large" />
+  )
 
   // Set icon for compressed files
   if (/\.(g?zip|tar|gz|rar)$/i.test(file.name)) {
-    icon = <ArchiveOutlinedIcon color="primary" fontSize="large" />
+    // eslint-disable-next-line react/display-name
+    DefaultIcon = () => (
+      <ArchiveOutlinedIcon color="primary" fontSize="large" />
+    )
   }
 
   // Set icon for media files
   if (/\.(mp.|midi|mkv|avi)$/i.test(file.name)) {
-    icon = <PlayCircleOutlineIcon color="primary" fontSize="large" />
+    // eslint-disable-next-line react/display-name
+    DefaultIcon = () => (
+      <PlayCircleOutlineIcon color="primary" fontSize="large" />
+    )
   }
 
   return (
@@ -60,7 +68,7 @@ function FileAttachment(props: FileAttachmentProps) {
               background: 'transparent'
             }}
           >
-            {icon}
+            <DefaultIcon />
           </Avatar>
           <Typography
             component="div"
@@ -71,10 +79,9 @@ function FileAttachment(props: FileAttachmentProps) {
             </Typography>
             <Typography variant="caption" noWrap>
               <React.Fragment>
-                <b
-                  // eslint-disable-next-line
-                  // @ts-ignore
-                >{size}</b> | <b>{file?.extension ? file.extension.toLowerCase() : ''}</b>
+                <b>{size}</b> | <b>
+                  {file?.extension ? file.extension.toLowerCase() : ''}
+                </b>
               </React.Fragment>
             </Typography>
           </Typography>

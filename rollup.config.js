@@ -1,7 +1,7 @@
 import babel from '@rollup/plugin-babel'
 import svg from 'rollup-plugin-svg'
 import styles from "rollup-plugin-styles"
-const autoprefixer = require('autoprefixer')
+import autoprefixer from 'autoprefixer'
 import typescript from '@rollup/plugin-typescript'
 
 // the entry point for the library
@@ -42,7 +42,7 @@ MODE.map((m) => {
       babel({
         exclude: 'node_modules/**',
         plugins: [
-          '@babel/transform-runtime', 
+          '@babel/transform-runtime',
           "@babel/plugin-proposal-optional-chaining"
         ],
         babelHelpers: 'runtime'
