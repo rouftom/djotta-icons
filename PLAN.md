@@ -1,43 +1,70 @@
 # Plan de reprise — djotta-libs-oss
 
-> État au 14/12/2026. Ce document est le plan de travail, pas un engagement de calendrier.
-> Décisions actées : monorepo bun unique, scope npm `@rouftomb/*`, gamme MUI conservée et maintenue.
+> État au 15/12/2026. Ce document est le plan de travail, pas un engagement de calendrier.
+> Décisions actées : monorepo bun unique, scope npm `@rouftomb/*`, gamme MUI conservée et maintenue,
+> cible **MUI v9** (et non v7), paquets reliés à leurs dépôts GitHub existants.
 
 ## 1. État des lieux (vérifié)
 
-### Ce qui a été déplacé
+### Ce qui est dans le monorepo
 
-| Projet | Emplacement dans le monorepo | Origine | Version npm publiée | Dernier push |
+| Paquet | Emplacement | Dépôt GitHub lié | Version npm publiée | Dernier push |
 |---|---|---|---|---|
-| react-mui-scheduler | `packages/mui/scheduler` | sous-module de `react-material-libs-app` | `2.0.4` (mai 2022) | 2024-05-30 |
-| react-mui-fileuploader | `packages/mui/fileuploader` | sous-module de `react-material-libs-app` | `0.5.2` (janv. 2023) | 2023 |
-| react-mui-webcam | `packages/mui/webcam` | `package.json` seul, aucun historique | jamais publié | — |
-| react-mui-scheduler-demo | `apps/demo-scheduler` | dépôt `rouftom/react-mui-scheduler-demo` | privé (CRA) | 2022-05-11 |
+| react-mui-scheduler | `packages/mui/scheduler` | `rouftom/react-mui-scheduler` | `2.0.4` (mai 2022) | 2024-05-30 |
+| react-mui-fileuploader | `packages/mui/fileuploader` | `rouftom/react-mui-fileuploader` | `0.5.2` (janv. 2023) | 2023 |
+| react-mui-webcam | `packages/mui/webcam` | *aucun dépôt (nom libre)* | jamais publié | — |
+| license-keygen-next | `packages/node/license-keygen-next` | `rouftom/license-keygen-next` | `0.2.2` | 2024-05-10 |
+| react-mui-scheduler-demo | `apps/demo-scheduler` | `rouftom/react-mui-scheduler-demo` | privé (CRA) | 2022-05-11 |
 
-Les deux libs étaient des **sous-modules** de l'app CRA `react-material-libs-app`. Elles en ont été extraites **sans perte** :
+Les deux libs MUI étaient des **sous-modules** de l'app CRA `react-material-libs-app`. Elles en ont été extraites **sans perte** :
 
 - clone complet depuis `.git/modules/src/<lib>` (296 / 237 objets, `git fsck` propre, aucun *alternate*) ;
-- les modifications non commitées ont été reportées à l'identique — `git diff | sha1sum` et `git status --short` étaient **identiques** avant import ;
-- `core.filemode=false` conservé (les fichiers viennent d'un montage qui met le bit exécutable partout) ;
+- `git diff | sha1sum` et `git status --short` **identiques** avant import ;
+- `core.filemode=false` conservé (montage qui met le bit exécutable partout) ;
 - `node_modules/` (2023, inutilisable) **non** recopié ;
-- historique importé dans le monorepo avec `git merge -s ours` + `git read-tree --prefix`, donc `git log -- <fichier>` fonctionne toujours.
+- historique importé par `git merge -s ours` + `git read-tree --prefix` : `git log --follow -m` remonte bien aux commits d'origine.
+
+`license-keygen-next` a été importé depuis son dépôt GitHub `main`, qui est **exactement** la version publiée `0.2.2` (vérifié : `npm view license-keygen-next version` → `0.2.2`). Le `.tarball` local `license-keygen-next-0.2.0.tgz` (juil. 2023) est donc périmé — ignoré. `.idea/`, `.npmrc` (vide), `.travis.yml` et `package-lock.json` retirés de l'arbre.
 
 ### Travail non commité récupéré
 
-Ce WIP a été commité sur des branches dans les dépôts d'origine, puis importé :
+Commité sur branches dans les dépôts d'origine, puis importé :
 
-- **scheduler** — `feat/wip-month-view` (`f0ddc9c`) : refonte `MonthModeView` (+230 lignes), `Scheduler.jsx` (+120), `Toolbar`, `ToolbarSeachBar`, locales, nettoyage `package.json` (retrait `@mui/styles`), suppression de `package-lock.json`, README corrigé (`maxHeigh` → `maxHeight`).
+- **scheduler** — `feat/wip-month-view` (`f0ddc9c`) : refonte `MonthModeView` (+230 lignes), `Scheduler.jsx` (+120), `Toolbar`, `ToolbarSeachBar`, locales, nettoyage `package.json` (retrait `@mui/styles`), `package-lock.json` supprimé, README corrigé.
 - **fileuploader** — `fix/wip-uploader-refactor` (`e06135c`) : `FileUpload.tsx` réécrit (−166/+166), `FileAttachment`, `index.types.ts`, `dist/` sorti du suivi git.
 
-### Dette technique constatée
+### Cible MUI : **v9**, pas v7
 
-- **Stack figée en 2022** : MUI v5, `@mui/lab` (alpha), `@mui/styles` (déprécié), React 18, Rollup 3 + Babel + `prop-types`, JSX non typé pour le scheduler, TS 4.9.
-- **`@mui/lab` est le point de rupture** : `StaticDatePicker`, `AdapterDateFns` (import racine) et `Timeline*` ont disparu de MUI ≥ 6 → la lib ne compile plus avec un MUI à jour.
-- **i18n global** : `i18next` + `react-i18next` en singleton, écrit `localStorage` **pendant le rendu** → casse en SSR (issue #17) et impose une configuration i18n à l'utilisateur.
-- **Aucun test** dans les deux libs, lint non exécutable (`.eslintrc.js` sans dépendances).
-- **Packaging** : `main`/`module` inversés sur fileuploader (`module` → UMD), pas d'`exports` complet, pas de `types` sur le scheduler, `sideEffects:false` alors que le paquet importe `@mui/material`.
-- **webcam** : coquille vide ; le code réel de la démo (`src/ui/webcam/*`) est conservé dans `packages/mui/webcam/reference/`.
-- **webcam** n'existe ni sur GitHub ni sur npm : nom libre.
+Constats vérifiés sur le registry et la doc (15/12/2026) :
+
+| Paquet | Version | Remarque |
+|---|---|---|
+| `@mui/material` | **9.6.0** | v9 stable ; il n'y a **pas eu de v8** Material UI (le guide de migration est « v7 → v9 ») |
+| `@mui/lab` | **9.0.0-beta.11** | toujours en beta ; il ne reste que **Masonry** et **Timeline** |
+| `@mui/x-date-pickers` | **9.19.0** | peer `@mui/material: ^7.3.0 || ^9.0.0` (donc incompatible avec v5/v6) |
+| `@mui/system` / `@mui/icons-material` | 9.6.0 | à suivre |
+
+**Le blocage n'est pas la version de MUI mais `@mui/lab`** : notre code importe
+`@mui/lab/AdapterDateFns`, `@mui/lab/LocalizationProvider` et `@mui/lab/StaticDatePicker`,
+qui ont disparu (depuis v5 stable) au profit de `@mui/x-date-pickers` :
+`AdapterDateFns` + `LocalizationProvider` + **`DateCalendar`** (remplaçant de `StaticDatePicker`).
+Seul `Timeline*` reste dans le lab v9, en **beta** → décision : Timeline maison (aucune dépendance beta).
+
+### Ruptures v5 → v9 déjà localisées dans notre code
+
+| Rupture | Introduite | Occurrences |
+|---|---|---|
+| `Hidden` supprimé | v6 | `scheduler/src/Toolbar.jsx` (3 blocs), `fileuploader/src/FileUpload.tsx` (2 blocs) |
+| `Grid` v1 (`item xs/sm/md`) supprimé, API v2 `size={{...}}` | v7 (GridLegacy), **v9 supprime GridLegacy** | `scheduler/src/Toolbar.jsx:160,231,298` |
+| `PlayCircleOutline` retiré (23 icônes `*Outline`) | **v9** | `scheduler/src/EventItem.jsx`, `fileuploader/src/FileUpload.tsx` |
+| `@mui/lab` DatePicker/adapters supprimés | v5 | `scheduler/src/Toolbar.jsx:5,12,13` |
+| `@mui/styles` (`makeStyles`/`withStyles`) retiré | v6 | déjà nettoyé par le WIP scheduler |
+| `PaperProps` / `TransitionComponent` / `components` / `componentsProps` retirés | **v9** | API publique du scheduler (`AlertProps`, `PaperProps`, `slots`) |
+| `disableEscapeKeyDown` retiré (Dialog/Modal) | **v9** | à surveiller dans les dialogues |
+| `renderTags` → `renderValue`, `getTagProps` → `getItemProps` | **v9** | non utilisé aujourd'hui, mais l'`Autocomplete` de la toolbar y touche |
+| `MenuItem`/`Tab` hors conteneur : erreur | **v9** | vérifier `TaskMenu` de la démo |
+| Cibles navigateurs : Chrome 117, Safari 17 | **v9** | à refléter dans les `browserslist` / `engines` |
+| Détection jsdom/happy-dom modifiée | **v9** | impacte les futurs tests |
 
 ### Backlog réel (issues ouvertes)
 
@@ -47,8 +74,8 @@ Ce WIP a été commité sur des branches dans les dépôts d'origine, puis impor
 
 ### Environnement
 
-- `bun 1.4.2`, `node 26.5`, `git 2.53`, `gh` authentifié (`rouftomb`), npm authentifié **`rouftomb`** → scope `@rouftomb/*` publiable immédiatement.
-- `/home` à **98 % (8,7 Go libres)**. Un workspace MUI + Vite + Tailwind pèse 1 à 2 Go : purger avant `bun install` (`bun pm cache rm`, anciens `node_modules`, `Libs/svg-world-maps-main.zip` 5,7 Mo).
+- `bun 1.4.2`, `node 26.5`, `git 2.53`, `gh` et npm authentifiés (`rouftomb`) → scope `@rouftomb/*` publiable immédiatement.
+- `/home` à **98 % (8,7 Go libres)** avant purge ; à surveiller, le workspace complet (MUI v9 + Vite + Playwright) pèse 1,5–2 Go.
 
 ---
 
@@ -56,19 +83,22 @@ Ce WIP a été commité sur des branches dans les dépôts d'origine, puis impor
 
 ```
 djotta-libs-oss/
-├── package.json                # bun workspaces (packages/mui/*, packages/tailwind/*)
+├── package.json                # bun workspaces (packages/mui/*, packages/node/*, packages/tailwind/*)
 ├── bunfig.toml
 ├── tsconfig.base.json
-├── turbo.json                  # caching build/test/lint
+├── turbo.json
 ├── .changeset/
 ├── .github/workflows/          # ci.yml + release.yml (changesets + OIDC)
+├── scripts/mirror-packages.sh  # push par paquet vers les dépôts GitHub existants
 ├── packages/
 │   ├── mui/
-│   │   ├── scheduler/          react-mui-scheduler      (maintenu, MUI v7, TS)
-│   │   ├── fileuploader/       react-mui-fileuploader   (maintenu, MUI v7, TS)
-│   │   └── webcam/             react-mui-webcam         (à créer)
+│   │   ├── scheduler/          react-mui-scheduler      (MUI v9, TS)
+│   │   ├── fileuploader/       react-mui-fileuploader   (MUI v9, TS)
+│   │   └── webcam/             react-mui-webcam         (à créer, MUI v9)
+│   ├── node/
+│   │   └── license-keygen-next/ license-keygen-next     (0.2.2, à moderniser)
 │   └── tailwind/
-│       ├── core/               @rouftomb/core           (tokens, cn, hooks, dates, locales)
+│       ├── core/               @rouftomb/core
 │       ├── scheduler/          @rouftomb/scheduler      (principal)
 │       ├── file-uploader/      @rouftomb/file-uploader  (principal)
 │       └── webcam/             @rouftomb/webcam         (principal)
@@ -76,10 +106,29 @@ djotta-libs-oss/
     ├── demo-scheduler/         démo (CRA → Vite 7 en Phase 2)
     ├── demo-file-uploader/     à créer (Vite 7)
     ├── demo-webcam/            à créer (Vite 7)
-    └── docs/                   VitePress (guides, API, migration)
+    └── docs/                   VitePress
 ```
 
-`apps/*` ne sont **pas** dans `workspaces` pour l'instant : tant que `demo-scheduler` est en CRA, il ferait entrer `react-scripts` dans l'installation. Ils seront ajoutés avec la migration Vite.
+`apps/*` restent hors `workspaces` tant que `demo-scheduler` est en CRA (sinon `react-scripts` entre dans l'installation). Ajout avec la migration Vite.
+
+### Dépôts GitHub : source unique, miroirs
+
+Trois dépôts existent et restent la **vitrine publique** des paquets MUI/node :
+
+```
+origin                              → rouftom/djotta-libs-oss        (à créer)
+scheduler    → rouftom/react-mui-scheduler
+fileuploader → rouftom/react-mui-fileuploader
+license-keygen → rouftom/license-keygen-next
+```
+
+- Le **monorepo est la source de vérité** (un seul historique, un seul CI).
+- Chaque `package.json` conserve `repository` → son dépôt historique : c'est ce que npm affiche et ce que les utilisateurs consultent.
+- `scripts/mirror-packages.sh` fait `git subtree split -P <paquet>` puis pousse sur une branche `monorepo` des trois dépôts. **Aucun push sur `main`** de ces dépôts sans validation explicite (ce serait une réécriture d'historique).
+- Les `README` des dépôts miroirs reçoivent un bandeau « source de développement : `rouftom/djotta-libs-oss` ».
+- Limite assumée : `git subtree split` aplatit l'historique au point d'import (1 commit pour scheduler) — l'historique complet des dépôts d'origine est déjà dans le monorepo, donc rien n'est perdu ; les miroirs servent à la consultation et à npm.
+
+> Alternative si tu préfères que les dépôts historiques restent la source : le monorepo devient un agrégateur de sous-modules (ce qu'on vient de quitter) — non recommandé.
 
 ---
 
@@ -87,26 +136,34 @@ djotta-libs-oss/
 
 | Sujet | Choix | Justification |
 |---|---|---|
-| Gestionnaire de paquets | **bun 1.4** (`bun install`, `bun test`, `bunx`) | déjà utilisé sur sarkiai-enterprise, install ~5× plus rapide, `bun test` intégré |
-| Build libs | **tsdown** (rolldown/oxc) — repli **tsup** | ESM + CJS + `.d.ts` en une commande, plus de Babel ni de config Rollup à maintenir |
-| Bundle démos | **Vite 7** + plugin React | remplace CRA/webpack, HMR immédiat |
-| UI gamme Tailwind | **Tailwind v4 CSS-first** + primitives **Radix** + **CVA** + `clsx`/`tailwind-merge` | exactement le pattern de `@sarkiai/ui` (`org/amana/dev`) : tokens `@theme inline`, variantes `cva`, `data-slot`, `cn()` |
-| UI gamme MUI | **MUI v7** + `@mui/x-date-pickers` v8 | `@mui/lab` supprimé, `@mui/styles` retiré |
-| Dates | **date-fns v4** (imports de locale par sous-chemin) | déjà en place, tree-shakable, aucun adapter MUI requis côté Tailwind |
-| Calendrier picker | **react-day-picker v10** | même composant que `packages/ui/src/components/Calendar.tsx` de sarkiai → cohérence visuelle |
-| Drag & drop / resize | **@atlaskit/pragmatic-drag-and-drop** | framework-agnostique, accessible clavier, maintenu |
-| i18n | dictionnaires JSON internes + prop `locale` + `messages` | supprime `i18next` (singleton + `localStorage` au render), corrige #17 |
-| Tests unitaires | **bun test** + `@testing-library/react` + `happy-dom` | aligné sur sarkiai, zéro config |
-| Tests visuels/E2E | **Playwright** sur `apps/demo-*` | 4 vues × clair/sombre × fr/ar (RTL) |
-| Packaging | `publint` + `@arethetypeswrong/cli` + `size-limit` | attrape les `exports` cassés avant publication |
-| Release | **changesets** + npm **trusted publishing (OIDC)** | pas de `NPM_TOKEN` en secret, provenance signée |
-| Lint/format | **ESLint 9 flat** + `typescript-eslint` + Prettier 3 | une seule config à la racine |
-| CI | GitHub Actions, matrix node 20/22, `bun install --frozen-lockfile` | build + test + attw + publint sur chaque PR |
+| Gestionnaire de paquets | **bun 1.4** | déjà utilisé sur sarkiai-enterprise, install ~5× plus rapide, `bun test` intégré |
+| Build libs | **tsdown** (rolldown/oxc), repli **tsup** | ESM + CJS + `.d.ts` en une commande, plus de Babel ni de Rollup à maintenir |
+| Bundle démos | **Vite 7** + plugin React | remplace CRA/webpack |
+| UI gamme Tailwind | **Tailwind v4 CSS-first** + **Radix** + **CVA** + `clsx`/`tailwind-merge` | pattern de `@sarkiai/ui` (`org/amana/dev`) : tokens `@theme inline`, `cva`, `data-slot`, `cn()` |
+| UI gamme MUI | **MUI v9.6** + `@mui/x-date-pickers` **v9** + `@mui/icons-material` v9 | lab v9 réduit à Masonry/Timeline ; x-date-pickers v9 exige `@mui/material ^7.3 || ^9` |
+| Timeline (MUI) | composant maison | évite une dépendance à `@mui/lab@9.0.0-beta` |
+| Dates | **date-fns v4** | compatible x-date-pickers v9 (`^2.25 || ^3.2 || ^4`) et tree-shakable |
+| Calendrier picker (Tailwind) | **react-day-picker v10** | même composant que `Calendar.tsx` de sarkiai |
+| Drag & drop / resize | **@atlaskit/pragmatic-drag-and-drop** | framework-agnostique, accessible clavier |
+| i18n | dictionnaires JSON internes + props `locale`/`messages` | supprime `i18next` (singleton + `localStorage` au render) → #17 |
+| Tests unitaires | **bun test** + `@testing-library/react` + `happy-dom` | aligné sur sarkiai ; noter le changement v9 de détection jsdom/happy-dom |
+| Tests visuels/E2E | **Playwright** | 4 vues × clair/sombre × fr/ar (RTL) |
+| Packaging | `publint` + `attw` + `size-limit` | `files` à corriger aussi sur `license-keygen-next` (le tarball 0.2.2 embarque `.idea/`, `test/`, `test.js`) |
+| Release | **changesets** + npm **trusted publishing (OIDC)** | pas de `NPM_TOKEN`, provenance signée |
+| Lint/format | **ESLint 9 flat** + `typescript-eslint` + Prettier 3 | `license-keygen-next` est encore sur ESLint 6/standard 14 |
+| CI | GitHub Actions, node 20/22, `bun install --frozen-lockfile` | build + test + attw + publint par PR |
+
+### `license-keygen-next` : état et cible
+
+Version 0.2.2, ~600 lignes de CommonJS, **zéro test exécutable utile** (mocha 8 + chai 4), dépendances
+`md5`, `moment`, `uid-safe`, ESLint 6. Cible : TypeScript + ESM/CJS, `node:crypto` (md5 → `createHash('md5')`,
+`uid-safe` → `randomBytes`), `moment` → `date-fns`/`Date` natif (ou `Temporal` plus tard), signatures typées,
+tests `bun test`, `files: ["dist"]`, mêmes exports publics pour ne pas casser les 4 projets qui l'utilisent.
 
 ### Contrat de styling de la gamme Tailwind
 
-1. **Source (recommandé)** : `@import "@rouftomb/scheduler/styles.css";` + `@source "../node_modules/@rouftomb/scheduler/dist";` — les tokens (`--color-scheduler-*`) sont surchargeables par le thème du projet.
-2. **Précompilé** : `@rouftomb/scheduler/styles.compiled.css` (Tailwind compilé, scope `.rts-root`) pour les projets sans Tailwind.
+1. **Source (recommandé)** : `@import "@rouftomb/scheduler/styles.css";` + `@source "../node_modules/@rouftomb/scheduler/dist";` — tokens (`--color-scheduler-*`) surchargeables.
+2. **Précompilé** : `@rouftomb/scheduler/styles.compiled.css` (scope `.rts-root`) pour les projets sans Tailwind.
 
 ### API de la nouvelle gamme (esquisse)
 
@@ -115,7 +172,7 @@ djotta-libs-oss/
   events={events}                       // start/end ISO|Date, allDay, color, groupLabel
   defaultView="month"                   // day | week | month | timeline | agenda
   views={['day','week','month','timeline']}
-  date={date} onDateChange={fn}         // contrôlé / non contrôlé
+  date={date} onDateChange={fn}
   locale="fr" timeZone="Africa/Douala"
   startWeekOn="mon"
   onEventClick onCellClick onRangeSelect
@@ -125,7 +182,7 @@ djotta-libs-oss/
 />
 ```
 
-Pas de compatibilité MUI dans cette gamme (`options.transitionMode`, `PaperProps`, `alertProps` disparaissent) : un guide de migration est fourni (`apps/docs/migration-mui-to-tailwind.md`).
+Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/docs/migration-mui-to-tailwind.md`).
 
 ---
 
@@ -133,75 +190,93 @@ Pas de compatibilité MUI dans cette gamme (`options.transitionMode`, `PaperProp
 
 ### Phase 0 — Atterrissage (0,5 j)
 
-- [x] Committer le WIP des deux libs sur branches et importer l'historique dans le monorepo.
-- [x] `git init` du monorepo, `README`, `LICENSE`, `PLAN.md`, `.gitignore`.
-- [x] `package.json` racine (workspaces `packages/mui/*`, `packages/tailwind/*`).
-- [ ] Supprimer les emplacements d'origine (`react-material-libs-app/src/react-mui-*` + `.git/modules/src/react-mui-*`) et les entrées `.gitmodules` / `workspaces` correspondantes.
-- [ ] `bunfig.toml`, `tsconfig.base.json`, ESLint flat + Prettier, `turbo.json`.
-- [ ] `bun install --frozen-lockfile` passe (committer `bun.lock`).
-- [ ] `bun run typecheck` / `build` sur les paquets MUI.
-- [ ] Nettoyage disque — viser ≥ 15 Go libres.
+- [x] Sortir les sous-modules, committer le WIP, importer les 4 historiques.
+- [x] Importer `license-keygen-next@0.2.2` (dépôt `main` = version npm).
+- [x] `package.json` racine, `README`, `LICENSE`, `PLAN.md`, `.gitignore`, remotes des 3 dépôts.
+- [ ] Purger le disque (≥ 15 Go libres) avant la première installation.
+- [ ] `bunfig.toml`, `tsconfig.base.json`, ESLint flat + Prettier, `turbo.json`, `scripts/mirror-packages.sh`.
+- [ ] `bun install` + `bun.lock` commité ; `bun run typecheck`/`build` sur les paquets MUI et node.
+- [ ] CI minimale verte (install + lint + typecheck), `gh repo create rouftom/djotta-libs-oss`.
 
-**Sortie** : workspace qui installe, build et typecheck, CI verte sur `main`.
+**Sortie** : workspace qui installe, lint, typecheck et build ; CI verte sur `main`.
 
 ### Phase 1 — Socle & chaîne de publication (1 j)
 
-- [ ] `packages/tailwind/core` : `cn()`, tokens CSS (`@theme inline`), `useControllableState`, `useMediaQuery`, `useIsomorphicLayoutEffect`, helpers de dates + registre de locales (ar, de, en, es, fr, ja, ko, zh — repris des `locales/*.json` existants).
-- [ ] Gabarit `tsdown` : ESM + CJS + `.d.ts`, `exports` complet, `sideEffects: ["**/*.css"]`, `files: ["dist"]`.
+- [ ] `packages/tailwind/core` : `cn()`, tokens CSS, `useControllableState`, `useMediaQuery`, `useIsomorphicLayoutEffect`, helpers de dates + registre de locales (ar, de, en, es, fr, ja, ko, zh).
+- [ ] Gabarit `tsdown` : ESM + CJS + `.d.ts`, `exports` complet, `sideEffects`, `files`, `publishConfig.access`.
 - [ ] `publint` + `attw` + `size-limit` dans `bun run check`.
-- [ ] Changesets + `release.yml` (OIDC) ; `npm publish --dry-run` des 4 paquets.
-- [ ] Publication d'un `0.0.1-alpha.0` de `@rouftomb/core` (preuve de bout en bout).
+- [ ] Changesets + `release.yml` (OIDC) ; `npm publish --dry-run` des paquets.
+- [ ] Publication d'un `0.0.1-alpha.0` de `@rouftomb/core`.
 
-**Sortie** : un paquet installable depuis le registry, `attw`/`publint` verts, provenance visible sur npm.
+**Sortie** : paquet installable depuis le registry, `attw`/`publint` verts, provenance npm.
 
 ### Phase 2 — Scheduler Tailwind (5 à 7 j) — le gros morceau
 
-1. **Modèle de données** : `EventInput` (start/end réels, `allDay`, `color`, `groupLabel`, `user`, `meta`), normalisation, tri, **layout des chevauchements** (algorithme colonnes) → #5, #21.
-2. **4 vues** : Month, Week, Day, Timeline (+ `agenda`), réécrites en Tailwind/CSS Grid, sans `Table` MUI ; `min/maxWidth` deviennent des contraintes responsives.
-3. **Toolbar** : navigation, sélecteur de vue, `Popover` + `react-day-picker` (remplace `StaticDatePicker`), recherche débouncée avec résultats clavier, menu d'options, slots custom → #11, #19, #24.
-4. **i18n** : `locale` + `messages`, RTL (`dir="rtl"`) pour `ar`, formats `Intl` ; plus de `localStorage` → #17, #15.
-5. **Interaction** : clic cellule → #20 ; clic/double-clic événement → #10 ; sélection de plage, drag-move, resize, suppression clavier, dialogue d'édition Radix.
-6. **A11y** : grille ARIA, roving tabindex, flèches/PageUp/PageDown, focus visible, `aria-live` ; `axe` dans les tests.
-7. **Démo Vite** : `apps/demo-scheduler` migre la démo existante (sélecteurs mode/locale/thème, jeu d'événements « médical ») + playground de props.
-8. **Compat API** : `legacyStyle` disparaît, `options.transitionMode` → prop `transition="fade|zoom|none"`.
+1. **Modèle** : `EventInput` (start/end réels, `allDay`, `color`, `groupLabel`, `user`, `meta`), tri, **layout des chevauchements** → #5, #21.
+2. **4 vues** : Month, Week, Day, Timeline (+ `agenda`), Tailwind/CSS Grid, sans `Table` MUI.
+3. **Toolbar** : navigation, sélecteur de vue, `Popover` + `react-day-picker`, recherche débouncée, menu d'options, slots → #11, #19, #24.
+4. **i18n** : `locale` + `messages`, RTL (`ar`), formats `Intl`, plus de `localStorage` → #17, #15.
+5. **Interaction** : clic cellule #20, clic/double-clic événement #10, sélection de plage, drag-move, resize, suppression clavier, dialogue Radix.
+6. **A11y** : grille ARIA, roving tabindex, flèches/PageUp/PageDown, `aria-live`, `axe`.
+7. **Démo Vite** : `apps/demo-scheduler` migre la démo existante + playground de props.
+8. **Compat API** : `legacyStyle` disparaît, `options.transitionMode` → `transition="fade|zoom|none"`.
 
-**Sortie** : tableau de correspondance ancien prop → nouveau prop, démo déployée (GitHub Pages), `0.1.0` publiée.
+**Sortie** : tableau ancien prop → nouveau prop, démo déployée, `0.1.0` publiée.
 
 ### Phase 3 — File uploader & webcam Tailwind (3 à 4 j)
 
-**File uploader** : dropzone (dnd natif + `paste`), validation centralisée (MIME, `allowedExtensions` **avec parsing correct** → #32/#33/#25, taille, dimensions, `maxUploadFiles` → #24, doublons), `accept`/`multiple`/`capture`, liste triable, aperçus image, progression **par fichier** via adaptateur (`onUpload`, `uploadFile`, `abort`, retry), erreurs traduisibles → #19, `defaultFiles` resynchronisé → #31, API headless (`useFileUpload`) + preset stylé, identité par `id` et non par index → #26.
+**File uploader** : dropzone (dnd + `paste`), validation centralisée (MIME, `allowedExtensions` avec parsing correct → #32/#33/#25, taille, dimensions, `maxUploadFiles` → #24, doublons), `accept`/`multiple`/`capture`, liste triable, aperçus, progression **par fichier** via adaptateur (`onUpload`, `uploadFile`, `abort`, retry), erreurs traduisibles → #19, `defaultFiles` resynchronisé → #31, API headless (`useFileUpload`) + preset stylé, identité par `id` → #26.
 
-**Webcam** : `useWebcam` (devices, bascule caméra, contraintes, états permission/erreur, cleanup strict), `<Webcam>` (miroir, overlays, `aspect-ratio`), capture photo → `Blob` (canvas `toBlob`), enregistrement `MediaRecorder` (webm/mp4, timer, taille), galerie, téléchargement/partage, vumètre audio, cas Safari/iOS documentés. Référence : `packages/mui/webcam/reference/*`.
+**Webcam** : `useWebcam` (devices, bascule caméra, contraintes, états permission/erreur, cleanup), `<Webcam>` (miroir, overlays, `aspect-ratio`), capture photo → `Blob`, `MediaRecorder` (webm/mp4, timer, taille), galerie, téléchargement/partage, vumètre, cas Safari/iOS. Référence : `packages/mui/webcam/reference/*`.
 
-**Sortie** : 3 démos Vite, `0.1.0` publiées, compatibilité navigateurs documentée.
+**Sortie** : 3 démos Vite, `0.1.0` publiées, matrice navigateurs documentée.
 
-### Phase 4 — Gammes MUI maintenues (2 à 3 j)
+### Phase 4 — Gamme MUI en v9 (3 à 4 j)
 
-- [ ] MUI v5 → **v7** ; `@mui/lab` → `@mui/x-date-pickers` v8 (`StaticDatePicker` → `DateCalendar`, `AdapterDateFns` → `AdapterDateFnsV3/V4`) ; `@mui/styles` supprimé ; `Timeline*` remplacé par un composant maison.
-- [ ] Scheduler : migration **TypeScript** complète (#12), `prop-types` supprimé, `forwardRef` conservé (React 18), `peerDependencies` `react >=18 <20`.
-- [ ] Socle partagé : `@rouftomb/core` fournit dates/locales/layout des chevauchements → #5/#21 corrigés aussi côté MUI.
-- [ ] Mêmes correctifs reportés (double-clic, clic cellule, SSR, locale custom).
-- [ ] Fileuploader `1.0.0` (breaking : `dist` propre, `exports` corrects, `bannerProps`/`containerProps`/`placeholderImageDimension` supprimés), `react-mui-webcam` créé et publié en `0.1.0`.
-- [ ] `react-mui-scheduler@3.0.0` + guide de migration v2 → v3.
+Migration **v5 → v9 en une passe** (pas de v8 Material UI), par paquet, codemods officiels à chaque étape.
 
-**Sortie** : les 3 paquets MUI tournent sous React 19 + MUI 7, démos Vite équivalentes.
+1. **Dépendances** : `@mui/material@^9.6`, `@mui/icons-material@^9`, `@mui/system@^9`, `@mui/x-date-pickers@^9`, `@emotion/*@^11.13`, React 18/19 en peer. `@mui/lab` **supprimé** (Timeline maison).
+2. **Codemods** : `npx @mui/codemod@latest deprecations/*` (alert-props, dialog-props, grid-props, button-classes…) puis relecture manuelle ; `preset-safe` pour la base.
+3. **Ruptures ciblées** :
+   - `Hidden` → `useMediaQuery` / `sx={{ display: { xs, sm, md } }}` (Toolbar ×3, FileUpload ×2) ;
+   - `Grid item xs` → `<Grid size={{ xs, sm, md }}>` (Toolbar ×3), pas de `direction="column"` ;
+   - `PlayCircleOutline` → `PlayCircleOutlineOutlined` (EventItem, FileUpload) ;
+   - `@mui/lab/StaticDatePicker` + `AdapterDateFns` → `@mui/x-date-pickers` `DateCalendar` + `AdapterDateFns` v9 ;
+   - `@mui/lab/Timeline*` → `Timeline` maison (plus de dépendance beta) ;
+   - API publique : `AlertProps`/`PaperProps`/`components`/`componentsProps` → `slots`/`slotProps`/`sx` ;
+   - `disableEscapeKeyDown` → vérification du `reason` dans `onClose` ;
+   - `browserslist` aligné v9 (Chrome 117, Safari 17).
+4. **TypeScript** : migration complète du scheduler (#12), `prop-types` supprimé, `forwardRef` conservé, types exportés ; fileuploader déjà TS.
+5. **Correctifs partagés** : `@rouftomb/core` fournit dates/locales/layout chevauchements → #5/#21 aussi côté MUI ; double-clic #10, clic cellule #20, SSR #17, locale custom #15.
+6. **Publications** : `react-mui-fileuploader@1.0.0` (dist propre, `exports`, props dépréciées supprimées), `react-mui-webcam@0.1.0` (nouveau), `react-mui-scheduler@3.0.0` + guide v2 → v3.
 
-### Phase 5 — Fonctionnalités nouvelles (en continu, priorisées par les issues)
+**Sortie** : les 3 paquets tournent sous React 19 + MUI 9, démos Vite équivalentes, `npm ls` sans peer warnings.
 
-Scheduler : récurrence (RRULE, paquet optionnel `@rouftomb/scheduler-rrule`), vue ressources, `allDay` multi-jours, fuseaux horaires (`Intl`), export ICS, mini-calendrier, thèmes prédéfinis, preset « médical » issu de la démo.
+### Phase 5 — `license-keygen-next` (1 j)
 
-Uploader : upload résumable par morceaux, glisser-déposer entre listes, réordonnancement, compression client optionnelle, capture webcam → upload direct (croisement avec `@rouftomb/webcam`).
+- [ ] TypeScript + ESM/CJS (tsdown), `node:crypto` à la place de `md5`/`uid-safe`, `moment` retiré.
+- [ ] API publique inchangée (`createLicense`, `validateLicense`, `License`, erreurs) + types générés.
+- [ ] `bun test` : couverture des cas licence valide/expirée/malformée/signature altérée.
+- [ ] `files: ["dist"]`, `exports` complet, `attw`/`publint` verts.
+- [ ] `0.3.0` publié (breaking interne seulement), README + exemples.
 
-### Phase 6 — Qualité, docs, release (2 à 3 j)
+**Sortie** : paquet Node moderne, zéro dépendance runtime (hors optionnelle), publié.
 
-- [ ] Couverture ≥ 80 % sur `core` et `scheduler` (vues, layout, i18n, clavier).
-- [ ] Playwright : 4 vues × clair/sombre × fr/ar (RTL) + drag/resize.
-- [ ] `size-limit` : budget par paquet (`scheduler` ≤ 40 ko gzip hors React/date-fns), suivi en CI.
-- [ ] `apps/docs` : installation, props, slots, theming, migration MUI → Tailwind, changelog.
-- [ ] README/GIF à jour, sujets GitHub, keywords npm, badges (CI, npm, bundle).
-- [ ] Pas de `npm deprecate` des anciennes versions : la gamme MUI reste supportée, seul le README avertit.
+### Phase 6 — Fonctionnalités nouvelles (en continu, priorisées par les issues)
 
-**Sortie** : `1.0.0` gamme Tailwind, `3.x`/`1.x` MUI, docs publiées, releases GitHub.
+Scheduler : récurrence (RRULE, paquet optionnel `@rouftomb/scheduler-rrule`), vue ressources, `allDay` multi-jours, fuseaux horaires (`Intl`), export ICS, mini-calendrier, thèmes prédéfinis, preset « médical ».
+Uploader : upload résumable, glisser-déposer entre listes, réordonnancement, compression client, capture webcam → upload direct.
+
+### Phase 7 — Qualité, docs, release (2 à 3 j)
+
+- [ ] Couverture ≥ 80 % sur `core`, `scheduler`, `license-keygen-next`.
+- [ ] Playwright : 4 vues × clair/sombre × fr/ar + drag/resize.
+- [ ] `size-limit` par paquet (`scheduler` ≤ 40 ko gzip hors React/date-fns), en CI.
+- [ ] `apps/docs` : installation, props, slots, theming, migration MUI → Tailwind, notes v9.
+- [ ] README/GIF, bandeaux sur les dépôts miroirs, keywords npm, badges.
+- [ ] Pas de `npm deprecate` : la gamme MUI reste supportée.
+
+**Sortie** : `1.0.0` gamme Tailwind, `3.x` MUI, `0.3.x` license-keygen, docs publiées.
 
 ---
 
@@ -210,23 +285,23 @@ Uploader : upload résumable par morceaux, glisser-déposer entre listes, réord
 | Issue | Phase | Traitement |
 |---|---|---|
 | scheduler #5 durée > 1 h | 2.1 | modèle start/end réel + layout colonnes |
-| scheduler #21 multi-événements | 2.1 | idem, chevauchement côte à côte |
+| scheduler #21 multi-événements | 2.1 | chevauchement côte à côte |
 | scheduler #10 double-clic | 2.5 | gestionnaire unique pointer/click + test |
-| scheduler #20 clic cellule occupée | 2.5 | cible d'événement en `pointer-events` explicite |
+| scheduler #20 clic cellule occupée | 2.5 | `pointer-events` explicite sur l'événement |
 | scheduler #19 libellés jours | 2.3 | `messages` + `startWeekOn` testé |
 | scheduler #17 localStorage SSR | 2.4 | suppression de l'écriture au render |
-| scheduler #15 locale custom | 2.4 | prop `messages` / `locales` extensible |
-| scheduler #12 TypeScript | 2 + 4 | gamme Tailwind TS dès le départ, MUI migré |
+| scheduler #15 locale custom | 2.4 | `messages`/`locales` extensible |
+| scheduler #12 TypeScript | 2 + 4.4 | TS dès la gamme Tailwind, MUI migré |
 | scheduler #11 date DatePicker | 2.3 | `onDateChange` contrôlé |
 | scheduler #24 callbacks toolbar | 2.3 | `onViewChange`, `onDateChange`, `onSearch` |
-| uploader #32/#33/#25 extensions | 3 | parseur d'extension unique + tests paramétrés |
-| uploader #31 defaultFiles | 3 | sync par `id`, test de régression |
-| uploader #30 fichier non supporté | 3 | erreurs typées, pas d'exception |
+| uploader #32/#33/#25 extensions | 3 | parseur unique + tests paramétrés |
+| uploader #31 defaultFiles | 3 | sync par `id` |
+| uploader #30 fichier non supporté | 3 | erreurs typées |
 | uploader #26 removeFile/index | 3 | identité par `id` |
 | uploader #24 maxUploadFiles | 3 | validation centralisée |
 | uploader #19 messages | 3 | dictionnaire i18n |
-| uploader #18/#23/#28 | 3 + 4 | réécriture + packaging propre + MUI v7 |
-| uploader #14 style override | 3 | `className` + tokens, plus de `sx` imposé |
+| uploader #18/#23/#28 | 3 + 4 | réécriture, packaging propre, MUI v9 |
+| uploader #14 style override | 3 | `className` + tokens |
 
 ---
 
@@ -234,14 +309,16 @@ Uploader : upload résumable par morceaux, glisser-déposer entre listes, réord
 
 | Risque | Impact | Mitigation |
 |---|---|---|
-| Perte du WIP non commité | élevé | déjà commité et importé ; diff vérifié identique |
-| Disque à 98 % | bloquant (install impossible) | purge préalable, store unique bun, pas de `node_modules` dupliqués |
-| `@mui/lab` → x-date-pickers : API différente | moyen | isolé dans `Toolbar`, traité en Phase 4 |
+| Disque à 98 % | bloquant | purge avant install, store unique bun |
+| `@mui/lab@9` encore en **beta** | moyen | ne conserver que ce qui est promu ; Timeline maison |
+| Pas de v8 Material UI : saut v5 → v9 direct | moyen | codemods officiels + relecture, migration paquet par paquet |
+| `@mui/x-date-pickers@9` exige `@mui/material ^7.3 || ^9` | moyen | migration MUI et X ensemble, pas de demi-mesure |
+| Miroirs `git subtree` (historique aplati à l'import) | faible | monorepo = source ; pas de push sur `main` sans validation |
 | Tailwind v4 mal consommé (scan des sources) | moyen | deux modes de styling + doc + `publint` |
 | RTL / fuseaux horaires | moyen | Playwright `ar` + `timeZone` explicite |
-| Webcam non testable en CI | moyen | mocks `navigator.mediaDevices`, E2E local documenté |
+| Webcam non testable en CI | moyen | mocks `navigator.mediaDevices`, E2E local |
 | Divergence gamme MUI / Tailwind | moyen | socle `@rouftomb/core` partagé, tests communs |
-| Paquets MUI et Tailwind dans le même `bun install` (MUI v5 puis v7 pendant la transition) | moyen | versions résolues par paquet (`peerDependencies`), CI par paquet |
+| `license-keygen-next` utilisé par d'autres projets | moyen | API publique figée, `0.3.0` + tests de non-régression |
 
 ---
 
@@ -249,7 +326,8 @@ Uploader : upload résumable par morceaux, glisser-déposer entre listes, réord
 
 ```
 Phase 0 (0,5 j) → Phase 1 (1 j) → Phase 2 (5-7 j) → Phase 3 (3-4 j)
-                → Phase 4 (2-3 j) → Phase 6 (2-3 j) → Phase 5 en continu
+                → Phase 4 (3-4 j) → Phase 5 (1 j) → Phase 7 (2-3 j) → Phase 6 en continu
 ```
 
-Premier jalon visible : **démo scheduler Tailwind publiée** (fin de Phase 2), avant même le rafraîchissement complet de la gamme MUI.
+Premier jalon visible : **démo scheduler Tailwind publiée** (fin de Phase 2).
+Deuxième jalon : **gamme MUI en v9 publiée** (fin de Phase 4).
