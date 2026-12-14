@@ -3,7 +3,7 @@ import PropTypes from "prop-types"
 import i18n from '../locales/locale'
 import { useTranslation } from 'react-i18next'
 import { useTheme } from "@mui/material/styles"
-import { Grid, Paper, Fade, Zoom, Slide } from "@mui/material"
+import {Grid, Paper, Fade, Zoom, Slide, Box} from "@mui/material"
 import {
   format, 
   getDaysInMonth, 
@@ -37,17 +37,22 @@ function Scheduler(props) {
     events,
     locale,
     options,
-    alertProps,
+    PaperProps,
+    AlertProps,
     onCellClick,
     legacyStyle,
     onTaskClick,
     toolbarProps,
+    onSearchResult,
     onEventsChange,
+    preventDefaultOnSearch,
     onAlertCloseButtonClicked
   } = props
   const today = new Date()
+
   const theme = useTheme()
   const { t, i18n } = useTranslation(['common'])
+
   const weeks = [
     t('mon'), t('tue'), t('wed'),
     t('thu'), t('fri'), t('sat'),
@@ -57,11 +62,12 @@ function Scheduler(props) {
   const [state, setState] = useState({})
   const [searchResult, setSearchResult] = useState()
   const [selectedDay, setSelectedDay] = useState(today)
-  const [alertState, setAlertState] = useState(alertProps)
+  const [AlertPropsState, setAlertPropsState] = useState(AlertProps)
   const [mode, setMode] = useState(options?.defaultMode || 'month')
   const [daysInMonth, setDaysInMonth] = useState(getDaysInMonth(today))
   const [startWeekOn, setStartWeekOn] = useState(options?.startWeekOn || 'mon')
   const [selectedDate, setSelectedDate] = useState(format(today, 'MMMM-yyyy'))
+
   const [weekDays, updateWeekDays]= useReducer((state) => {
     if (options?.startWeekOn?.toUpperCase() === 'SUN') {
       return [
@@ -83,6 +89,7 @@ function Scheduler(props) {
   )
 
   let dateFnsLocale = enAU
+
   if (locale === 'fr') { dateFnsLocale = fr }
   if (locale === 'ko') { dateFnsLocale = ko }
   if (locale === 'de') { dateFnsLocale = de }
@@ -321,7 +328,7 @@ function Scheduler(props) {
         })
         // Label affectation
         data.push(obj) // End processing bloc
-        dayStartHour = add(dayStartHour, {minutes: 60}) // 30
+        dayStartHour = add(dayStartHour, {minutes: 30})
       }
       //if (i > 0) {
       //  dayStartHour = add(dayStartHour, {minutes: 30})
@@ -364,7 +371,7 @@ function Scheduler(props) {
         })
         
         data.push(obj)
-        dayStartHour = add(dayStartHour, {minutes: 60})
+        dayStartHour = add(dayStartHour, {minutes: 30})
       }
     }
     return data
@@ -402,13 +409,16 @@ function Scheduler(props) {
   }
   
   /**
-   * @name onSearchResult
+   * @name handleSearchResult
    * @description
    * @param item
    * @return void
    */
-  const onSearchResult = (item) => {
-    setSearchResult(item)
+  const handleSearchResult = (item) => {
+    if (!preventDefaultOnSearch) {
+      setSearchResult(item)
+    }
+    onSearchResult(item)
   }
   
   const handleEventsChange = async (item) => {
@@ -416,9 +426,9 @@ function Scheduler(props) {
     let eventIndex = events.findIndex(e => e.id === item?.id)
     if (eventIndex !== -1) {
       let oldObject = Object.assign({}, events[eventIndex])
-      if (alertState?.showNotification && !alertState.open) {
-        setAlertState({
-          ...alertState,
+      if (AlertPropsState?.showNotification && !AlertPropsState.open) {
+        setAlertPropsState({
+          ...AlertPropsState,
           open: true,
           message: `
             ${item?.label} successfully moved from ${oldObject?.date}
@@ -426,8 +436,8 @@ function Scheduler(props) {
           `
         })
         setTimeout(() => {
-          setAlertState({ ...alertState, open: false, message: '' })
-        }, alertState.delay)
+          setAlertPropsState({ ...AlertPropsState, open: false, message: '' })
+        }, AlertPropsState.delay)
       }
     }
   }
@@ -495,34 +505,35 @@ function Scheduler(props) {
   }, [options?.startWeekOn])
 
   return (
-    <Paper variant="outlined" elevation={0} sx={{p: 0}}>
-      <DateFnsLocaleContext.Provider value={dateFnsLocale}>
-        <SchedulerToolbar
-          today={today}
-          events={events}
-          locale={locale}
-          switchMode={mode}
-          alertProps={alertState}
-          toolbarProps={toolbarProps}
-          onDateChange={handleDateChange}
-          onModeChange={handleModeChange}
-          onSearchResult={onSearchResult}
-          onAlertCloseButtonClicked={onAlertCloseButtonClicked}
-        />
-        <Grid
-          container
-          spacing={0}
-          alignItems="center"
-          justifyContent="start"
-        >
+    <Box>
+      <Paper
+        elevation={0}
+        variant="outlined"
+        sx={{ p: 0, ...PaperProps }}
+      >
+        <DateFnsLocaleContext.Provider value={dateFnsLocale}>
+          <SchedulerToolbar
+            today={today}
+            events={events}
+            locale={locale}
+            switchMode={mode}
+            AlertProps={AlertPropsState}
+            toolbarProps={toolbarProps}
+            onDateChange={handleDateChange}
+            onModeChange={handleModeChange}
+            onSearchResult={handleSearchResult}
+            onAlertCloseButtonClicked={onAlertCloseButtonClicked}
+          />
+
           {isMonthMode &&
           <TransitionMode in>
-            <Grid item xs={12}>
+            <Box sx={{ display: 'grid' }}>
               <MonthModeView
                 locale={locale}
                 options={options}
                 date={selectedDate}
                 rows={state?.rows}
+                PaperProps={PaperProps}
                 columns={state?.columns}
                 legacyStyle={legacyStyle}
                 onTaskClick={onTaskClick}
@@ -531,17 +542,19 @@ function Scheduler(props) {
                 onDateChange={handleDateChange}
                 onEventsChange={handleEventsChange}
               />
-            </Grid>
+            </Box>
           </TransitionMode>}
+
           {isWeekMode &&
           <TransitionMode in>
-            <Grid item xs={12}>
+            <Box sx={{ display: 'grid' }}>
               <WeekModeView
                 locale={locale}
                 events={events}
                 options={options}
                 date={selectedDate}
                 rows={state?.rows}
+                PaperProps={PaperProps}
                 columns={state?.columns}
                 onTaskClick={onTaskClick}
                 onCellClick={onCellClick}
@@ -549,17 +562,19 @@ function Scheduler(props) {
                 onDateChange={handleDateChange}
                 onEventsChange={handleEventsChange}
               />
-            </Grid>
+            </Box>
           </TransitionMode>}
+
           {isDayMode &&
           <TransitionMode in>
-            <Grid item xs={12}>
+            <Box sx={{ display: 'grid' }}>
               <DayModeView
                 locale={locale}
                 events={events}
                 options={options}
                 date={selectedDate}
                 rows={state?.rows}
+                PaperProps={PaperProps}
                 columns={state?.columns}
                 onTaskClick={onTaskClick}
                 onCellClick={onCellClick}
@@ -567,19 +582,19 @@ function Scheduler(props) {
                 onDateChange={handleDateChange}
                 onEventsChange={handleEventsChange}
               />
-            </Grid>
+            </Box>
           </TransitionMode>}
-        </Grid>
-        {isTimelineMode &&
-        <TransitionMode in>
-          <Grid container spacing={2} alignItems="start">
-            <Grid item xs={12}>
+
+          {isTimelineMode &&
+          <TransitionMode in>
+            <Box sx={{ display: 'grid' }}>
               <TimeLineModeView
                 events={events}
                 locale={locale}
                 options={options}
                 date={selectedDate}
                 rows={state?.rows}
+                PaperProps={PaperProps}
                 columns={state?.columns}
                 onTaskClick={onTaskClick}
                 onCellClick={onCellClick}
@@ -587,28 +602,33 @@ function Scheduler(props) {
                 onDateChange={handleDateChange}
                 onEventsChange={onEventsChange}
               />
-            </Grid>
-          </Grid>
-        </TransitionMode>}
-      </DateFnsLocaleContext.Provider>
+            </Box>
+          </TransitionMode>}
+        </DateFnsLocaleContext.Provider>
       </Paper>
+    </Box>
   )
 }
 
 Scheduler.propTypes = {
   events: PropTypes.array,
   options: PropTypes.object,
-  alertProps: PropTypes.object,
+  AlertProps: PropTypes.object,
+  PaperProps: PropTypes.object,
   toolbarProps: PropTypes.object,
   onEventsChange: PropTypes.func,
   onCellClick: PropTypes.func,
   onTaskClick: PropTypes.func,
+  preventDefaultOnSearch: PropTypes.bool,
   onAlertCloseButtonClicked: PropTypes.func,
 }
 
 Scheduler.defaultProps = {
   locale: 'en',
-  legacyStyle: false
+  AlertProps: {},
+  PaperProps: {},
+  legacyStyle: false,
+  preventDefaultOnSearch: false
 }
 
 export default Scheduler

@@ -6,7 +6,7 @@ import AdapterDateFns from '@mui/lab/AdapterDateFns'
 import {
   Typography, Toolbar, IconButton, Button, ToggleButton,
   TextField, Hidden, Alert, Collapse, ToggleButtonGroup,
-  Divider, ListItemIcon, Menu, MenuItem, Grid, Stack
+  Divider, ListItemIcon, Menu, MenuItem, Grid, Stack, Box
 } from "@mui/material"
 import { useTheme } from "@mui/material/styles"
 import LocalizationProvider from '@mui/lab/LocalizationProvider'
@@ -32,7 +32,7 @@ function SchedulerToolbar (props) {
     events,
     today,
     switchMode,
-    alertProps,
+    AlertProps,
     toolbarProps,
     onModeChange,
     onDateChange,
@@ -42,6 +42,7 @@ function SchedulerToolbar (props) {
 
   const theme = useTheme()
   const { t } = useTranslation(['common'])
+
   const [mode, setMode] = useState(switchMode)
   const [searchResult, setSearchResult] = useState()
   const [anchorMenuEl, setAnchorMenuEl] = useState(null)
@@ -62,6 +63,7 @@ function SchedulerToolbar (props) {
     color: "inherit",
     "aria-label":"menu"
   }
+
   const menus = [
     {
       label: "Read events",
@@ -144,8 +146,8 @@ function SchedulerToolbar (props) {
     <Toolbar 
       variant="dense" 
       sx={{
-        px: '0px !important', 
         display: 'block',
+        px: '0px !important',
         borderBottom: `1px ${theme.palette.divider} solid`,
       }}
     >
@@ -155,9 +157,9 @@ function SchedulerToolbar (props) {
         alignItems="center"
         justifyContent="flex-end"
       >
-        <Grid item xs={1} sm md>
+        <Grid item xs="auto" sm="auto" md="auto">
           {toolbarProps.showDatePicker &&
-          <Typography component="div" sx={{display: 'flex'}}>
+          <Box sx={{ display: 'flex' }}>
             <Hidden smDown>
               <IconButton
                 sx={{  ml: 0, mr: -.1 }}
@@ -192,7 +194,7 @@ function SchedulerToolbar (props) {
             </Hidden>
             <Hidden smUp>
               <IconButton
-                sx={{ml: 0, "aria-label":"menu"}}
+                sx={{ ml: 1, mr: -1, "aria-label":"menu" }}
                 {...commonIconButtonProps}
                 size="small"
                 onClick={handleOpenDateSelector}
@@ -223,9 +225,10 @@ function SchedulerToolbar (props) {
                 />
               </LocalizationProvider>
             </Menu>
-          </Typography>}
+          </Box>}
         </Grid>
-        <Grid item xs sm md sx={{textAlign: 'right'}}>
+
+        <Grid item xs sm md sx={{ textAlign: 'right' }}>
           <Stack
             direction="row"
             sx={{
@@ -238,9 +241,11 @@ function SchedulerToolbar (props) {
               events={events}
               onInputChange={(newValue) => {
                 let newDate = new Date()
+
                 if (newValue?.date) {
                   newDate = parse(newValue.date, 'yyyy-MM-dd', today)
                 }
+
                 setDaysInMonth(getDaysInMonth(newDate))
                 setSelectedDate(newDate)
                 setSearchResult(newValue)
@@ -248,10 +253,10 @@ function SchedulerToolbar (props) {
             />}
             <Hidden mdUp>
               <IconButton
-                sx={{mr: 0, "aria-label":"menu"}}
-                {...commonIconButtonProps}
                 size="small"
                 onClick={handleOpenDateSelector}
+                sx={{ mr: 0, "aria-label":"menu" }}
+                {...commonIconButtonProps}
               >
                 <GridViewIcon />
               </IconButton>
@@ -264,7 +269,7 @@ function SchedulerToolbar (props) {
                 size="small"
                 color="primary"
                 aria-label="text button group"
-                sx={{ mt: .2, mr: 1.3, display: 'contents' }}
+                sx={{ mr: 1.3, display: 'contents' }}
                 onChange={(e, newMode) => {
                   setMode(newMode)
                 }}
@@ -275,19 +280,22 @@ function SchedulerToolbar (props) {
                   { label: t('day'), value: 'day' },
                   { label: t('timeline'), value: 'timeline' }
                 ].map(tb => (
-                  <ToggleButton sx={{ mt: .5 }} key={tb.value} value={tb.value}>
+                  <ToggleButton key={tb.value} value={tb.value}>
                     {tb.label}
                   </ToggleButton>
                 ))}
               </ToggleButtonGroup>}
             </Hidden>
+
             {/*toolbarProps?.showOptions &&
-          <IconButton sx={{ ml: 1 }} onClick={handleOpenMenu}{...commonIconButtonProps}>
-            <MoreVertIcon />
-          </IconButton>*/}
+            <IconButton sx={{ ml: 1 }} onClick={handleOpenMenu}{...commonIconButtonProps}>
+              <MoreVertIcon />
+            </IconButton>*/}
+
           </Stack>
         </Grid>
-        <Grid item xs={12} sx={{}}>
+
+        <Grid item xs={12}>
           <Menu
             id="menu-menu"
             open={openMenu}
@@ -311,13 +319,13 @@ function SchedulerToolbar (props) {
               <Typography variant="body2">Settings</Typography>
             </MenuItem>
           </Menu>
-          <Collapse in={alertProps?.open}>
+          <Collapse in={AlertProps?.open}>
             <Alert
-              color={alertProps?.color}
-              severity={alertProps?.severity}
+              color={AlertProps?.color}
+              severity={AlertProps?.severity}
               sx={{borderRadius: 0, mb: 0}}
               action={
-                alertProps?.showActionButton ?
+                AlertProps?.showActionButton ?
                   <IconButton
                     aria-label="close"
                     color="inherit"
@@ -328,7 +336,7 @@ function SchedulerToolbar (props) {
                   </IconButton> : null
               }
             >
-              {alertProps?.message}
+              {AlertProps?.message}
             </Alert>
           </Collapse>
         </Grid>
@@ -341,7 +349,7 @@ SchedulerToolbar.propTypes = {
   today: PropTypes.object.isRequired,
   events: PropTypes.array.isRequired,
   switchMode: PropTypes.string.isRequired,
-  alertProps: PropTypes.object,
+  AlertProps: PropTypes.object,
   toolbarProps: PropTypes.object,
   onDateChange: PropTypes.func.isRequired,
   onModeChange: PropTypes.func.isRequired,
@@ -350,7 +358,7 @@ SchedulerToolbar.propTypes = {
 }
 
 SchedulerToolbar.defaultProps = {
-  alertProps: {
+  AlertProps: {
     open: false,
     message: '',
     color: 'info',

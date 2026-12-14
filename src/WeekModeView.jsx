@@ -67,6 +67,7 @@ function WeekModeView (props) {
     options,
     columns,
     rows,
+    PaperProps,
     searchResult,
     onTaskClick,
     onCellClick,
@@ -219,7 +220,10 @@ function WeekModeView (props) {
   return (
     <StyledTableContainer
       component={Paper}
-      sx={{ maxHeight: options?.maxHeight || 540 }}
+      sx={{
+        maxHeight: options?.maxHeight || 540,
+        ...PaperProps
+      }}
     >
       <Table
         size="small"
@@ -311,6 +315,7 @@ WeekModeView.propTypes = {
   rows: PropTypes.array,
   date: PropTypes.string,
   options: PropTypes.object,
+  PaperProps: PropTypes.object,
   searchResult: PropTypes.object,
   onDateChange: PropTypes.func.isRequired,
   onTaskClick: PropTypes.func.isRequired,
@@ -319,7 +324,7 @@ WeekModeView.propTypes = {
 }
 
 WeekModeView.defaultProps = {
-
+  PaperProps: {}
 }
 
 export default WeekModeView

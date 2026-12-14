@@ -4,7 +4,7 @@ import json from '@rollup/plugin-json'
 const autoprefixer = require('autoprefixer')
 
 // the entry point for the library
-const input = 'src/index.js'
+const input = 'src/index.ts'
 
 //
 let MODE = [{ fomart: 'esm' }, { fomart: 'umd' }]

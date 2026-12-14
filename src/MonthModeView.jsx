@@ -1,15 +1,23 @@
-import React, {useState, useContext} from 'react'
-import PropTypes from 'prop-types'
-import {format, getDay} from 'date-fns'
-import {useTheme, styled, alpha} from '@mui/material/styles'
+import React, {useState, useContext, useRef, useEffect, useCallback} from 'react'
 import {
-  Paper, Typography, Table, TableBody, TableCell, TableContainer,
-  TableHead, TableRow, tableCellClasses, Box
+  Box,
+  Paper,
+  Table,
+  TableRow,
+  TableBody,
+  TableCell,
+  TableHead,
+  Typography,
+  TableContainer,
+  tableCellClasses,
 } from "@mui/material"
-import { getDaysInMonth, isSameMonth } from 'date-fns'
-import EventNoteRoundedIcon from '@mui/icons-material/EventNoteRounded'
+import { format } from 'date-fns'
+import PropTypes from 'prop-types'
+import { isSameMonth } from 'date-fns'
 import EventItem from "./EventItem.jsx"
-import {useTranslation} from "react-i18next"
+import { useTranslation } from "react-i18next"
+import { useTheme, styled, alpha } from '@mui/material/styles'
+import EventNoteRoundedIcon from '@mui/icons-material/EventNoteRounded'
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -24,6 +32,7 @@ const StyledTableCell = styled(TableCell)(({ theme }) => ({
     fontSize: 12,
     height: 96,
     width: 64,
+    minWidth: 64,
     maxWidth: 64,
     cursor: 'pointer',
     verticalAlign: "top",
@@ -52,16 +61,24 @@ function MonthModeView (props) {
     locale,
     options, 
     columns,
+    PaperProps,
     legacyStyle,
     searchResult, 
     onTaskClick, 
     onCellClick, 
     onEventsChange
   } = props
+
   const theme = useTheme()
-  const [state, setState] = useState({})
+
   const { t } = useTranslation(['common'])
+
+  const [state, setState] = useState({})
+
+  const tableContainerRef = useRef()
+
   const today = new Date()
+
   let currentDaySx = {
     width: 24,
     height: 22,
@@ -162,10 +179,11 @@ function MonthModeView (props) {
       let condition = (
         searchResult ?
           (
-            task?.groupLabel === searchResult?.groupLabel ||
-            task?.user === searchResult?.user
+            task?.groupLabel === searchResult?.groupLabel
+            || task?.user === searchResult?.user
           ) : !searchResult
       )
+
       return (
         condition &&
         <EventItem
@@ -173,16 +191,33 @@ function MonthModeView (props) {
           event={task}
           rowId={rowId}
           elevation={0}
-          boxSx={{px: 0.5}}
+          boxSx={{ px: 0.5 }}
           key={`item-d-${task?.id}-${rowId}`}
-          onClick={e => handleTaskClick(e, task)}
+          onClick={event => {
+            //console.log(event)
+
+            switch (event.detail) {
+              case 1: {
+                //handleTaskClick(event, task)
+                break
+              }
+              default: {
+                break
+              }
+            }
+          }}
           onDragStart={e => onCellDragStart(e, task, rowId)}
           sx={{
-            width: "100%",
             py: 0,
-            my: .3,
+            m: '4px',
+            left: 0,
+            zIndex: 100,
             color: "#fff",
+            resize: 'both',
+            overflow: 'auto',
+            position: 'absolute',
             display: 'inline-flex',
+            width: "calc(100% - 8px)",
             backgroundColor: task?.color || theme.palette.primary.light
           }}
         />
@@ -202,15 +237,151 @@ function MonthModeView (props) {
     event.stopPropagation()
     onTaskClick && onTaskClick(event, task)
   }
+
+  useEffect(() => {
+    const resizableItems =
+      tableContainerRef
+        ?.current
+        ?.getElementsByClassName('resizable-item')
+
+    if (!state.handlerRegistrated && resizableItems.length !== 0) {
+      if(window.ResizeObserver) {
+
+        setTimeout(() => {
+
+          const resizeObserver = new ResizeObserver(entries => {
+            for (let entry of entries) {
+
+              if(entry.contentBoxSize) {
+                // The standard makes contentBoxSize an array...
+                if (entry.contentBoxSize[0]) {
+
+                  const parent = entry.target.closest('.MuiTableCell-root')
+
+                  const parentBoundingRect = parent.getBoundingClientRect()
+                  const entryBoundingRect = entry.target.getBoundingClientRect()
+
+                  const parentOffsetWidth = parentBoundingRect.height - 8
+                  const entryOffsetWidth = (
+                    entryBoundingRect.width
+                    + (entryBoundingRect.x - parentBoundingRect.x)
+                    - 8
+                  )
+
+                  const parentOffsetHeight = parentBoundingRect.height - 8
+                  const entryOffsetHeight = (
+                    entryBoundingRect.height
+                    + (entryBoundingRect.y - parentBoundingRect.y)
+                    - 8
+                  )
+
+                  const dividedWidth = Math.floor(entryOffsetWidth/parentOffsetWidth)
+                  const dividedHeight = Math.floor(entryOffsetHeight/parentOffsetHeight)
+
+                  const width = ((parentBoundingRect.width * (dividedWidth + 1)) - 8) + 'px'
+                  const height = ((parentBoundingRect.height * (dividedHeight + 1)) - parentBoundingRect.y) + 'px'
+
+                  if (dividedWidth > 0) { // && entry.target.style.width !== entryBoundingRect.width + 'px'
+                    entry.target.style.width = width
+                  }
+
+                  console.log(dividedHeight, (parentBoundingRect.height * (dividedHeight+1))+'px', entry.target.style.height, height)
+                  if (dividedHeight > 0 && (parentBoundingRect.height * (dividedHeight+1))+'px' > height) {
+                    entry.target.style.height = height
+
+                    setTimeout(() => {
+                      //console.log('observing again!')
+                      //resizeObserver.observe(entry.target)
+                    }, 500)
+                  }
+
+                } else {
+
+                  // ...but old versions of Firefox treat it as a single item
+                  console.log('contentBoxSize')
+                  console.log(entry.contentBoxSize)
+
+                }
+
+              } else {
+
+                console.log('contentRect')
+                console.log(entry.contentRect)
+
+              }
+
+            }
+          })
+
+          for (let item of resizableItems) {
+            resizeObserver.observe(item)
+
+            function hndRsz (event) {
+              const parent = event.target.closest('.MuiTableCell-root')
+
+              const parentBoundingRect = parent.getBoundingClientRect()
+              const entryBoundingRect = event.target.getBoundingClientRect()
+
+              const parentOffsetWidth = parentBoundingRect.height - 8
+              const entryOffsetWidth = (
+                entryBoundingRect.width
+                + (entryBoundingRect.x - parentBoundingRect.x)
+                - 8
+              )
+
+              const parentOffsetHeight = parentBoundingRect.height - 8
+              const entryOffsetHeight = (
+                entryBoundingRect.height
+                + (entryBoundingRect.y - parentBoundingRect.y)
+                - 8
+              )
+
+              const dividedWidth = Math.floor(entryOffsetWidth/parentOffsetWidth)
+              const dividedHeight = Math.floor(entryOffsetHeight/parentOffsetHeight)
+
+              const width = ((parentBoundingRect.width * (dividedWidth + 1)) - 8) + 'px'
+              const height = ((parentBoundingRect.height * (dividedHeight + 1)) - 8) + 'px'
+
+              if (dividedWidth > 0 && (parentBoundingRect.width * (dividedWidth+1))+'px' > width) {
+                //event.target.style.width = width
+              }
+
+              if (dividedHeight > 0 && (parentBoundingRect.height * (dividedHeight+1))+'px' > height) {
+                //event.target.style.height = height
+              }
+            }
+
+            //item.addEventListener('click', hndRsz, false)
+          }
+        }, 0)
+
+      } else {
+        console.log('Resize observer not supported!');
+      }
+
+      setState({ ...state, handlerRegistrated: true })
+    }
+  }, [
+    tableContainerRef.current,
+    state.handlerRegistrated,
+    tableContainerRef
+      ?.current
+      ?.getElementsByClassName('resizable-item')
+  ])
   
   return (
-    <TableContainer component={Paper} sx={{ boxShadow: 'none' }}>
+    <TableContainer
+      component={Paper}
+      ref={tableContainerRef}
+      sx={{ boxShadow: 'none', ...PaperProps }}
+    >
       <Table
         size="small"
         aria-label="simple table"
         stickyHeader sx={{ minWidth: options?.minWidth || 650 }}
       >
-        {legacyStyle && <TableHead sx={{height: 24}}>
+        {legacyStyle &&
+        <TableHead sx={{ height: 24 }}>
           <StyledTableRow>
             {columns?.map((column, index) => (
                 <StyledTableCell 
@@ -230,9 +401,7 @@ function MonthModeView (props) {
                   '&:last-child th': { 
                     border: 0,
                     borderLeft: `1px ${theme.palette.divider} solid`,
-                    '&:firs-child': {
-                      borderLeft: 0
-                    }
+                    '&:firs-child': { borderLeft: 0 }
                   }
                 }}
               >
@@ -240,21 +409,22 @@ function MonthModeView (props) {
                   const currentDay = (
                     day.day === today.getUTCDate() && isSameMonth(day.date, today)
                   )
+
                   return (
                     <StyledTableCell
                       scope="row"
                       align="center"
                       component="th"
-                      sx={{px: 0.5, position: 'relative'}}
                       key={`day-${day.id}`}
                       onDragEnd={onCellDragEnd}
                       onDragOver={onCellDragOver}
+                      sx={{ px: 0.5, position: 'relative' }}
                       onDragEnter={e => onCellDragEnter(e, day.id, row.id)}
                       onClick={(event) => handleCellClick(event, row, day)}
                     >
-                      <Box sx={{height: '100%', overflowY: 'visible'}}>
+                      <Box sx={{ height: '100%', overflowY: 'visible' }}>
                         {!legacyStyle &&
-                        index === 0 && columns[indexD]?.headerName?.toUpperCase()}.
+                        index === 0 && columns[indexD]?.headerName?.toUpperCase()}
                         <Typography
                           variant="body2"
                           sx={{
@@ -268,7 +438,9 @@ function MonthModeView (props) {
                         >
                           {day.day}
                         </Typography>
+
                         {(day?.data?.length > 0 && renderTask(day?.data, row.id))}
+
                         {legacyStyle && day?.data?.length === 0 &&
                         <EventNoteRoundedIcon
                           fontSize="small"
@@ -291,14 +463,20 @@ MonthModeView.propTypes = {
   rows: PropTypes.array,
   date: PropTypes.string,
   options: PropTypes.object,
+  PaperProps: PropTypes.object,
   onDateChange: PropTypes.func,
   onTaskClick: PropTypes.func,
-  onCellClick: PropTypes.func
+  onCellClick: PropTypes.func,
+  locale: PropTypes.string,
+  legacyStyle: PropTypes.bool,
+  searchResult: PropTypes.object,
+  onEventsChange: PropTypes.func
 }
 
 MonthModeView.defaultProps = {
   columns: [],
-  rows: []
+  rows: [],
+  PaperProps: {},
 }
 
 export default MonthModeView

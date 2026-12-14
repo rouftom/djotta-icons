@@ -21,6 +21,7 @@ function EventItem(props) {
       onClick={onClick}
       onDragStart={onDragStart}
       elevation={elevation || 0}
+      className="resizable-item"
       key={`item-d-${event?.id}-${rowId}`}
     >
       <Box sx={boxSx}>

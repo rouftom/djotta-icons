@@ -33,7 +33,13 @@ const StyledContainer = styled(Typography)(({ theme }) => ({
 }))
 
 function TimeLineModeView (props) {
-  const {options, rows, searchResult, onTaskClick} = props
+  const {
+    options,
+    rows,
+    PaperProps,
+    searchResult,
+    onTaskClick,
+  } = props
   const dateFnsLocale = useContext(DateFnsLocaleContext)
   
   /**
@@ -121,6 +127,7 @@ TimeLineModeView.propTypes = {
   rows: PropTypes.array,
   date: PropTypes.string,
   options: PropTypes.object,
+  PaperProps: PropTypes.object,
   searchResult: PropTypes.object,
   onDateChange: PropTypes.func.isRequired,
   onTaskClick: PropTypes.func.isRequired,
@@ -129,7 +136,7 @@ TimeLineModeView.propTypes = {
 }
 
 TimeLineModeView.defaultProps = {
-
+  PaperProps: {}
 }
 
 export default TimeLineModeView

@@ -1,14 +1,28 @@
 import React, {useContext, useState} from 'react'
 import PropTypes from 'prop-types'
-import {styled} from "@mui/system"
+import { styled } from '@mui/material/styles'
 import { useTheme } from '@mui/material/styles'
 import {
-  Paper, Typography, Table, TableBody, TableCell, TableContainer,
-  TableHead, TableRow, tableCellClasses, Tooltip
+  Paper,
+  Table,
+  Tooltip,
+  TableRow,
+  TableBody,
+  TableCell,
+  TableHead,
+  Typography,
+  TableContainer,
+  tableCellClasses
 } from "@mui/material"
-import { format, parse, add, differenceInMinutes, isValid } from 'date-fns'
+import {
+  add,
+  parse,
+  format,
+  isValid,
+  differenceInMinutes
+} from 'date-fns'
 import EventItem from "./EventItem.jsx"
-import DateFnsLocaleContext from "../locales/dateFnsContext";
+import DateFnsLocaleContext from "../locales/dateFnsContext"
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -65,6 +79,7 @@ function DayModeView (props) {
     options,
     columns,
     rows,
+    PaperProps,
     searchResult,
     onTaskClick,
     onCellClick,
@@ -247,7 +262,10 @@ function DayModeView (props) {
   return (
     <StyledTableContainer
       component={Paper}
-      sx={{ maxHeight: options?.maxHeight || 540 }}
+      sx={{
+        maxHeight: options?.maxHeight || 540,
+        ...PaperProps
+      }}
     >
       <Table
         size="small"
@@ -327,6 +345,7 @@ DayModeView.propTypes = {
   rows: PropTypes.array,
   date: PropTypes.string,
   options: PropTypes.object,
+  PaperProps: PropTypes.object,
   searchResult: PropTypes.object,
   onDateChange: PropTypes.func.isRequired,
   onTaskClick: PropTypes.func.isRequired,
@@ -335,7 +354,7 @@ DayModeView.propTypes = {
 }
 
 DayModeView.defaultProps = {
-
+  PaperProps: {}
 }
 
 export default DayModeView

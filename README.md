@@ -1,11 +1,11 @@
-<p align="center"><a href="" target="_blank"><img align="center" src="https://user-images.githubusercontent.com/12144793/166131609-62c6fa1d-c8fc-4147-8adc-78260836b94b.gif"></a></p>
+<p style="text-align: center;"><a href="" target="_blank"><img alt="" style="text-align: center;" src="https://user-images.githubusercontent.com/12144793/166131609-62c6fa1d-c8fc-4147-8adc-78260836b94b.gif"></a></p>
 
 <!-- ![month-mode-preview.png](https://user-images.githubusercontent.com/12144793/166131609-62c6fa1d-c8fc-4147-8adc-78260836b94b.gif "Month mode preview") -->
 
-<h1 align="center">📅 React Material Scheduler</h1>
-<p align="center">developed with <a target="_blank" href="https://mui.com">@mui v5</a> </p>
+<h1 style="text-align: center;">📅 React Material Scheduler</h1>
+<p style="text-align: center;">developed with <a target="_blank" href="https://mui.com">@mui v5</a> </p>
 
-<p align="center">
+<p style="text-align: center;">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue.svg">
   <img alt="GitHub release (latest by date)" src="https://img.shields.io/github/v/release/rouftom/react-mui-scheduler">
   <img alt="GitHub code size in bytes" src="https://img.shields.io/github/languages/code-size/rouftom/react-mui-scheduler">
@@ -14,7 +14,7 @@
 
 ---
 
-React mui scheduler is a react component based on @mui v5 that allows you to manage data in a calendar.
+React mui scheduler is a React component based on @mui v5 that allows you to manage data in a calendar.
 <p><a href="https://rouftom.github.io/react-mui-scheduler-demo/" target="_blank">Demo here</a></p>
 
 ## 🚀 Installation
@@ -28,7 +28,7 @@ import React, {useState} from 'react'
 import ReactDOM from 'react-dom'
 import Scheduler from "react-mui-scheduler"
 
-function App() {
+function Wrapper() {
   const [state] = useState({
     options: {
       transitionMode: "zoom", // or fade
@@ -138,7 +138,7 @@ function App() {
   )
 }
 
-ReactDOM.render(<App />, document.querySelector('#yourComponentRootId'))
+ReactDOM.render(<Wrapper />, document.querySelector('#yourComponentRootId'))
 
 ```
 
@@ -185,7 +185,7 @@ For more details about date formats, see [date-fns docs](https://date-fns.org/v2
 |    minWidth  	|  number 	|  `540` 	|  This option allows you to define the minimum width of the container 	|  `number` 	|
 |    maxWidth  	|  number 	|  `540` 	|  This option allows you to define the maximum width of the container 	|  `number` 	|
 |    minHeight  	|  number 	|  `540` 	|  This option allows you to define the minimum height of the container 	|  `number` 	|
-|    maxHeigh  	|  number 	|  `540` 	|  This option allows you to define the maximum height of the container 	|  `number` 	|
+|    maxHeight  	|  number 	|  `540` 	|  This option allows you to define the maximum height of the container 	|  `number` 	|
 
 
 
