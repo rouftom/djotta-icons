@@ -108,6 +108,11 @@ export default function App() {
           onDayClick={date =>
             setLog(`Jour cliqué : ${date.toLocaleDateString(locale)}`)
           }
+          onSlotClick={(start, end) =>
+            setLog(
+              `Créneau : ${start.toLocaleString(locale)} → ${end.toLocaleTimeString(locale)}`
+            )
+          }
           onShowMore={(date, dayEvents) =>
             setLog(
               `${dayEvents.length} événements le ${date.toLocaleDateString(locale)}`
