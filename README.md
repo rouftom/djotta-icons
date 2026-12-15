@@ -27,13 +27,16 @@ packages/
     scheduler/          @rouftomb/scheduler      modèle, layout, vue mois, toolbar
 apps/
   demo/
-    scheduler/          démo Vite 8 du scheduler
-    fileuploader/       démo Vite 8 de l'uploader
+    scheduler/          démo Vite 8 du scheduler MUI (alias source)
+    fileuploader/       démo Vite 8 de l'uploader MUI (alias source)
+    scheduler-tailwind/ démo Vite 8 + Tailwind v4 de @rouftomb/scheduler (dist)
 ```
 
-Les démos sont dans les workspaces : elles consomment les paquets via
+Les démos MUI sont dans les workspaces : elles consomment les paquets via
 `workspace:*` et un alias Vite vers la **source**, donc pas besoin de rebuild ni
-de publication pour tester une modification.
+de publication pour tester une modification. La démo Tailwind fait l'inverse :
+elle importe le paquet **construit**, pour valider le contrat de styling
+(`@source` sur `dist/`) exactement comme le ferait un utilisateur.
 
 ## Outillage
 
@@ -53,7 +56,8 @@ de publication pour tester une modification.
 ```bash
 bun install
 bun run check            # lint + typecheck + build + test
-bun run dev              # démos Vite (scheduler :3000, fileuploader :3001)
+bun run dev              # démos Vite (scheduler :3000, fileuploader :3001,
+                         # scheduler-tailwind :3002 après un `bun run build`)
 ```
 
 Scripts par paquet : `build`, `dev`, `typecheck`, `lint`, `test` (plus `assets`

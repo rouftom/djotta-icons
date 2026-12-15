@@ -193,7 +193,7 @@ tests `bun test`, `files: ["dist"]`, mêmes exports publics pour ne pas casser l
 ### Contrat de styling de la gamme Tailwind
 
 1. **Composants** : classes utilitaires Tailwind + variables `--rt-*` (tokens de `@rouftomb/core`) en valeurs arbitraires, **avec repli en dur** (`bg-[var(--rt-color-surface,#ffffff)]`) : la vue reste lisible avant toute configuration.
-2. **Hôte Tailwind v4** : `@source "../node_modules/@rouftomb/scheduler/dist";` + `tokensToCssText()` injecté dans le `<head>` (ou `--rt-*` définies à la main). Tailwind v3 : ajouter le même chemin à `content`.
+2. **Hôte Tailwind v4** : `@source "../node_modules/@rouftomb/scheduler/dist";` + `tokensToCssText()` injecté dans le `<head>` (ou `--rt-*` définies à la main). Tailwind v3 : ajouter le même chemin à `content`. Vérifié par `apps/demo/scheduler-tailwind` (classes de `dist/` bien générées dans le CSS final).
 3. **Précompilé (plus tard)** : `@rouftomb/scheduler/styles.compiled.css` scopé, pour les projets sans Tailwind.
 
 ### API de la nouvelle gamme (esquisse)
@@ -265,6 +265,9 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
 5. **Interaction** : clic cellule #20, clic/double-clic événement #10, sélection de plage, drag-move, resize, suppression clavier, dialogue Radix.
 6. **A11y** : grille ARIA, roving tabindex, flèches/PageUp/PageDown, `aria-live`, `axe`.
 7. **Démo Vite** : `apps/demo/scheduler` migre la démo existante + playground de props.
+   *Fait (Tailwind)* : `apps/demo/scheduler-tailwind` (Vite 8 + Tailwind v4,
+   port 3002) consomme le paquet **construit**, change de langue (dont `ar` en
+   RTL), de début de semaine et de thème (`tokensToCssText` à chaud).
 8. **Compat API** : `legacyStyle` disparaît, `options.transitionMode` → `transition="fade|zoom|none"`.
 
 **Sortie** : tableau ancien prop → nouveau prop, démo déployée, `0.1.0` publiée.
