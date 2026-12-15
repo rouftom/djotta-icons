@@ -272,8 +272,9 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
    (bouton transparent sous les événements), en plus de `onDayClick`.
    *Fait aussi* : `onEventDoubleClick` dans les quatre vues (le clic simple est
    conservé, sans temporisation) et `onRangeSelect` — glisser ou `Maj` + flèches,
-   plage ordonnée, traversée de minuit, aperçu `color-mix()`. Restent :
-   drag-move, resize, dialogue.
+   plage ordonnée, traversée de minuit, aperçu `color-mix()`. *Fait aussi* :
+   `EventEditorDialog` (`<dialog>` natif, validation, création et édition).
+   Restent : drag-move, resize.
 6. **A11y** : grille ARIA, roving tabindex, flèches/PageUp/PageDown, `aria-live`, `axe`.
    *Fait* : grille mois en `grid`/`row`/`gridcell`, `aria-current="date"`,
    roving tabindex, flèches ±1 jour / ±7 jours, `Home`/`End`, `PageUp`/`PageDown`

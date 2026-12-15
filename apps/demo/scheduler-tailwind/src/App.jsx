@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import { Scheduler } from '@rouftomb/scheduler'
+import { EventEditorDialog, Scheduler } from '@rouftomb/scheduler'
 
 import { events } from './events'
 import { applyTheme, themes } from './theme'
@@ -19,6 +19,9 @@ export default function App() {
   const [weekStartsOn, setWeekStartsOn] = useState(1)
   const [theme, setTheme] = useState('blue')
   const [log, setLog] = useState('Clique sur un événement ou un jour.')
+  // `null` = dialogue fermé ; `{ event }` = édition ; `{ range }` = création.
+  const [editor, setEditor] = useState(null)
+  const [items, setItems] = useState(events)
 
   useEffect(() => {
     applyTheme(theme)
@@ -93,7 +96,7 @@ export default function App() {
         </div>
 
         <Scheduler
-          events={events}
+          events={items}
           defaultDate="2026-12-15"
           locale={locale}
           weekStartsOn={weekStartsOn}
@@ -108,24 +111,43 @@ export default function App() {
           onDayClick={date =>
             setLog(`Jour cliqué : ${date.toLocaleDateString(locale)}`)
           }
-          onEventDoubleClick={event =>
-            setLog(`Double-clic sur « ${event.title} »`)
-          }
-          onSlotClick={(start, end) =>
-            setLog(
-              `Créneau : ${start.toLocaleString(locale)} → ${end.toLocaleTimeString(locale)}`
-            )
-          }
-          onRangeSelect={(start, end) =>
-            setLog(
-              `Plage : ${start.toLocaleString(locale)} → ${end.toLocaleTimeString(locale)}`
-            )
-          }
+          onEventDoubleClick={event => setEditor({ event })}
+          onSlotClick={(start, end) => setEditor({ range: { start, end } })}
+          onRangeSelect={(start, end) => setEditor({ range: { start, end } })}
           onShowMore={(date, dayEvents) =>
             setLog(
               `${dayEvents.length} événements le ${date.toLocaleDateString(locale)}`
             )
           }
+        />
+
+        <EventEditorDialog
+          open={editor !== null}
+          event={editor?.event ?? null}
+          defaultRange={editor?.range ?? null}
+          locale={locale}
+          onCancel={() => setEditor(null)}
+          onSubmit={draft => {
+            if (editor?.event) {
+              setItems(current =>
+                current.map(item =>
+                  item.id === editor.event.id ? { ...item, ...draft } : item
+                )
+              )
+              setLog(`« ${draft.title} » modifié`)
+            } else {
+              setItems(current => [
+                ...current,
+                {
+                  ...draft,
+                  id: crypto.randomUUID?.() ?? `event-${Date.now()}`
+                }
+              ])
+              setLog(`« ${draft.title} » créé`)
+            }
+
+            setEditor(null)
+          }}
         />
 
         <aside
