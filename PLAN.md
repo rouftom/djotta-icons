@@ -258,7 +258,7 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
    la plage visible, partage de largeur des chevauchements), `TimelineView`
    (frise par ressource, barres continues de nuit, couloirs) et `Scheduler`
    contrôlable (`date`/`view` + callbacks) avec `SchedulerToolbar` (navigation,
-   titre par vue, sélecteur de vue), 71 tests. Les quatre vues sont rendues.
+   titre par vue, sélecteur de vue). Les cinq vues sont rendues.
 3. **Toolbar** : navigation et sélecteur de vue *faits*. *Fait aussi* : sélecteur
    de date (`DatePickerPopover`, grille maison sur `getMonthMatrix` — `Popover`
    et `react-day-picker` écartés pour éviter une feuille de style externe).
@@ -274,6 +274,8 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
    conservé, sans temporisation) et `onRangeSelect` — glisser ou `Maj` + flèches,
    plage ordonnée, traversée de minuit, aperçu `color-mix()`. *Fait aussi* :
    `EventEditorDialog` (`<dialog>` natif, validation, création et édition).
+   *Fait aussi* : `AgendaView` (liste chronologique par jour, `buildAgenda`,
+   `agendaDays`, jour de début pour le multi-jours), cinquième vue par défaut.
    Restent : drag-move, resize.
 6. **A11y** : grille ARIA, roving tabindex, flèches/PageUp/PageDown, `aria-live`, `axe`.
    *Fait* : grille mois en `grid`/`row`/`gridcell`, `aria-current="date"`,
