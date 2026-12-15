@@ -248,6 +248,9 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
 ### Phase 2 — Scheduler Tailwind (5 à 7 j) — le gros morceau
 
 1. **Modèle** : `EventInput` (start/end réels, `allDay`, `color`, `groupLabel`, `user`, `meta`), tri, **layout des chevauchements** → #5, #21.
+   *Fait* : `@rouftomb/scheduler` expose `normalizeEvents` (validation + `issues`),
+   `fromLegacyEvent` (pont v2), `layoutOverlaps` (grappes par colonnes) et
+   `groupEventsByDay`, avec 21 tests.
 2. **4 vues** : Month, Week, Day, Timeline (+ `agenda`), Tailwind/CSS Grid, sans `Table` MUI.
 3. **Toolbar** : navigation, sélecteur de vue, `Popover` + `react-day-picker`, recherche débouncée, menu d'options, slots → #11, #19, #24.
 4. **i18n** : `locale` + `messages`, RTL (`ar`), formats `Intl`, plus de `localStorage` → #17, #15.

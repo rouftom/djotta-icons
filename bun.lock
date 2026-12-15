@@ -145,6 +145,21 @@
         "react": "^18.3.0 || ^19.0.0",
       },
     },
+    "packages/tailwind/scheduler": {
+      "name": "@rouftomb/scheduler",
+      "version": "0.0.0",
+      "dependencies": {
+        "@rouftomb/core": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/react": "^19.3.4",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+      },
+      "peerDependencies": {
+        "react": "^18.3.0 || ^19.0.0",
+      },
+    },
   },
   "packages": {
     "@andrewbranch/untar.js": ["@andrewbranch/untar.js@1.0.4", "", {}, "sha512-pVXSwPsLuw8IGLo2Di0EaOfsk+ntVvpkk942J/sHYIkwvtKUakEcPh7HBgZ6tuimgzKSEHgCvO4XgQ05DEbwDw=="],
@@ -372,6 +387,8 @@
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.1.2", "", {}, "sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA=="],
 
     "@rouftomb/core": ["@rouftomb/core@workspace:packages/tailwind/core"],
+
+    "@rouftomb/scheduler": ["@rouftomb/scheduler@workspace:packages/tailwind/scheduler"],
 
     "@sindresorhus/is": ["@sindresorhus/is@4.6.0", "", {}, "sha512-t09vSN3MdfsyCHoFcTRCH/iUtG7OJ0CsjzB8cjAmKc/va/kIgeDI/TxsigdncE/4be734m0cvIYwNaV4i2XqAw=="],
 

@@ -5,7 +5,7 @@ génération de licences, en deux gammes.
 
 | Gamme | Paquets | Statut |
 |---|---|---|
-| **Tailwind** (principale) | `@rouftomb/core`, `@rouftomb/scheduler`, `@rouftomb/file-uploader`, `@rouftomb/webcam` | socle `@rouftomb/core` créé ; le reste en Phase 2/3 |
+| **Tailwind** (principale) | `@rouftomb/core`, `@rouftomb/scheduler`, `@rouftomb/file-uploader`, `@rouftomb/webcam` | `core` créé, `scheduler` : couche de données (modèle + layout) ; vues et uploader en Phase 2/3 |
 | **MUI** (maintenue) | `react-mui-scheduler@3.0.0`, `react-mui-fileuploader@1.0.0`, `react-mui-webcam` | **migrée en MUI v9** (webcam encore stub) |
 | **Node** | `license-keygen-next@0.2.2` | publiée, à moderniser (Phase 5) |
 
@@ -24,6 +24,7 @@ packages/
     license-keygen-next/ license-keygen-next     0.2.2 = version npm
   tailwind/
     core/               @rouftomb/core           cn/tokens/hooks/dates — zéro dépendance
+    scheduler/          @rouftomb/scheduler      modèle d'événements + layout des chevauchements
 apps/
   demo/
     scheduler/          démo Vite 8 du scheduler
