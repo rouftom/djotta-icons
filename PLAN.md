@@ -267,7 +267,7 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
 4. **i18n** : `locale` + `messages`, RTL (`ar`), formats `Intl`, plus de `localStorage` → #17, #15.
    *Fait* : dictionnaires 8 langues et `createTranslator` dans `@rouftomb/core`,
    partagés par la gamme Tailwind ; `Scheduler` pose `dir="rtl"` pour `ar`.
-5. **Interaction** : clic cellule #20, clic/double-clic événement #10, sélection de plage, drag-move, resize, suppression clavier, dialogue Radix.
+5. **Interaction** : clic cellule #20, clic/double-clic événement #10, sélection de plage, drag-move, resize, suppression clavier, dialogue de création.
    *Fait* : `onSlotClick(start, end)` sur chaque heure des vues semaine/jour
    (bouton transparent sous les événements), en plus de `onDayClick`.
    *Fait aussi* : `onEventDoubleClick` dans les quatre vues (le clic simple est
@@ -276,7 +276,10 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
    `EventEditorDialog` (`<dialog>` natif, validation, création et édition).
    *Fait aussi* : `AgendaView` (liste chronologique par jour, `buildAgenda`,
    `agendaDays`, jour de début pour le multi-jours), cinquième vue par défaut.
-   Restent : drag-move, resize.
+   *Fait aussi* : drag-move (`onEventMove`) et resize (`onEventResize`) au pas de
+   l'heure, `moveEventRange`/`resizeEventRange` exportés, durée et minutes
+   conservées, clic préservé, multi-jours exclu.
+   Reste : suppression au clavier (`Suppr` sur un événement sélectionné).
 6. **A11y** : grille ARIA, roving tabindex, flèches/PageUp/PageDown, `aria-live`, `axe`.
    *Fait* : grille mois en `grid`/`row`/`gridcell`, `aria-current="date"`,
    roving tabindex, flèches ±1 jour / ±7 jours, `Home`/`End`, `PageUp`/`PageDown`

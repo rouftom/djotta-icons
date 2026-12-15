@@ -91,7 +91,7 @@ export default function App() {
           </label>
 
           <p className="ml-auto text-xs text-slate-500">
-            5 vues · glisser pour sélectionner · recherche · 8 langues · RTL
+            5 vues · glisser, déplacer, redimensionner · recherche · 8 langues · RTL
           </p>
         </div>
 
@@ -112,6 +112,22 @@ export default function App() {
             setLog(`Jour cliqué : ${date.toLocaleDateString(locale)}`)
           }
           onEventDoubleClick={event => setEditor({ event })}
+          onEventMove={(event, range) => {
+            setItems(current =>
+              current.map(item =>
+                item.id === event.id ? { ...item, ...range } : item
+              )
+            )
+            setLog(`« ${event.title} » déplacé`)
+          }}
+          onEventResize={(event, range) => {
+            setItems(current =>
+              current.map(item =>
+                item.id === event.id ? { ...item, ...range } : item
+              )
+            )
+            setLog(`« ${event.title} » redimensionné`)
+          }}
           onSlotClick={(start, end) => setEditor({ range: { start, end } })}
           onRangeSelect={(start, end) => setEditor({ range: { start, end } })}
           onShowMore={(date, dayEvents) =>
