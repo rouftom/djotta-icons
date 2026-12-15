@@ -6,8 +6,8 @@ génération de licences, en deux gammes.
 | Gamme | Paquets | Statut |
 |---|---|---|
 | **Tailwind** (principale) | `@rouftomb/scheduler`, `@rouftomb/file-uploader`, `@rouftomb/webcam`, `@rouftomb/core` | à créer — Phase 2/3 |
-| **MUI** (maintenue) | `react-mui-scheduler`, `react-mui-fileuploader`, `react-mui-webcam` | existante, à migrer **MUI v5 → v9** |
-| **Node** | `license-keygen-next` | `0.2.2` publiée, à moderniser |
+| **MUI** (maintenue) | `react-mui-scheduler@3.0.0`, `react-mui-fileuploader@1.0.0`, `react-mui-webcam` | **migrée en MUI v9** (webcam encore stub) |
+| **Node** | `license-keygen-next@0.2.2` | publiée, à moderniser (Phase 5) |
 
 Le plan complet, l'état des lieux et les décisions techniques sont dans
 [`PLAN.md`](./PLAN.md).
@@ -17,15 +17,45 @@ Le plan complet, l'état des lieux et les décisions techniques sont dans
 ```
 packages/
   mui/
-    scheduler/          react-mui-scheduler      (2.0.4 sur npm, historique importé)
-    fileuploader/       react-mui-fileuploader   (0.5.2 sur npm, historique importé)
-    webcam/             react-mui-webcam         (jamais publié, à créer)
+    scheduler/          react-mui-scheduler      v3 · MUI v9 + React 19
+    fileuploader/       react-mui-fileuploader   v1 · MUI v9 + React 19
+    webcam/             react-mui-webcam         jamais publié, stub
   node/
-    license-keygen-next/ license-keygen-next     (0.2.2 = version npm)
-  tailwind/             @rouftomb/*              (à venir)
+    license-keygen-next/ license-keygen-next     0.2.2 = version npm
+  tailwind/             @rouftomb/*              à venir
 apps/
-  demo-scheduler/       démo CRA héritée, à migrer en Vite (Phase 2)
+  demo/
+    scheduler/          démo Vite 8 du scheduler
+    fileuploader/       démo Vite 8 de l'uploader
 ```
+
+Les démos sont dans les workspaces : elles consomment les paquets via
+`workspace:*` et un alias Vite vers la **source**, donc pas besoin de rebuild ni
+de publication pour tester une modification.
+
+## Outillage
+
+| Rôle | Outil |
+|---|---|
+| Gestionnaire de paquets | bun 1.4 (workspaces, `bun.lock`) |
+| Orchestration | turbo 2.11 |
+| Build des libs | tsdown 0.23 (ESM + CJS + `.d.ts`, sourcemaps) |
+| Démos | Vite 8 + React 19 |
+| Lint / format | ESLint 9 (flat) + Prettier 3.10 |
+| Types | TypeScript 5.9 (typescript-eslint exige `<6.1`) |
+| Tests | `bun test` + happy-dom + Testing Library |
+| Versions / publication | changesets 3 + `publint` + `attw` |
+
+## Démarrage
+
+```bash
+bun install
+bun run check            # lint + typecheck + build + test
+bun run dev              # démos Vite (scheduler :3000, fileuploader :3001)
+```
+
+Scripts par paquet : `build`, `dev`, `typecheck`, `lint`, `test` (plus `assets`
+pour l'uploader, qui régénère le placeholder SVG en data URI).
 
 ## Dépôts GitHub
 
@@ -44,23 +74,11 @@ publique des paquets (npm `repository`, issues, étoiles) et sont alimentés par
 BRANCH=main ./scripts/mirror-packages.sh   # uniquement après validation explicite
 ```
 
-## Démarrage (après Phase 0)
-
-```bash
-bun install
-bun run typecheck
-bun run build
-bun run test
-```
-
-> L'outillage (turbo, eslint flat, tsdown, changesets) n'est pas encore câblé :
-> les scripts racine échouent volontairement tant que la Phase 0 n'est pas faite.
-
 ## Historique
 
 Les paquets de `packages/mui/*` et `packages/node/*` ont été importés avec leur
 historique git complet depuis leurs dépôts d'origine, y compris le travail non
-commité qui y traînait. `apps/demo-scheduler` provient de
+commité qui y traînait. `apps/demo/scheduler` provient de
 `rouftom/react-mui-scheduler-demo`.
 
 L'import a été fait par `git merge -s ours` + `git read-tree --prefix`, donc

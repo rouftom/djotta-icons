@@ -14,7 +14,7 @@
 | react-mui-fileuploader | `packages/mui/fileuploader` | `rouftom/react-mui-fileuploader` | `0.5.2` (janv. 2023) | 2023 |
 | react-mui-webcam | `packages/mui/webcam` | *aucun dépôt (nom libre)* | jamais publié | — |
 | license-keygen-next | `packages/node/license-keygen-next` | `rouftom/license-keygen-next` | `0.2.2` | 2024-05-10 |
-| react-mui-scheduler-demo | `apps/demo-scheduler` | `rouftom/react-mui-scheduler-demo` | privé (CRA) | 2022-05-11 |
+| react-mui-scheduler-demo | `apps/demo/scheduler` | `rouftom/react-mui-scheduler-demo` | privé (CRA) | 2022-05-11 |
 
 Les deux libs MUI étaient des **sous-modules** de l'app CRA `react-material-libs-app`. Elles en ont été extraites **sans perte** :
 
@@ -100,7 +100,7 @@ Conséquences assumées pour notre gamme MUI :
 ### Environnement
 
 - `bun 1.4.2`, `node 26.5`, `git 2.53`, `gh` et npm authentifiés (`rouftomb`) → scope `@rouftomb/*` publiable immédiatement.
-- `/home` à **98 % (8,7 Go libres)** avant purge ; à surveiller, le workspace complet (MUI v9 + Vite + Playwright) pèse 1,5–2 Go.
+- `/home` est passé de 8,7 Go à **~27 Go libres** après purge des caches (`~/.npm/_cacache`, `~/.bun/install/cache`) ; le workspace installé pèse ~1,2 Go.
 
 ---
 
@@ -108,7 +108,7 @@ Conséquences assumées pour notre gamme MUI :
 
 ```
 djotta-libs-oss/
-├── package.json                # bun workspaces (packages/mui/*, packages/node/*, packages/tailwind/*)
+├── package.json                # bun workspaces (packages/{mui,node,tailwind}/*, apps/demo/*)
 ├── bunfig.toml
 ├── tsconfig.base.json
 ├── turbo.json
@@ -128,13 +128,16 @@ djotta-libs-oss/
 │       ├── file-uploader/      @rouftomb/file-uploader  (principal)
 │       └── webcam/             @rouftomb/webcam         (principal)
 └── apps/
-    ├── demo-scheduler/         démo (CRA → Vite 7 en Phase 2)
-    ├── demo-file-uploader/     à créer (Vite 7)
-    ├── demo-webcam/            à créer (Vite 7)
-    └── docs/                   VitePress
+    └── demo/
+        ├── scheduler/          démo Vite 8 (ex-CRA), MUI v9 + React 19
+        ├── fileuploader/       démo Vite 8, MUI v9 + React 19
+        ├── webcam/             à créer (lib encore stub)
+        └── docs/               VitePress
 ```
 
-`apps/*` restent hors `workspaces` tant que `demo-scheduler` est en CRA (sinon `react-scripts` entre dans l'installation). Ajout avec la migration Vite.
+`apps/demo/*` sont dans les `workspaces` : les démos consomment les paquets via
+`workspace:*` et un alias Vite vers la **source**, donc aucune publication ni
+rebuild n'est nécessaire pour tester une modification de lib.
 
 ### Dépôts GitHub : source unique, miroirs
 
@@ -220,10 +223,15 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
 - [x] Sortir les sous-modules, committer le WIP, importer les 4 historiques.
 - [x] Importer `license-keygen-next@0.2.2` (dépôt `main` = version npm).
 - [x] `package.json` racine, `README`, `LICENSE`, `PLAN.md`, `.gitignore`, remotes des 3 dépôts.
-- [ ] Purger le disque (≥ 15 Go libres) avant la première installation.
-- [ ] `bunfig.toml`, `tsconfig.base.json`, ESLint flat + Prettier, `turbo.json`, `scripts/mirror-packages.sh`.
-- [ ] `bun install` + `bun.lock` commité ; `bun run typecheck`/`build` sur les paquets MUI et node.
-- [ ] CI minimale verte (install + lint + typecheck), `gh repo create rouftom/djotta-libs-oss`.
+- [x] Purger le disque (≥ 15 Go libres) avant la première installation — 27 Go libres.
+- [x] `bunfig.toml`, `tsconfig.base.json`, ESLint flat + Prettier, `turbo.json`, `scripts/mirror-packages.sh`.
+- [x] `bun install` + `bun.lock` commité ; `bun run typecheck`/`build` verts sur les paquets MUI et node.
+- [x] CI minimale verte (install + lint + typecheck + build + test) — `ci.yml` écrit.
+- [ ] `gh repo create rouftom/djotta-libs-oss` (création du dépôt distant, hors local).
+
+**Avancement** : outillage câblé (turbo, ESLint 9, Prettier, tsdown, changesets),
+`bun run check` vert (lint 0 erreur, typecheck, build ESM+CJS, 15 tests),
+`publint` + `attw` verts sur les deux paquets MUI, démos Vite 8 opérationnelles.
 
 **Sortie** : workspace qui installe, lint, typecheck et build ; CI verte sur `main`.
 
@@ -245,7 +253,7 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
 4. **i18n** : `locale` + `messages`, RTL (`ar`), formats `Intl`, plus de `localStorage` → #17, #15.
 5. **Interaction** : clic cellule #20, clic/double-clic événement #10, sélection de plage, drag-move, resize, suppression clavier, dialogue Radix.
 6. **A11y** : grille ARIA, roving tabindex, flèches/PageUp/PageDown, `aria-live`, `axe`.
-7. **Démo Vite** : `apps/demo-scheduler` migre la démo existante + playground de props.
+7. **Démo Vite** : `apps/demo/scheduler` migre la démo existante + playground de props.
 8. **Compat API** : `legacyStyle` disparaît, `options.transitionMode` → `transition="fade|zoom|none"`.
 
 **Sortie** : tableau ancien prop → nouveau prop, démo déployée, `0.1.0` publiée.
@@ -259,6 +267,12 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
 **Sortie** : 3 démos Vite, `0.1.0` publiées, matrice navigateurs documentée.
 
 ### Phase 4 — Gamme MUI en v9 (3 à 4 j)
+
+> **Avancée** : `react-mui-scheduler@3.0.0` et `react-mui-fileuploader@1.0.0`
+> sont migrés (MUI 9.6, React 19, `@mui/x-date-pickers` 9, Timeline maison,
+> i18n interne sans `i18next`, `defaultProps` supprimés, `Hidden`/`Grid item`/
+> `PlayCircleOutline`/`InputProps` corrigés, tests + démos Vite). Restent la
+> réécriture TypeScript du scheduler (#12) et `react-mui-webcam` (stub).
 
 Migration **v5 → v9 en une passe** (pas de v8 Material UI), par paquet, codemods officiels à chaque étape.
 
