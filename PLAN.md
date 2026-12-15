@@ -227,7 +227,7 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
 - [x] `bunfig.toml`, `tsconfig.base.json`, ESLint flat + Prettier, `turbo.json`, `scripts/mirror-packages.sh`.
 - [x] `bun install` + `bun.lock` commité ; `bun run typecheck`/`build` verts sur les paquets MUI et node.
 - [x] CI minimale verte (install + lint + typecheck + build + test) — `ci.yml` écrit.
-- [ ] `gh repo create rouftom/djotta-libs-oss` (création du dépôt distant, hors local).
+- [x] `gh repo create rouftom/djotta-libs-oss` — créé **privé**, `main` poussé (108 commits) ; passage en public après la première release.
 
 **Avancement** : outillage câblé (turbo, ESLint 9, Prettier, tsdown, changesets),
 `bun run check` vert (lint 0 erreur, typecheck, build ESM+CJS, 15 tests),

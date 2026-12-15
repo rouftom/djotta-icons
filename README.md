@@ -59,9 +59,11 @@ pour l'uploader, qui régénère le placeholder SVG en data URI).
 
 ## Dépôts GitHub
 
-Le monorepo est la source de vérité ; les dépôts historiques restent la vitrine
-publique des paquets (npm `repository`, issues, étoiles) et sont alimentés par
-`scripts/mirror-packages.sh` sur une branche `monorepo` :
+Le monorepo est la source de vérité (`origin` →
+<https://github.com/rouftom/djotta-libs-oss>, encore **privé**) ; les dépôts
+historiques restent la vitrine publique des paquets (npm `repository`, issues,
+étoiles) et seront alimentés par `scripts/mirror-packages.sh` sur une branche
+`monorepo` après la première release :
 
 | Paquet | Dépôt |
 |---|---|
