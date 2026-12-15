@@ -1,0 +1,9 @@
+[install]
+# Les manifestes de ce monorepo fixent déjà les versions cibles (libs publiables) :
+# `bun add` ne doit pas réintroduire de plage « ^ ».
+exact = true
+
+[test]
+# Le preload est déclaré dans les scripts `test` des paquets : bun ne lit le
+# bunfig.toml de la racine que si la commande y est lancée.
+coverage = false
