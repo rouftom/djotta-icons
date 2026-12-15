@@ -298,6 +298,8 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
    port 3002) consomme le paquet **construit**, change de langue (dont `ar` en
    RTL), de début de semaine et de thème (`tokensToCssText` à chaud).
 8. **Compat API** : `legacyStyle` disparaît, `options.transitionMode` → `transition="fade|zoom|none"`.
+   *Fait* : tableau v2 → v3 dans le README du paquet (événements, options,
+   toolbar, callbacks, ajouts v3) et `fromLegacyEvent` pour le pont.
 
 **Sortie** : tableau ancien prop → nouveau prop, démo déployée, `0.1.0` publiée.
 
