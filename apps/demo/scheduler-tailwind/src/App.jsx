@@ -91,7 +91,7 @@ export default function App() {
           </label>
 
           <p className="ml-auto text-xs text-slate-500">
-            5 vues · glisser, déplacer, redimensionner · recherche · 8 langues · RTL
+            5 vues · glisser, déplacer, redimensionner, Suppr · recherche · 8 langues · RTL
           </p>
         </div>
 
@@ -119,6 +119,10 @@ export default function App() {
               )
             )
             setLog(`« ${event.title} » déplacé`)
+          }}
+          onEventDelete={event => {
+            setItems(current => current.filter(item => item.id !== event.id))
+            setLog(`« ${event.title} » supprimé`)
           }}
           onEventResize={(event, range) => {
             setItems(current =>

@@ -263,7 +263,9 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
    de date (`DatePickerPopover`, grille maison sur `getMonthMatrix` — `Popover`
    et `react-day-picker` écartés pour éviter une feuille de style externe).
    *Fait aussi* : recherche débouncée (`searchable` + `filterEvents`, accents et
-   casse ignorés, 4 vues filtrées). Restent : menu d'options, slots → #19, #24.
+   casse ignorés, 5 vues filtrées). *Fait aussi* : `toolbarExtra` (slot de
+   toolbar) et `renderEvent` (slot de contenu d'événement, #19/#24 côté API).
+   Reste : menu d'options déroulant dans la toolbar.
 4. **i18n** : `locale` + `messages`, RTL (`ar`), formats `Intl`, plus de `localStorage` → #17, #15.
    *Fait* : dictionnaires 8 langues et `createTranslator` dans `@rouftomb/core`,
    partagés par la gamme Tailwind ; `Scheduler` pose `dir="rtl"` pour `ar`.
@@ -279,7 +281,8 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
    *Fait aussi* : drag-move (`onEventMove`) et resize (`onEventResize`) au pas de
    l'heure, `moveEventRange`/`resizeEventRange` exportés, durée et minutes
    conservées, clic préservé, multi-jours exclu.
-   Reste : suppression au clavier (`Suppr` sur un événement sélectionné).
+   *Fait aussi* : suppression au clavier (`Suppr`/`Retour arrière` sans
+   modificateur, `onEventDelete`). L'interaction de la phase 2 est complète.
 6. **A11y** : grille ARIA, roving tabindex, flèches/PageUp/PageDown, `aria-live`, `axe`.
    *Fait* : grille mois en `grid`/`row`/`gridcell`, `aria-current="date"`,
    roving tabindex, flèches ±1 jour / ±7 jours, `Home`/`End`, `PageUp`/`PageDown`
