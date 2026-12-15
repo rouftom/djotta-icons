@@ -241,8 +241,10 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
 - [x] `packages/tailwind/core` : `cn()`, tokens CSS, `useControllableState`, `useMediaQuery`, `useIsomorphicLayoutEffect`, helpers de dates + registre de locales (ar, de, en, es, fr, ja, ko, zh) — 29 tests, zéro dépendance.
 - [x] Gabarit `tsdown` : ESM + CJS + `.d.ts`, `exports` complet, `sideEffects`, `files`, `publishConfig.access`.
 - [x] `publint` + `attw` verts sur `@rouftomb/core` (pas encore de `size-limit`).
-- [ ] `npm publish --dry-run` des paquets (changesets + `release.yml` déjà en place).
-- [ ] Publication d'un `0.0.1-alpha.0` de `@rouftomb/core` (changeset prêt).
+- [x] `npm publish --dry-run` : `@rouftomb/core@0.1.0` (45,8 kB, 10 fichiers) et
+  `@rouftomb/scheduler@0.1.0` (130,2 kB, 10 fichiers), tarballs valides.
+- [ ] Publication de `0.1.0` (`core` + `scheduler`) : versionnée et vérifiée,
+  **en attente de validation explicite** (action irréversible côté npm).
 
 **Sortie** : paquet installable depuis le registry, `attw`/`publint` verts, provenance npm.
 
@@ -301,7 +303,8 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
    *Fait* : tableau v2 → v3 dans le README du paquet (événements, options,
    toolbar, callbacks, ajouts v3) et `fromLegacyEvent` pour le pont.
 
-**Sortie** : tableau ancien prop → nouveau prop, démo déployée, `0.1.0` publiée.
+**Sortie** : tableau ancien prop → nouveau prop (fait), démo (faite), `0.1.0`
+versionnée (publication à valider).
 
 ### Phase 3 — File uploader & webcam Tailwind (3 à 4 j)
 

@@ -23,8 +23,8 @@ packages/
   node/
     license-keygen-next/ license-keygen-next     0.2.2 = version npm
   tailwind/
-    core/               @rouftomb/core           cn/tokens/hooks/dates — zéro dépendance
-    scheduler/          @rouftomb/scheduler      modèle, layout, 4 vues, toolbar
+    core/               @rouftomb/core          0.1.0 · cn/tokens/hooks/dates — zéro dépendance
+    scheduler/          @rouftomb/scheduler     0.1.0 · modèle, layout, 5 vues, toolbar
 apps/
   demo/
     scheduler/          démo Vite 8 du scheduler MUI (alias source)
