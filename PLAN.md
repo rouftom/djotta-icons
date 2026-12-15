@@ -237,11 +237,11 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
 
 ### Phase 1 — Socle & chaîne de publication (1 j)
 
-- [ ] `packages/tailwind/core` : `cn()`, tokens CSS, `useControllableState`, `useMediaQuery`, `useIsomorphicLayoutEffect`, helpers de dates + registre de locales (ar, de, en, es, fr, ja, ko, zh).
-- [ ] Gabarit `tsdown` : ESM + CJS + `.d.ts`, `exports` complet, `sideEffects`, `files`, `publishConfig.access`.
-- [ ] `publint` + `attw` + `size-limit` dans `bun run check`.
-- [ ] Changesets + `release.yml` (OIDC) ; `npm publish --dry-run` des paquets.
-- [ ] Publication d'un `0.0.1-alpha.0` de `@rouftomb/core`.
+- [x] `packages/tailwind/core` : `cn()`, tokens CSS, `useControllableState`, `useMediaQuery`, `useIsomorphicLayoutEffect`, helpers de dates + registre de locales (ar, de, en, es, fr, ja, ko, zh) — 29 tests, zéro dépendance.
+- [x] Gabarit `tsdown` : ESM + CJS + `.d.ts`, `exports` complet, `sideEffects`, `files`, `publishConfig.access`.
+- [x] `publint` + `attw` verts sur `@rouftomb/core` (pas encore de `size-limit`).
+- [ ] `npm publish --dry-run` des paquets (changesets + `release.yml` déjà en place).
+- [ ] Publication d'un `0.0.1-alpha.0` de `@rouftomb/core` (changeset prêt).
 
 **Sortie** : paquet installable depuis le registry, `attw`/`publint` verts, provenance npm.
 
