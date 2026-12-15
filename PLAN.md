@@ -266,6 +266,11 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
    partagés par la gamme Tailwind ; `Scheduler` pose `dir="rtl"` pour `ar`.
 5. **Interaction** : clic cellule #20, clic/double-clic événement #10, sélection de plage, drag-move, resize, suppression clavier, dialogue Radix.
 6. **A11y** : grille ARIA, roving tabindex, flèches/PageUp/PageDown, `aria-live`, `axe`.
+   *Fait* : grille mois en `grid`/`row`/`gridcell`, `aria-current="date"`,
+   roving tabindex, flèches ±1 jour / ±7 jours, `Home`/`End`, `PageUp`/`PageDown`
+   (via `onMonthChange`), `Entrée`/`Espace`, `aria-live` sur le titre.
+   Restent : flèches dans la grille horaire (semaine/jour), piège de focus des
+   dialogues, audit `axe` automatisé.
 7. **Démo Vite** : `apps/demo/scheduler` migre la démo existante + playground de props.
    *Fait (Tailwind)* : `apps/demo/scheduler-tailwind` (Vite 8 + Tailwind v4,
    port 3002) consomme le paquet **construit**, change de langue (dont `ar` en
