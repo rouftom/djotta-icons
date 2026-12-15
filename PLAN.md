@@ -279,7 +279,10 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
    (via `onMonthChange`), `Entrée`/`Espace`, `aria-live` sur le titre.
    *Fait aussi* : flèches dans la grille horaire (`↓`/`↑` d'une heure,
    `←`/`→` d'un jour, `Home`/`End`, `Entrée`/`Espace`) avec *roving tabindex*.
-   Restent : piège de focus des dialogues, audit `axe` automatisé.
+   *Fait aussi* : audit `axe-core` (`src/__tests__/a11y.test.tsx`) sur les
+   quatre vues, l'état vide, le « +n », le sélecteur de date ouvert et une vue
+   arabe ; `color-contrast` désactivé (pas de mise en page sous happy-dom).
+   Reste : piège de focus des dialogues (quand il y en aura un).
 7. **Démo Vite** : `apps/demo/scheduler` migre la démo existante + playground de props.
    *Fait (Tailwind)* : `apps/demo/scheduler-tailwind` (Vite 8 + Tailwind v4,
    port 3002) consomme le paquet **construit**, change de langue (dont `ar` en
