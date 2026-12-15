@@ -255,10 +255,10 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
 2. **4 vues** : Month, Week, Day, Timeline (+ `agenda`), Tailwind/CSS Grid, sans `Table` MUI.
    *Fait* : `MonthView` (grille 6×7, regroupement par jour, journée entière, « +n »),
    `WeekView` (grille horaire, 7 ou 1 colonne, événements rognés sur le jour et
-   la plage visible, partage de largeur des chevauchements) et `Scheduler`
+   la plage visible, partage de largeur des chevauchements), `TimelineView`
+   (frise par ressource, barres continues de nuit, couloirs) et `Scheduler`
    contrôlable (`date`/`view` + callbacks) avec `SchedulerToolbar` (navigation,
-   titre par vue, sélecteur limité aux vues implémentées), 55 tests.
-   Reste Timeline.
+   titre par vue, sélecteur de vue), 71 tests. Les quatre vues sont rendues.
 3. **Toolbar** : navigation et sélecteur de vue *faits* ; restent `Popover` +
    `react-day-picker`, recherche débouncée, menu d'options, slots → #11, #19, #24.
 4. **i18n** : `locale` + `messages`, RTL (`ar`), formats `Intl`, plus de `localStorage` → #17, #15.
