@@ -35,8 +35,8 @@ export default function App() {
             </span>
           </h1>
           <p className="text-sm text-slate-600">
-            Quatre vues (mois, semaine, jour, timeline), tokens{' '}
-            <code className="text-xs">--rt-*</code>, 8 langues, RTL.
+            Quatre vues (mois, semaine, jour, timeline), sélecteur de date,
+            tokens <code className="text-xs">--rt-*</code>, 8 langues, RTL.
             Chevauchements, journée entière et événement de nuit sont dans le
             jeu de données.
           </p>
