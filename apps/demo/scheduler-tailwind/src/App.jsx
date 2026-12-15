@@ -35,9 +35,9 @@ export default function App() {
             </span>
           </h1>
           <p className="text-sm text-slate-600">
-            Vue mois, tokens <code className="text-xs">--rt-*</code>, 8 langues,
-            RTL. Chevauchements, journée entière et événement de nuit sont dans
-            le jeu de données.
+            Vues mois, semaine et jour, tokens <code className="text-xs">--rt-*</code>,
+            8 langues, RTL. Chevauchements, journée entière et événement de nuit
+            sont dans le jeu de données.
           </p>
         </header>
 
@@ -87,7 +87,7 @@ export default function App() {
           </label>
 
           <p className="ml-auto text-xs text-slate-500">
-            vues implémentées : mois uniquement
+            timeline : à venir
           </p>
         </div>
 
