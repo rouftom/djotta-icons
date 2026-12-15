@@ -88,7 +88,7 @@ export default function App() {
           </label>
 
           <p className="ml-auto text-xs text-slate-500">
-            4 vues · recherche · 8 langues · RTL
+            4 vues · glisser pour sélectionner · recherche · 8 langues · RTL
           </p>
         </div>
 
@@ -114,6 +114,11 @@ export default function App() {
           onSlotClick={(start, end) =>
             setLog(
               `Créneau : ${start.toLocaleString(locale)} → ${end.toLocaleTimeString(locale)}`
+            )
+          }
+          onRangeSelect={(start, end) =>
+            setLog(
+              `Plage : ${start.toLocaleString(locale)} → ${end.toLocaleTimeString(locale)}`
             )
           }
           onShowMore={(date, dayEvents) =>
