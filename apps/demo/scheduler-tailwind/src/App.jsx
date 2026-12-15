@@ -108,6 +108,9 @@ export default function App() {
           onDayClick={date =>
             setLog(`Jour cliqué : ${date.toLocaleDateString(locale)}`)
           }
+          onEventDoubleClick={event =>
+            setLog(`Double-clic sur « ${event.title} »`)
+          }
           onSlotClick={(start, end) =>
             setLog(
               `Créneau : ${start.toLocaleString(locale)} → ${end.toLocaleTimeString(locale)}`

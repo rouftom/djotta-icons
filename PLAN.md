@@ -270,7 +270,9 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
 5. **Interaction** : clic cellule #20, clic/double-clic événement #10, sélection de plage, drag-move, resize, suppression clavier, dialogue Radix.
    *Fait* : `onSlotClick(start, end)` sur chaque heure des vues semaine/jour
    (bouton transparent sous les événements), en plus de `onDayClick`.
-   Restent : double-clic, sélection de plage, drag-move, resize, dialogue.
+   *Fait aussi* : `onEventDoubleClick` dans les quatre vues (le clic simple est
+   conservé, sans temporisation). Restent : sélection de plage, drag-move,
+   resize, dialogue.
 6. **A11y** : grille ARIA, roving tabindex, flèches/PageUp/PageDown, `aria-live`, `axe`.
    *Fait* : grille mois en `grid`/`row`/`gridcell`, `aria-current="date"`,
    roving tabindex, flèches ±1 jour / ±7 jours, `Home`/`End`, `PageUp`/`PageDown`
