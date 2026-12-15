@@ -262,7 +262,8 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
 3. **Toolbar** : navigation et sélecteur de vue *faits*. *Fait aussi* : sélecteur
    de date (`DatePickerPopover`, grille maison sur `getMonthMatrix` — `Popover`
    et `react-day-picker` écartés pour éviter une feuille de style externe).
-   Restent : recherche débouncée, menu d'options, slots → #19, #24.
+   *Fait aussi* : recherche débouncée (`searchable` + `filterEvents`, accents et
+   casse ignorés, 4 vues filtrées). Restent : menu d'options, slots → #19, #24.
 4. **i18n** : `locale` + `messages`, RTL (`ar`), formats `Intl`, plus de `localStorage` → #17, #15.
    *Fait* : dictionnaires 8 langues et `createTranslator` dans `@rouftomb/core`,
    partagés par la gamme Tailwind ; `Scheduler` pose `dir="rtl"` pour `ar`.

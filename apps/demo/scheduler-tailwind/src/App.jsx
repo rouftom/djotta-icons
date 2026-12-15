@@ -88,7 +88,7 @@ export default function App() {
           </label>
 
           <p className="ml-auto text-xs text-slate-500">
-            4 vues · 8 langues · RTL
+            4 vues · recherche · 8 langues · RTL
           </p>
         </div>
 
@@ -98,6 +98,7 @@ export default function App() {
           locale={locale}
           weekStartsOn={weekStartsOn}
           maxEventsPerDay={3}
+          searchable
           className="rounded-lg border border-slate-200 bg-white p-3 shadow-sm"
           onEventClick={event =>
             setLog(
