@@ -1,12 +1,8 @@
 {
   "name": "react-mui-webcam",
-  "version": "0.1.0",
-  "description": "Webcam component for React based on @mui (MUI v7 target)",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "files": [
-    "dist"
-  ],
+  "version": "0.0.0",
+  "private": true,
+  "description": "Composant webcam React pour Material UI v9 (non publié — implémentation en Phase 3/4)",
   "keywords": [
     "react",
     "mui",
@@ -16,20 +12,11 @@
   ],
   "author": "rouftom",
   "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/rouftom/djotta-libs-oss.git",
-    "directory": "packages/mui/webcam"
-  },
-  "homepage": "https://github.com/rouftom/djotta-libs-oss/tree/main/packages/mui/webcam",
-  "bugs": {
-    "url": "https://github.com/rouftom/djotta-libs-oss/issues"
-  },
   "peerDependencies": {
-    "@emotion/react": "^11.13.0",
-    "@emotion/styled": "^11.13.0",
-    "@mui/material": "^7.0.0",
-    "react": ">=18 <20",
-    "react-dom": ">=18 <20"
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^9.6.0",
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
   }
 }
