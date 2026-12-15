@@ -192,8 +192,9 @@ tests `bun test`, `files: ["dist"]`, mêmes exports publics pour ne pas casser l
 
 ### Contrat de styling de la gamme Tailwind
 
-1. **Source (recommandé)** : `@import "@rouftomb/scheduler/styles.css";` + `@source "../node_modules/@rouftomb/scheduler/dist";` — tokens (`--color-scheduler-*`) surchargeables.
-2. **Précompilé** : `@rouftomb/scheduler/styles.compiled.css` (scope `.rts-root`) pour les projets sans Tailwind.
+1. **Composants** : classes utilitaires Tailwind + variables `--rt-*` (tokens de `@rouftomb/core`) en valeurs arbitraires, **avec repli en dur** (`bg-[var(--rt-color-surface,#ffffff)]`) : la vue reste lisible avant toute configuration.
+2. **Hôte Tailwind v4** : `@source "../node_modules/@rouftomb/scheduler/dist";` + `tokensToCssText()` injecté dans le `<head>` (ou `--rt-*` définies à la main). Tailwind v3 : ajouter le même chemin à `content`.
+3. **Précompilé (plus tard)** : `@rouftomb/scheduler/styles.compiled.css` scopé, pour les projets sans Tailwind.
 
 ### API de la nouvelle gamme (esquisse)
 
@@ -252,8 +253,15 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
    `fromLegacyEvent` (pont v2), `layoutOverlaps` (grappes par colonnes) et
    `groupEventsByDay`, avec 21 tests.
 2. **4 vues** : Month, Week, Day, Timeline (+ `agenda`), Tailwind/CSS Grid, sans `Table` MUI.
-3. **Toolbar** : navigation, sélecteur de vue, `Popover` + `react-day-picker`, recherche débouncée, menu d'options, slots → #11, #19, #24.
+   *Fait* : `MonthView` (grille 6×7, regroupement par jour, journée entière, « +n »)
+   et `Scheduler` contrôlable (`date`/`view` + callbacks) avec `SchedulerToolbar`
+   (navigation, titre par vue, sélecteur limité aux vues implémentées), 37 tests.
+   Restent Week, Day et Timeline.
+3. **Toolbar** : navigation et sélecteur de vue *faits* ; restent `Popover` +
+   `react-day-picker`, recherche débouncée, menu d'options, slots → #11, #19, #24.
 4. **i18n** : `locale` + `messages`, RTL (`ar`), formats `Intl`, plus de `localStorage` → #17, #15.
+   *Fait* : dictionnaires 8 langues et `createTranslator` dans `@rouftomb/core`,
+   partagés par la gamme Tailwind ; `Scheduler` pose `dir="rtl"` pour `ar`.
 5. **Interaction** : clic cellule #20, clic/double-clic événement #10, sélection de plage, drag-move, resize, suppression clavier, dialogue Radix.
 6. **A11y** : grille ARIA, roving tabindex, flèches/PageUp/PageDown, `aria-live`, `axe`.
 7. **Démo Vite** : `apps/demo/scheduler` migre la démo existante + playground de props.
