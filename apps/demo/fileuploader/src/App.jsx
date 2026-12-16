@@ -318,14 +318,13 @@ export default function App() {
                       </ListItemIcon>
                       <ListItemText
                         primary={file.name}
-                        primaryTypographyProps={{
-                          variant: 'body2',
-                          noWrap: true
-                        }}
                         secondary={`${formatSize(file.size)} · ${
                           file.type || 'type inconnu'
                         }`}
-                        secondaryTypographyProps={{ variant: 'caption' }}
+                        slotProps={{
+                          primary: { variant: 'body2', noWrap: true },
+                          secondary: { variant: 'caption' }
+                        }}
                       />
                     </ListItem>
                   ))}
