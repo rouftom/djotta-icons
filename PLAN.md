@@ -306,13 +306,25 @@ Pas de compatibilité MUI dans cette gamme : guide de migration fourni (`apps/do
 **Sortie** : tableau ancien prop → nouveau prop (fait), démo (faite), `0.1.0`
 versionnée (publication à valider).
 
-### Phase 3 — File uploader & webcam Tailwind (3 à 4 j)
-
-**File uploader** : dropzone (dnd + `paste`), validation centralisée (MIME, `allowedExtensions` avec parsing correct → #32/#33/#25, taille, dimensions, `maxUploadFiles` → #24, doublons), `accept`/`multiple`/`capture`, liste triable, aperçus, progression **par fichier** via adaptateur (`onUpload`, `uploadFile`, `abort`, retry), erreurs traduisibles → #19, `defaultFiles` resynchronisé → #31, API headless (`useFileUpload`) + preset stylé, identité par `id` → #26.
+**File uploader** — *fait* : `@rouftomb/uploader` expose `validateFiles`
+(MIME/`accept` avec jokers, `allowedExtensions` normalisés — `.PNG`, `png`,
+`*.png` → `png` → #32/#33/#25, taille, `maxFiles` comptant l'existant → #24,
+doublons nom+taille+date → #26, dimensions d'image après décodage),
+`useFileUpload` (adaptateur `uploadFile(file, { onProgress, signal })`,
+`autoUpload`, `maxConcurrent`, progression par fichier, annulation, reprise,
+aperçus, `defaultFiles` resynchronisé → #31) et le preset `Uploader`
+(glisser-déposer, `paste`, sélecteur, liste avec progression/`progressbar`,
+refus dans une région `role="alert"`, `renderFile`, `className` par partie).
+Libellés dans `@rouftomb/core` (`UPLOADER_MESSAGES`, 8 langues) →
+`createUploaderTranslator` / `useUploaderTranslator` (#19). Démo
+`apps/demo/uploader-tailwind` (port 3003), 52 tests (modèle, hook, composant,
+axe). Reste : liste triable par glisser-déposer (volontairement écartée),
+`capture` (l'input natif le porte déjà via `accept` sur mobile).
 
 **Webcam** : `useWebcam` (devices, bascule caméra, contraintes, états permission/erreur, cleanup), `<Webcam>` (miroir, overlays, `aspect-ratio`), capture photo → `Blob`, `MediaRecorder` (webm/mp4, timer, taille), galerie, téléchargement/partage, vumètre, cas Safari/iOS. Référence : `packages/mui/webcam/reference/*`.
 
-**Sortie** : 3 démos Vite, `0.1.0` publiées, matrice navigateurs documentée.
+**Sortie** : 3 démos Vite (scheduler, uploader, webcam), `0.1.0` publiées,
+matrice navigateurs documentée.
 
 ### Phase 4 — Gamme MUI en v9 (3 à 4 j)
 

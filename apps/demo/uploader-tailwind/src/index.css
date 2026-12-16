@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+
+/*
+ * La démo consomme le paquet construit : Tailwind doit scanner `dist/` pour y
+ * trouver les classes des composants. Un utilisateur de `@rouftomb/uploader`
+ * fait exactement la même chose.
+ */
+@source '../../../../packages/tailwind/uploader/dist';
+
+/* Les tokens `--rt-*` sont injectés à l'exécution par `src/theme.js`
+   (`tokensToCssText`), pour montrer comment changer de thème sans rebuild. */
