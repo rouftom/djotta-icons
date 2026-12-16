@@ -7,7 +7,7 @@ key generation, in two product lines.
 | ---------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Tailwind** (primary) | `@rouftomb/core`, `@rouftomb/scheduler`, `@rouftomb/uploader`, `@rouftomb/webcam` | `core` (foundation + i18n), `scheduler` (model, layout, 5 views, toolbar, interaction), `uploader` (validation, dropzone, progress) and `webcam` (capture, recording, gallery) |
 | **MUI**                | `react-mui-scheduler@3.3.0`, `react-mui-fileuploader@1.2.0`, `react-mui-webcam`   | MUI v9 + React 19 (webcam is still a stub)                                                                                                                                     |
-| **Node**               | `license-keygen-next@0.3.0`                                                       | published                                                                                                                                                                      |
+| **Node**               | `license-keygen-next@0.3.1`                                                       | published                                                                                                                                                                      |
 
 ## Layout
 
@@ -18,7 +18,7 @@ packages/
     fileuploader/       react-mui-fileuploader   v1 · MUI v9 + React 19
     webcam/             react-mui-webcam         stub, not published yet
   node/
-    license-keygen-next/ license-keygen-next     0.3.0 = npm version
+    license-keygen-next/ license-keygen-next     0.3.1 = npm version
   tailwind/
     core/               @rouftomb/core          0.3.0 · cn/tokens/hooks/dates - zero dependency
     scheduler/          @rouftomb/scheduler     0.4.0 · model, layout, 5 views, toolbar
