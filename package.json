@@ -21,7 +21,7 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "lint": "turbo run lint",
-    "dev": "turbo run dev",
+    "dev": "turbo run dev --concurrency=20",
     "check": "bun run lint && bun run typecheck && bun run build && bun run test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
