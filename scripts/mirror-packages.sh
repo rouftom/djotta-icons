@@ -4,6 +4,7 @@
 #
 #   ./scripts/mirror-packages.sh            # pousse sur la branche "monorepo"
 #   BRANCH=main ./scripts/mirror-packages.sh  # à ne faire qu'après validation explicite
+#   ONLY=packages/tailwind ./scripts/mirror-packages.sh  # un sous-ensemble
 #
 # Le monorepo reste la source de vérité. Les dépôts historiques servent de
 # vitrine publique (npm "repository", étoiles, issues) : on n'y pousse jamais
@@ -13,6 +14,8 @@ set -euo pipefail
 
 BRANCH="${BRANCH:-monorepo}"
 DRY_RUN="${DRY_RUN:-0}"
+# Préfixe facultatif : ne miroite que les paquets qui commencent par cette chaîne.
+ONLY="${ONLY:-}"
 
 # paquet:remote (les remotes sont déclarés dans .git/config)
 MIRRORS=(
@@ -31,6 +34,10 @@ for entry in "${MIRRORS[@]}"; do
   prefix="${entry%%:*}"
   remote="${entry##*:}"
   branch="mirror-$(basename "$prefix")"
+
+  if [ -n "$ONLY" ] && [[ "$prefix" != "$ONLY"* ]]; then
+    continue
+  fi
 
   if [ ! -d "$prefix" ]; then
     echo "!! $prefix introuvable, miroir ignoré" >&2
