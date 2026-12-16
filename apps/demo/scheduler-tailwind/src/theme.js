@@ -9,16 +9,36 @@ export const themes = {
 }
 
 /**
+ * Palette sombre : mêmes rôles que les tokens clairs, contrastes AA sur le
+ * fond et les surfaces. En sombre, la primaire est éclaircie pour rester lisible
+ * sur `surface`.
+ */
+const darkColors = {
+  background: '#0b1120',
+  surface: '#111827',
+  surfaceMuted: '#1e293b',
+  border: '#334155',
+  foreground: '#f1f5f9',
+  foregroundMuted: '#94a3b8',
+  primaryForeground: '#ffffff',
+  focus: '#60a5fa'
+}
+
+/**
  * Injecte la règle `:root { --rt-* }` dans le document.
  *
  * C'est l'API publique de thème du socle : aucun CSS à builder, la même
  * fonction marche en SSR (`<style>` rendu côté serveur) et côté client.
  */
-export function applyTheme(name = 'blue') {
+export function applyTheme(name = 'blue', mode = 'light') {
   const theme = themes[name] ?? themes.blue
   const css = tokensToCssText(
     createTokens({
-      color: { primary: theme.primary, secondary: theme.secondary }
+      color: {
+        primary: theme.primary,
+        secondary: theme.secondary,
+        ...(mode === 'dark' ? darkColors : {})
+      }
     })
   )
 
@@ -31,4 +51,7 @@ export function applyTheme(name = 'blue') {
   }
 
   style.textContent = css
+  // Les contrôles natifs (datetime-local, scrollbars) suivent le mode.
+  document.documentElement.style.colorScheme = mode
+  document.documentElement.dataset.mode = mode
 }
