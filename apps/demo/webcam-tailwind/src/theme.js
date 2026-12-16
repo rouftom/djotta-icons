@@ -27,22 +27,30 @@ const darkColors = {
 }
 
 /**
- * Injecte la règle `:root { --rt-* }` dans le document.
+ * Jetons complets du thème courant.
  *
- * C'est l'API publique de thème du socle : aucun CSS à builder, la même
- * fonction marche en SSR (`<style>` rendu côté serveur) et côté client.
+ * La démo les confie à `<ThemeProvider global>` : les libs Tailwind ne lisent
+ * que les variables `--rt-*`, un seul provider suffit donc à uniformiser
+ * scheduler, uploader et webcam.
+ */
+export function createThemeTokens(name = 'blue', mode = 'light') {
+  const theme = themes[name] ?? themes.blue
+
+  return createTokens({
+    color: {
+      primary: theme.primary,
+      secondary: theme.secondary,
+      ...(mode === 'dark' ? darkColors : {})
+    }
+  })
+}
+
+/**
+ * Pose les tokens avant le premier rendu (évite un flash de couleurs).
+ * `ThemeProvider` reprend ensuite la main à chaque changement de thème.
  */
 export function applyTheme(name = 'blue', mode = 'light') {
-  const theme = themes[name] ?? themes.blue
-  const css = tokensToCssText(
-    createTokens({
-      color: {
-        primary: theme.primary,
-        secondary: theme.secondary,
-        ...(mode === 'dark' ? darkColors : {})
-      }
-    })
-  )
+  const css = tokensToCssText(createThemeTokens(name, mode))
 
   let style = document.getElementById('rt-tokens')
 
@@ -54,4 +62,5 @@ export function applyTheme(name = 'blue', mode = 'light') {
 
   style.textContent = css
   document.documentElement.style.colorScheme = mode
+  document.documentElement.dataset.mode = mode
 }

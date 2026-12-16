@@ -8,19 +8,18 @@ export const themes = {
   rose: { label: 'Rose', primary: '#e11d48', secondary: '#9f1239' }
 }
 
-/**
- * Injecte la règle `:root { --rt-* }` dans le document.
- *
- * C'est l'API publique de thème du socle : aucun CSS à builder, la même
- * fonction marche en SSR (`<style>` rendu côté serveur) et côté client.
- */
-export function applyTheme(name = 'blue') {
+/** Jetons complets du thème courant, posés par `<ThemeProvider global>`. */
+export function createThemeTokens(name = 'blue') {
   const theme = themes[name] ?? themes.blue
-  const css = tokensToCssText(
-    createTokens({
-      color: { primary: theme.primary, secondary: theme.secondary }
-    })
-  )
+
+  return createTokens({
+    color: { primary: theme.primary, secondary: theme.secondary }
+  })
+}
+
+/** Pose les tokens avant le premier rendu (évite un flash de couleurs). */
+export function applyTheme(name = 'blue') {
+  const css = tokensToCssText(createThemeTokens(name))
 
   let style = document.getElementById('rt-tokens')
 
