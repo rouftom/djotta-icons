@@ -70,10 +70,9 @@ data URI.
 
 The monorepo is the source of truth (`origin` →
 <https://github.com/rouftom/djotta-libs-oss>, still **private**); each package
-has its own dedicated repository (npm `repository`, issues, stars) and will be
-fed by `scripts/mirror-packages.sh` on a `monorepo` branch after the first
-release. The MUI and `license-keygen-next` repositories are public; the four
-Tailwind repositories are **private** until their first npm release:
+has its own dedicated repository (npm `repository`, issues, stars), kept in
+sync by `scripts/mirror-packages.sh` on a `monorepo` branch after each release.
+All packages are published on npm:
 
 | Package                             | Repository                                            |
 | ----------------------------------- | ----------------------------------------------------- |
