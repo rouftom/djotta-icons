@@ -43,6 +43,7 @@ export default function App() {
   const [files, setFiles] = useState([])
   const [error, setError] = useState(null)
   const [multiFile, setMultiFile] = useState(true)
+  const [cards, setCards] = useState(false)
   const [getBase64, setGetBase64] = useState(false)
   const [maxFileSize, setMaxFileSize] = useState(10)
   const [acceptedType, setAcceptedType] = useState('*/*')
@@ -180,6 +181,16 @@ export default function App() {
                   }
                   label="getBase64"
                 />
+                <FormControlLabel
+                  control={
+                    <Switch
+                      size="small"
+                      checked={cards}
+                      onChange={event => setCards(event.target.checked)}
+                    />
+                  }
+                  label="filesLayout = cards"
+                />
                 <TextField
                   label="maxFileSize (Mo)"
                   type="number"
@@ -216,8 +227,9 @@ export default function App() {
                   sx={{ pt: 1 }}
                 >
                   La zone de dépôt prend un fond doux teinté par la primaire du
-                  thème, en clair comme en sombre, et garde le glisser-déposer
-                  actif.
+                  thème, sans bordure, et garde le glisser-déposer actif. «
+                  filesLayout = cards » range les pièces jointes en cartes sur
+                  une, deux ou trois colonnes.
                 </Typography>
               </Stack>
             </Box>
@@ -240,6 +252,7 @@ export default function App() {
               maxFileSize={maxFileSize}
               maxUploadFiles={0}
               maxFilesContainerHeight={420}
+              filesLayout={cards ? 'cards' : 'list'}
               acceptedType={acceptedType}
               errorSizeMessage="Le fichier dépasse la taille maximale autorisée."
               allowedExtensions={['jpg', 'jpeg', 'png', 'pdf']}
