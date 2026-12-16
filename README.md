@@ -71,16 +71,21 @@ Scripts par paquet : `build`, `dev`, `typecheck`, `lint`, `test`. Le paquet MUI
 ## Dépôts GitHub
 
 Le monorepo est la source de vérité (`origin` →
-<https://github.com/rouftom/djotta-libs-oss>, encore **privé**) ; les dépôts
-historiques restent la vitrine publique des paquets (npm `repository`, issues,
-étoiles) et seront alimentés par `scripts/mirror-packages.sh` sur une branche
-`monorepo` après la première release :
+<https://github.com/rouftom/djotta-libs-oss>, encore **privé**) ; chaque paquet
+a son dépôt dédié (npm `repository`, issues, étoiles) et sera alimenté par
+`scripts/mirror-packages.sh` sur une branche `monorepo` après la première
+release. Les dépôts MUI et `license-keygen-next` sont publics ; les quatre
+dépôts Tailwind sont **privés** jusqu'à leur première release npm :
 
 | Paquet | Dépôt |
 |---|---|
 | `packages/mui/scheduler` | <https://github.com/rouftom/react-mui-scheduler> |
 | `packages/mui/fileuploader` | <https://github.com/rouftom/react-mui-fileuploader> |
 | `packages/node/license-keygen-next` | <https://github.com/rouftom/license-keygen-next> |
+| `packages/tailwind/core` | <https://github.com/rouftom/react-tailwind-core> |
+| `packages/tailwind/scheduler` | <https://github.com/rouftom/react-tailwind-scheduler> |
+| `packages/tailwind/uploader` | <https://github.com/rouftom/react-tailwind-uploader> |
+| `packages/tailwind/webcam` | <https://github.com/rouftom/react-tailwind-webcam> |
 
 ```bash
 ./scripts/mirror-packages.sh            # dry-run possible : DRY_RUN=1 ./scripts/mirror-packages.sh

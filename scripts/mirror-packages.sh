@@ -19,6 +19,10 @@ MIRRORS=(
   "packages/mui/scheduler:scheduler"
   "packages/mui/fileuploader:fileuploader"
   "packages/node/license-keygen-next:license-keygen"
+  "packages/tailwind/core:tailwind-core"
+  "packages/tailwind/scheduler:tailwind-scheduler"
+  "packages/tailwind/uploader:tailwind-uploader"
+  "packages/tailwind/webcam:tailwind-webcam"
 )
 
 git rev-parse --verify HEAD >/dev/null
