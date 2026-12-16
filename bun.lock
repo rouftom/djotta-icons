@@ -113,7 +113,7 @@
     },
     "packages/mui/fileuploader": {
       "name": "react-mui-fileuploader",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "devDependencies": {
         "@emotion/react": "^11.14.0",
         "@emotion/styled": "^11.14.1",
@@ -133,7 +133,7 @@
     },
     "packages/mui/scheduler": {
       "name": "react-mui-scheduler",
-      "version": "3.0.0",
+      "version": "3.1.0",
       "dependencies": {
         "prop-types": "^15.8.1",
       },
@@ -185,7 +185,7 @@
     },
     "packages/tailwind/core": {
       "name": "@rouftomb/core",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "devDependencies": {
         "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
@@ -198,7 +198,7 @@
     },
     "packages/tailwind/scheduler": {
       "name": "@rouftomb/scheduler",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "dependencies": {
         "@rouftomb/core": "workspace:^",
       },
@@ -213,7 +213,7 @@
     },
     "packages/tailwind/uploader": {
       "name": "@rouftomb/uploader",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "dependencies": {
         "@rouftomb/core": "workspace:^",
       },
@@ -228,7 +228,7 @@
     },
     "packages/tailwind/webcam": {
       "name": "@rouftomb/webcam",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "dependencies": {
         "@rouftomb/core": "workspace:^",
       },
