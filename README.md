@@ -66,6 +66,14 @@ Per-package scripts: `build`, `dev`, `typecheck`, `lint`, `test`. The MUI
 `fileuploader` package adds `assets`, which regenerates its SVG placeholder as a
 data URI.
 
+## Branch workflow
+
+Changes land on `dev`. Once the checks pass, `dev` is merged into `test` for
+validation, then `test` is merged into `main`; releases and npm publishing run
+from `main` via changesets. Do not commit directly to `test` or `main`: promote
+them with fast-forward merges. CI runs on pushes to `dev`, `test` and `main`,
+while the release workflow listens to `main` only.
+
 ## GitHub repositories
 
 The monorepo is the source of truth (`origin` →
