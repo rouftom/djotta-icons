@@ -5,7 +5,7 @@ génération de licences, en deux gammes.
 
 | Gamme | Paquets | Statut |
 |---|---|---|
-| **Tailwind** (principale) | `@rouftomb/core`, `@rouftomb/scheduler`, `@rouftomb/uploader`, `@rouftomb/webcam` | `core` (socle + i18n), `scheduler` (modèle, layout, 5 vues, toolbar, interaction) et `uploader` (validation, dropzone, progression) ; webcam en Phase 3 |
+| **Tailwind** (principale) | `@rouftomb/core`, `@rouftomb/scheduler`, `@rouftomb/uploader`, `@rouftomb/webcam` | `core` (socle + i18n), `scheduler` (modèle, layout, 5 vues, toolbar, interaction), `uploader` (validation, dropzone, progression) et `webcam` (capture, enregistrement, galerie) |
 | **MUI** (maintenue) | `react-mui-scheduler@3.0.0`, `react-mui-fileuploader@1.0.0`, `react-mui-webcam` | **migrée en MUI v9** (webcam encore stub) |
 | **Node** | `license-keygen-next@0.2.2` | publiée, à moderniser (Phase 5) |
 
@@ -26,12 +26,14 @@ packages/
     core/               @rouftomb/core          0.1.0 · cn/tokens/hooks/dates — zéro dépendance
     scheduler/          @rouftomb/scheduler     0.1.0 · modèle, layout, 5 vues, toolbar
     uploader/           @rouftomb/uploader      0.1.0 · validation, dropzone, useFileUpload
+    webcam/             @rouftomb/webcam        0.1.0 · capture, MediaRecorder, galerie
 apps/
   demo/
     scheduler/          démo Vite 8 du scheduler MUI (alias source)
     fileuploader/       démo Vite 8 de l'uploader MUI (alias source)
     scheduler-tailwind/ démo Vite 8 + Tailwind v4 de @rouftomb/scheduler (dist)
     uploader-tailwind/  démo Vite 8 + Tailwind v4 de @rouftomb/uploader (dist)
+    webcam-tailwind/    démo Vite 8 + Tailwind v4 de @rouftomb/webcam (dist)
 ```
 
 Les démos MUI sont dans les workspaces : elles consomment les paquets via
@@ -59,8 +61,8 @@ elle importe le paquet **construit**, pour valider le contrat de styling
 bun install
 bun run check            # lint + typecheck + build + test
 bun run dev              # démos Vite (scheduler :3000, fileuploader :3001,
-                         # scheduler-tailwind :3002 et uploader-tailwind :3003
-                         # après un `bun run build`)
+                         # scheduler-tailwind :3002, uploader-tailwind :3003
+                         # et webcam-tailwind :3004 après un `bun run build`)
 ```
 
 Scripts par paquet : `build`, `dev`, `typecheck`, `lint`, `test`. Le paquet MUI

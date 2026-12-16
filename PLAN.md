@@ -321,10 +321,22 @@ Libellés dans `@rouftomb/core` (`UPLOADER_MESSAGES`, 8 langues) →
 axe). Reste : liste triable par glisser-déposer (volontairement écartée),
 `capture` (l'input natif le porte déjà via `accept` sur mobile).
 
-**Webcam** : `useWebcam` (devices, bascule caméra, contraintes, états permission/erreur, cleanup), `<Webcam>` (miroir, overlays, `aspect-ratio`), capture photo → `Blob`, `MediaRecorder` (webm/mp4, timer, taille), galerie, téléchargement/partage, vumètre, cas Safari/iOS. Référence : `packages/mui/webcam/reference/*`.
+**Webcam** — *fait* : `@rouftomb/webcam` expose `useWebcam` (permission, flux
+rattaché au `<video>`, bascule de caméra par `deviceId`, erreurs normalisées,
+capture photo), `useMediaRecorder` (webm vp9/vp8, repli mp4 avc1 pour Safari,
+chronomètre, clôture quand le flux change), `useMediaGallery` (URL d'objet
+révoquées au retrait et au démontage), `downloadMedia` / `shareMedia` (Web Share
+avec repli sur le téléchargement), `useAudioLevel` (vumètre `AnalyserNode`) et le
+preset `Webcam` (miroir, overlay d'état, `aspect-ratio`, galerie, boutons
+nommés). Libellés dans `@rouftomb/core` (`WEBCAM_MESSAGES`, 8 langues) →
+`createWebcamTranslator` / `useWebcamTranslator`. Démo
+`apps/demo/webcam-tailwind` (port 3004), 49 tests (erreurs, format, médias,
+hook, recorder, galerie, composant, axe). Matrice navigateurs et limites
+(HTTPS/`localhost`, geste utilisateur iOS, mp4 Safari, `in-use`) dans le README.
+Reste : pas de filtres, d'impression ni de dialogue plein écran (écartés).
 
-**Sortie** : 3 démos Vite (scheduler, uploader, webcam), `0.1.0` publiées,
-matrice navigateurs documentée.
+**Sortie** : les démos Vite (scheduler, uploader, webcam), versions `0.1.0`
+prêtes — publication à valider —, matrice navigateurs documentée.
 
 ### Phase 4 — Gamme MUI en v9 (3 à 4 j)
 
