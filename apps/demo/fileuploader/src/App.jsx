@@ -23,6 +23,8 @@ import {
 } from '@mui/material'
 import Brightness4Icon from '@mui/icons-material/Brightness4'
 import Brightness7Icon from '@mui/icons-material/Brightness7'
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft'
+import ChevronRightIcon from '@mui/icons-material/ChevronRight'
 import CloudUploadIcon from '@mui/icons-material/CloudUpload'
 import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile'
 import FileUpload from 'react-mui-fileuploader'
@@ -36,6 +38,8 @@ const formatSize = (size = 0) =>
 
 export default function App() {
   const [mode, setMode] = useState('light')
+  const [leftOpen, setLeftOpen] = useState(true)
+  const [rightOpen, setRightOpen] = useState(true)
   const [files, setFiles] = useState([])
   const [error, setError] = useState(null)
   const [multiFile, setMultiFile] = useState(true)
@@ -91,6 +95,46 @@ export default function App() {
                 )}
               </IconButton>
             </Tooltip>
+            <Tooltip
+              title={leftOpen ? 'Masquer les options' : 'Afficher les options'}
+            >
+              <IconButton
+                size="small"
+                color="inherit"
+                aria-label={
+                  leftOpen ? 'Masquer les options' : 'Afficher les options'
+                }
+                aria-pressed={leftOpen}
+                onClick={() => setLeftOpen(current => !current)}
+              >
+                {leftOpen ? (
+                  <ChevronLeftIcon fontSize="small" />
+                ) : (
+                  <ChevronRightIcon fontSize="small" />
+                )}
+              </IconButton>
+            </Tooltip>
+            <Tooltip
+              title={
+                rightOpen ? 'Masquer les fichiers' : 'Afficher les fichiers'
+              }
+            >
+              <IconButton
+                size="small"
+                color="inherit"
+                aria-label={
+                  rightOpen ? 'Masquer les fichiers' : 'Afficher les fichiers'
+                }
+                aria-pressed={rightOpen}
+                onClick={() => setRightOpen(current => !current)}
+              >
+                {rightOpen ? (
+                  <ChevronRightIcon fontSize="small" />
+                ) : (
+                  <ChevronLeftIcon fontSize="small" />
+                )}
+              </IconButton>
+            </Tooltip>
           </Toolbar>
           <Divider />
         </AppBar>
@@ -99,80 +143,84 @@ export default function App() {
           {/* Colonne d'options */}
           <Box
             component="aside"
+            aria-hidden={!leftOpen}
+            inert={!leftOpen}
             sx={{
-              width: 260,
+              width: leftOpen ? 260 : 0,
               flexShrink: 0,
-              borderRight: 1,
+              borderRight: leftOpen ? 1 : 0,
               borderColor: 'divider',
               bgcolor: 'background.paper',
-              overflowY: 'auto',
-              p: 2
+              overflow: 'hidden',
+              transition: 'width 200ms ease'
             }}
           >
-            <Typography variant="overline" color="text.secondary">
-              Options
-            </Typography>
-            <Stack spacing={1} sx={{ mt: 1 }}>
-              <FormControlLabel
-                control={
-                  <Switch
-                    size="small"
-                    checked={multiFile}
-                    onChange={event => setMultiFile(event.target.checked)}
-                  />
-                }
-                label="multiFile"
-              />
-              <FormControlLabel
-                control={
-                  <Switch
-                    size="small"
-                    checked={getBase64}
-                    onChange={event => setGetBase64(event.target.checked)}
-                  />
-                }
-                label="getBase64"
-              />
-              <TextField
-                label="maxFileSize (Mo)"
-                type="number"
-                value={maxFileSize}
-                onChange={event => setMaxFileSize(Number(event.target.value))}
-                fullWidth
-              />
-              <TextField
-                label="acceptedType"
-                value={acceptedType}
-                onChange={event => setAcceptedType(event.target.value)}
-                fullWidth
-              />
-
-              <Divider sx={{ my: 1 }} />
-
-              <Typography variant="caption" color="text.secondary">
-                Extensions autorisées
+            <Box sx={{ width: 260, height: '100%', overflowY: 'auto', p: 2 }}>
+              <Typography variant="overline" color="text.secondary">
+                Options
               </Typography>
-              <Stack
-                direction="row"
-                spacing={0.5}
-                useFlexGap
-                sx={{ flexWrap: 'wrap' }}
-              >
-                {['jpg', 'jpeg', 'png', 'pdf'].map(extension => (
-                  <Chip key={extension} size="small" label={extension} />
-                ))}
+              <Stack spacing={1} sx={{ mt: 1 }}>
+                <FormControlLabel
+                  control={
+                    <Switch
+                      size="small"
+                      checked={multiFile}
+                      onChange={event => setMultiFile(event.target.checked)}
+                    />
+                  }
+                  label="multiFile"
+                />
+                <FormControlLabel
+                  control={
+                    <Switch
+                      size="small"
+                      checked={getBase64}
+                      onChange={event => setGetBase64(event.target.checked)}
+                    />
+                  }
+                  label="getBase64"
+                />
+                <TextField
+                  label="maxFileSize (Mo)"
+                  type="number"
+                  value={maxFileSize}
+                  onChange={event => setMaxFileSize(Number(event.target.value))}
+                  fullWidth
+                />
+                <TextField
+                  label="acceptedType"
+                  value={acceptedType}
+                  onChange={event => setAcceptedType(event.target.value)}
+                  fullWidth
+                />
+
+                <Divider sx={{ my: 1 }} />
+
+                <Typography variant="caption" color="text.secondary">
+                  Extensions autorisées
+                </Typography>
+                <Stack
+                  direction="row"
+                  spacing={0.5}
+                  useFlexGap
+                  sx={{ flexWrap: 'wrap' }}
+                >
+                  {['jpg', 'jpeg', 'png', 'pdf'].map(extension => (
+                    <Chip key={extension} size="small" label={extension} />
+                  ))}
+                </Stack>
+
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  sx={{ pt: 1 }}
+                >
+                  La zone de dépôt prend un fond doux teinté par la primaire du
+                  thème, en clair comme en sombre, et garde le glisser-déposer
+                  actif.
+                </Typography>
               </Stack>
-
-              <Typography
-                variant="caption"
-                color="text.secondary"
-                sx={{ pt: 1 }}
-              >
-                La zone de dépôt prend un fond doux teinté par la primaire du
-                thème, en clair comme en sombre, et garde le glisser-déposer
-                actif.
-              </Typography>
-            </Stack>
+            </Box>
           </Box>
 
           {/* Zone principale */}
@@ -221,52 +269,56 @@ export default function App() {
           {/* Colonne des fichiers reçus */}
           <Box
             component="aside"
+            aria-hidden={!rightOpen}
+            inert={!rightOpen}
             sx={{
-              width: 320,
+              width: rightOpen ? 320 : 0,
               flexShrink: 0,
-              borderLeft: 1,
+              borderLeft: rightOpen ? 1 : 0,
               borderColor: 'divider',
               bgcolor: 'background.paper',
-              overflowY: 'auto',
-              p: 2
+              overflow: 'hidden',
+              transition: 'width 200ms ease'
             }}
           >
-            <Typography variant="overline" color="text.secondary">
-              Fichiers reçus ({files.length})
-            </Typography>
-            <Divider sx={{ mb: 1 }} />
-
-            {files.length === 0 ? (
-              <Typography variant="body2" color="text.secondary">
-                Aucun fichier pour le moment. Dépose un document dans la zone
-                centrale : son nom, sa taille et son type apparaissent ici.
+            <Box sx={{ width: 320, height: '100%', overflowY: 'auto', p: 2 }}>
+              <Typography variant="overline" color="text.secondary">
+                Fichiers reçus ({files.length})
               </Typography>
-            ) : (
-              <List dense disablePadding>
-                {files.map((file, index) => (
-                  <ListItem
-                    key={`${file.name}-${index}`}
-                    disableGutters
-                    divider
-                  >
-                    <ListItemIcon sx={{ minWidth: 32 }}>
-                      <InsertDriveFileIcon fontSize="small" />
-                    </ListItemIcon>
-                    <ListItemText
-                      primary={file.name}
-                      primaryTypographyProps={{
-                        variant: 'body2',
-                        noWrap: true
-                      }}
-                      secondary={`${formatSize(file.size)} · ${
-                        file.type || 'type inconnu'
-                      }`}
-                      secondaryTypographyProps={{ variant: 'caption' }}
-                    />
-                  </ListItem>
-                ))}
-              </List>
-            )}
+              <Divider sx={{ mb: 1 }} />
+
+              {files.length === 0 ? (
+                <Typography variant="body2" color="text.secondary">
+                  Aucun fichier pour le moment. Dépose un document dans la zone
+                  centrale : son nom, sa taille et son type apparaissent ici.
+                </Typography>
+              ) : (
+                <List dense disablePadding>
+                  {files.map((file, index) => (
+                    <ListItem
+                      key={`${file.name}-${index}`}
+                      disableGutters
+                      divider
+                    >
+                      <ListItemIcon sx={{ minWidth: 32 }}>
+                        <InsertDriveFileIcon fontSize="small" />
+                      </ListItemIcon>
+                      <ListItemText
+                        primary={file.name}
+                        primaryTypographyProps={{
+                          variant: 'body2',
+                          noWrap: true
+                        }}
+                        secondary={`${formatSize(file.size)} · ${
+                          file.type || 'type inconnu'
+                        }`}
+                        secondaryTypographyProps={{ variant: 'caption' }}
+                      />
+                    </ListItem>
+                  ))}
+                </List>
+              )}
+            </Box>
           </Box>
         </Box>
       </Box>
