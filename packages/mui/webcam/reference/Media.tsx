@@ -1,46 +1,41 @@
-import React, { useState, useRef, useEffect } from 'react'
-import { styled } from '@mui/material/styles'
+import { forwardRef, useEffect, useState } from 'react'
+import type { ReactElement } from 'react'
 import {
-  Grid, 
-  Tooltip, 
-  Box, 
-  IconButton, 
+  Box,
+  Grid,
+  IconButton,
   Paper,
+  Slide,
   SpeedDial,
-  SpeedDialAction, 
-  Slide, 
-  SpeedDialIcon
+  SpeedDialAction,
+  Tooltip
 } from '@mui/material'
-import Link from '@mui/icons-material/Link'
-import { blue } from "@mui/material/colors"
-import SelfieDialog from "./SelfieDialog"
-import { makeStyles, withStyles } from "@mui/material/styles"
-
-import Mic from '@mui/icons-material/Mic'
+import type { TransitionProps } from '@mui/material/transitions'
+import { blue } from '@mui/material/colors'
+import { styled } from '@mui/material/styles'
 import Build from '@mui/icons-material/Build'
-import MicOff from '@mui/icons-material/MicOff'
-import SaveIcon from '@mui/icons-material/Save'
-import PrintIcon from '@mui/icons-material/Print'
-import ShareIcon from '@mui/icons-material/Share'
 import CropFree from '@mui/icons-material/CropFree'
+import Link from '@mui/icons-material/Link'
+import Mic from '@mui/icons-material/Mic'
+import MicOff from '@mui/icons-material/MicOff'
+import PermPhoneMsg from '@mui/icons-material/PermPhoneMsg'
+import PhotoCamera from '@mui/icons-material/PhotoCamera'
+import QuestionAnswer from '@mui/icons-material/QuestionAnswer'
+import SettingsBrightness from '@mui/icons-material/SettingsBrightness'
+import Subscriptions from '@mui/icons-material/Subscriptions'
+import SupervisedUserCircle from '@mui/icons-material/SupervisedUserCircle'
 import Videocam from '@mui/icons-material/Videocam'
 import Visibility from '@mui/icons-material/Visibility'
-import FavoriteIcon from '@mui/icons-material/Favorite'
-import Description from '@mui/icons-material/Description'
-import PhotoCamera from '@mui/icons-material/PhotoCamera'
-import VideocamOff from '@mui/icons-material/VideocamOff'
-import PermPhoneMsg from '@mui/icons-material/PermPhoneMsg'
-import VoiceOverOff from '@mui/icons-material/VoiceOverOff'
-import PermCameraMic from '@mui/icons-material/PermCameraMic'
-import Subscriptions from '@mui/icons-material/Subscriptions'
 import VisibilityOff from '@mui/icons-material/VisibilityOff'
-import SettingsVoice from '@mui/icons-material/SettingsVoice'
-import QuestionAnswer from '@mui/icons-material/QuestionAnswer'
-import FileCopyIcon from '@mui/icons-material/FileCopyOutlined'
-import RecordVoiceOver from '@mui/icons-material/RecordVoiceOver'
-import SettingsBrightness from '@mui/icons-material/SettingsBrightness'
-import SupervisedUserCircle from '@mui/icons-material/SupervisedUserCircle'
 
+import SelfieDialog from './SelfieDialog'
+
+declare global {
+  interface Window {
+    stream?: MediaStream
+    webkitAudioContext?: typeof AudioContext
+  }
+}
 
 const PREFIX = 'Media'
 
@@ -56,27 +51,22 @@ const classes = {
   exampleWrapper: `${PREFIX}-exampleWrapper`
 }
 
-const StyledBox = styled(Box)((
-  {
-    theme
-  }
-) => ({
+const StyledBox = styled(Box)(({ theme }) => ({
   [`&.${classes.root}`]: {
     flexGrow: 1,
-    transform: 'translateZ(0px)',
-    //padding: theme.spacing(2),
+    transform: 'translateZ(0px)'
   },
 
   [`& .${classes.padding}`]: {
-    padding: theme.spacing(2),
+    padding: theme.spacing(2)
   },
 
   [`& .${classes.margin}`]: {
-    margin: theme.spacing(2),
+    margin: theme.spacing(2)
   },
 
   [`& .${classes.button}`]: {
-    margin: theme.spacing(1),
+    margin: theme.spacing(1)
   },
 
   [`& .${classes.videoDimDefault}`]: {
@@ -84,42 +74,55 @@ const StyledBox = styled(Box)((
   },
 
   [`& .${classes.coverBackground}`]: {
-    background: '#F5F5F5',
+    background: '#F5F5F5'
   },
 
   [`& .${classes.input}`]: {
-    display: 'none',
+    display: 'none'
   },
 
   [`& .${classes.speedDial}`]: {
     position: 'absolute',
     '&.MuiSpeedDial-directionUp, &.MuiSpeedDial-directionLeft': {
       bottom: theme.spacing(2),
-      right: theme.spacing(2),
+      right: theme.spacing(2)
     },
     '&.MuiSpeedDial-directionDown, &.MuiSpeedDial-directionRight': {
       top: theme.spacing(2),
-      left: theme.spacing(2),
-    },
+      left: theme.spacing(2)
+    }
   },
 
   [`& .${classes.exampleWrapper}`]: {
-    //position: 'relative',
-    marginTop: theme.spacing(3),
-    //height: 380,
+    marginTop: theme.spacing(3)
   }
 }))
 
-const Transition = React.forwardRef(function Transition(props, ref) {
+const Transition = forwardRef<
+  unknown,
+  TransitionProps & { children: ReactElement }
+>(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />
 })
 
-function Media(props) {
+interface MediaState {
+  speedDialOpen: boolean
+  mute: boolean
+  hideVideoStrem: boolean
+  selfieDialogOpen: boolean
+  screenshotBase64?: string
+  filters: string[]
+  filterIndex: number
+  audio: {
+    analyseur: AnalyserNode | null
+    distorsion: WaveShaperNode | null
+    gainVolume: GainNode | null
+    filtreAccordable: BiquadFilterNode | null
+  }
+}
 
-  const [state, setState] = useState({
-    direction: 'row',
-    justify: 'center',
-    alignItems: 'center',
+function Media() {
+  const [state, setState] = useState<MediaState>({
     speedDialOpen: false,
     mute: false,
     hideVideoStrem: false,
@@ -145,46 +148,39 @@ function Media(props) {
       filtreAccordable: null
     }
   })
-  
+
   const hasVideoMedia = () => {
     return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)
   }
 
   const hasAudioMedia = () => {
-    return (window.AudioContext || window.webkitAudioContext)
+    return window.AudioContext ?? window.webkitAudioContext
   }
 
   const enableMedias = () => {
-    const self = this
-    const VIDEO_FRAME = 3
-    const VIDEO_INTERVAL = 3000
+    const AudioContextConstructor = hasAudioMedia()
 
-    if (hasVideoMedia() && hasAudioMedia()) {
-      // Audio
-      const contexteAudio = new (window.AudioContext || window.webkitAudioContext)()
-      let analyseur = contexteAudio.createAnalyser()
-      let distorsion = contexteAudio.createWaveShaper()
-      let gainVolume = contexteAudio.createGain()
-      let filtreAccordable = contexteAudio.createBiquadFilter()
+    if (hasVideoMedia() && AudioContextConstructor) {
+      const contexteAudio = new AudioContextConstructor()
+      const analyseur = contexteAudio.createAnalyser()
+      const distorsion = contexteAudio.createWaveShaper()
+      const gainVolume = contexteAudio.createGain()
+      const filtreAccordable = contexteAudio.createBiquadFilter()
 
-      // Video
-      const constraints = { video: true, audio: true }
-      const video = document.querySelector('#user-video-recorder')
+      const constraints: MediaStreamConstraints = { video: true, audio: true }
+      const video = document.querySelector<HTMLVideoElement>(
+        '#user-video-recorder'
+      )
 
-      navigator
-        .mediaDevices
-        .getUserMedia(constraints)
-        .then((stream) => {
-          // make stream available in console and video tag
-          window.stream = stream
+      void navigator.mediaDevices.getUserMedia(constraints).then(stream => {
+        window.stream = stream
+        if (video) {
           video.srcObject = stream
+          video.addEventListener('progress', () => {})
+        }
 
-          video.addEventListener('progress', (event) => {
-            // console.log(self.getMediaData())
-          })
-
-          // TODO complete this section to record a video
-          /*
+        // TODO complete this section to record a video
+        /*
           var recordedChunks = []
           var options = { mimeType: "video/webm codecs=vp9" }
           let mediaRecorder = new MediaRecorder(stream)
@@ -214,23 +210,22 @@ function Media(props) {
           }
           */
 
-          const microphone = contexteAudio.createMediaStreamSource(stream)
-          const filter = contexteAudio.createBiquadFilter()
-          // microphone -> filter -> destination
-          microphone.connect(filter)
-          filter.connect(contexteAudio.destination)
+        const microphone = contexteAudio.createMediaStreamSource(stream)
+        const filter = contexteAudio.createBiquadFilter()
+        // microphone -> filter -> destination
+        microphone.connect(filter)
+        filter.connect(contexteAudio.destination)
 
-          setState({
-            ...state,
-            audio: {
-              analyseur: analyseur,
-              distorsion: distorsion,
-              gainVolume: gainVolume,
-              filtreAccordable: filtreAccordable
-            }
-          })
+        setState({
+          ...state,
+          audio: {
+            analyseur,
+            distorsion,
+            gainVolume,
+            filtreAccordable
+          }
         })
-
+      })
     } else {
       alert('getUserMedia() is not supported by your browser')
     }
@@ -244,33 +239,33 @@ function Media(props) {
     setState({ ...state, speedDialOpen: true })
   }
 
-  const handleMicState = (event) => {
+  const handleMicState = () => {
     if (!window.stream) {
-      return console.log("stream are not available")
+      return console.log('stream are not available')
     }
 
     const tracks = window.stream.getTracks()
 
-    tracks.forEach(function(track) {
+    tracks.forEach(track => {
       if (track.kind === 'audio') {
-
         track.enabled = !track.enabled
         setState({ ...state, mute: !state.mute })
-        console.log("Mic mute mode is now: " + track.enabled)
-
+        console.log('Mic mute mode is now: ' + track.enabled)
       }
     })
   }
 
-  const handleVidState = (event) => {
+  const handleVidState = () => {
     if (!window.stream) {
-      return console.log("stream are not available")
+      return console.log('stream are not available')
     }
 
     const tracks = window.stream.getTracks()
-    const video = document.querySelector('#user-video-recorder')
+    const video = document.querySelector<HTMLVideoElement>(
+      '#user-video-recorder'
+    )
 
-    tracks.forEach(function(track) {
+    tracks.forEach(track => {
       if (track.kind === 'video') {
         if (!track.enabled) {
           track.enabled = true
@@ -278,7 +273,6 @@ function Media(props) {
           enableMedias()
 
           setState({ ...state, hideVideoStrem: false })
-
         } else {
           track.stop()
           track.enabled = false
@@ -287,29 +281,40 @@ function Media(props) {
       }
     })
 
-    video.srcObject = null
+    if (video) {
+      video.srcObject = null
+    }
   }
 
-  const handleSPAction = (action) => {
+  const handleSPAction = (action: string) => {
     if (action === 'Enable sound' || action === 'Mute') {
-      return handleMicState()
+      handleMicState()
+      return
     }
 
     if (action === 'Screenshot') {
-      const canvas = document.querySelector('#screenshot-canvas')
-      const video = document.querySelector('#user-video-recorder')
+      const canvas =
+        document.querySelector<HTMLCanvasElement>('#screenshot-canvas')
+      const video = document.querySelector<HTMLVideoElement>(
+        '#user-video-recorder'
+      )
 
       if (!canvas) {
-        return console.log("Screenshot canvas not found")
+        return console.log('Screenshot canvas not found')
       }
 
       if (!video) {
-        return console.log("Video recorder not found")
+        return console.log('Video recorder not found')
+      }
+
+      const context = canvas.getContext('2d')
+      if (!context) {
+        return console.log('Screenshot context not found')
       }
 
       canvas.width = video.videoWidth
       canvas.height = video.videoHeight
-      canvas.getContext('2d').drawImage(video, 0, 0)
+      context.drawImage(video, 0, 0)
 
       setState({
         ...state,
@@ -317,18 +322,6 @@ function Media(props) {
       })
 
       handleSelfieDialogOpen()
-    }
-
-    if (action === 'Filters') {
-
-    }
-
-    if (action === 'Full screen') {
-
-    }
-
-    if (action === 'Start chat') {
-
     }
   }
 
@@ -343,33 +336,22 @@ function Media(props) {
   const changeFilter = () => {
     const { filters, filterIndex } = state
 
-    const video = document.querySelector('#user-video-recorder')
+    const video = document.querySelector<HTMLElement>('#user-video-recorder')
 
     if (!video) {
-      return console.log("Video recorder not found")
+      return console.log('Video recorder not found')
     }
 
     video.className = filters[filterIndex % filters.length]
 
-    setState({ ...state, filterIndex: filterIndex+1 })
-  }
-
-  const getMediaData = () => {
-    const video = document.querySelector('#user-video-recorder')
-    const canvas = document.createElement('canvas')
-
-    canvas.width = video.videoWidth
-    canvas.height = video.videoHeight
-    canvas.getContext('2d').drawImage(video, 0, 0)
-
-    return canvas.toDataURL('image/png')
+    setState({ ...state, filterIndex: filterIndex + 1 })
   }
 
   useEffect(() => {
     enableMedias()
   }, [])
 
-  let value = 8
+  const value = 8
 
   const actions = [
     {
@@ -379,125 +361,121 @@ function Media(props) {
     { icon: <PhotoCamera />, name: 'Screenshot' },
     { icon: <SettingsBrightness />, name: 'Filters' },
     { icon: <CropFree />, name: 'Full screen' },
-    { icon: <QuestionAnswer />, name: 'Start chat' },
+    { icon: <QuestionAnswer />, name: 'Start chat' }
   ]
 
-  let friendsMinified = []
-    
-  [(1, 2, 3, 4)].map((r) => {
-    friendsMinified.push(
-      {
-        name: 'min-vid-' + r,
-        element: (
-          <Paper
-            elevation={1}
-            className={`${classes.margin} friend-video-minified`}
-          >
-            <video
-              autoPlay
-              width="100%"
-              height="100%"
-              className={`friend-video-minified ${classes.videoDimDefault}`}
-            />
-          </Paper>
-        )
-      }
-    )
-  })
+  const friendsMinified = [1, 2, 3, 4].map(r => (
+    <Paper
+      key={`min-vid-${r}`}
+      elevation={1}
+      className={`${classes.margin} friend-video-minified`}
+    >
+      <video
+        autoPlay
+        width="100%"
+        height="100%"
+        className={`friend-video-minified ${classes.videoDimDefault}`}
+      />
+    </Paper>
+  ))
 
   return (
     <StyledBox className={classes.root}>
       <Grid
         container
         spacing={0}
-        justify="center"
-        alignItems="center"
-        sx={{ /*paddingTop: (value + 1) * 10*/ }}
+        sx={{ justifyContent: 'center', alignItems: 'center' }}
       >
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Box
-            sx={{height: '100vh'}}
+            sx={{ height: '100vh' }}
             className={`${classes.coverBackground}`}
           >
             <Grid
               container
               spacing={0}
-              justify="center"
-              style={{paddingTop: (value + 1) * 10}}
+              sx={{ justifyContent: 'center' }}
+              style={{ paddingTop: (value + 1) * 10 }}
             >
-              <Grid item xs={12} sm={12} md={6}>
-                <Grid
-                  item xs={12}
-                  className="user-video-container"
-                >
+              <Grid size={{ xs: 12, sm: 12, md: 6 }}>
+                <Grid size={12} className="user-video-container">
                   <video
                     autoPlay
                     id="user-video-recorder"
                     className={`${classes.videoDimDefault} user-video-cover`}
                   />
                 </Grid>
-                
-                <Grid
-                  item xs={12}
-                  style={{ textAlign: 'center' }}
-                >
+
+                <Grid size={12} style={{ textAlign: 'center' }}>
                   <Tooltip title="Nouvelle conférence">
                     <IconButton
                       id="btn-conference"
-                      className={classes.button} aria-label="Joindre un fichier"
+                      className={classes.button}
+                      aria-label="Joindre un fichier"
                     >
-                      <SupervisedUserCircle fontSize="default" />
+                      <SupervisedUserCircle />
                     </IconButton>
                   </Tooltip>
-                  
+
                   <Tooltip title="Appel video">
-                    <IconButton className={classes.button} aria-label="Joindre un fichier">
-                      <Videocam fontSize="default" />
+                    <IconButton
+                      className={classes.button}
+                      aria-label="Joindre un fichier"
+                    >
+                      <Videocam />
                     </IconButton>
                   </Tooltip>
-                  
+
                   <Tooltip title="Appel audio">
-                    <IconButton className={classes.button} aria-label="Joindre un fichier">
-                      <PermPhoneMsg fontSize="default" />
+                    <IconButton
+                      className={classes.button}
+                      aria-label="Joindre un fichier"
+                    >
+                      <PermPhoneMsg />
                     </IconButton>
                   </Tooltip>
-                  
+
                   <Tooltip title="Change filter">
                     <IconButton
                       onClick={changeFilter}
-                      className={classes.button} aria-label="Joindre un fichier">
-                      <Subscriptions fontSize="default" />
+                      className={classes.button}
+                      aria-label="Joindre un fichier"
+                    >
+                      <Subscriptions />
                     </IconButton>
                   </Tooltip>
-                  
+
                   <Tooltip title="Lien d'invitation">
-                    <IconButton className={classes.button} aria-label="Joindre un fichier">
-                      <Link fontSize="default" />
+                    <IconButton
+                      className={classes.button}
+                      aria-label="Joindre un fichier"
+                    >
+                      <Link />
                     </IconButton>
                   </Tooltip>
-                  
+
                   <Tooltip title="Arrêter la caméra">
                     <IconButton
                       onClick={handleVidState}
-                      className={classes.button} aria-label="Joindre un fichier">
-                      {state.hideVideoStrem ?
-                        <Visibility fontSize="default" /> : <VisibilityOff fontSize="default" />}
+                      className={classes.button}
+                      aria-label="Joindre un fichier"
+                    >
+                      {state.hideVideoStrem ? (
+                        <Visibility />
+                      ) : (
+                        <VisibilityOff />
+                      )}
                     </IconButton>
                   </Tooltip>
                 </Grid>
               </Grid>
-              
+
               <Grid
-                item
-                xs={12} sm={12} md={2}
+                size={{ xs: 12, sm: 12, md: 2 }}
                 style={{ paddingTop: 0 }}
                 className={classes.padding}
               >
-                {friendsMinified?.map((fm) => (
-                  <React.Fragment key={fm.name}>
-                    {fm.element}
-                  </React.Fragment>
-                ))}
+                {friendsMinified}
               </Grid>
             </Grid>
           </Box>
@@ -508,29 +486,26 @@ function Media(props) {
         <SpeedDial
           hidden={false}
           icon={<Build />}
-          direction={'up'}
+          direction="up"
           open={state.speedDialOpen}
           onOpen={handleSpeedDialOpen}
           ariaLabel="SpeedDial example"
           className={classes.speedDial}
           onClose={handleSpeedDialClose}
         >
-          {actions?.map((action, index) => (
+          {actions.map((action, index) => (
             <SpeedDialAction
               icon={action.icon}
-              tooltipTitle={action.name}
+              title={action.name}
               onClick={handleSpeedDialClose}
               key={`${action.name}-${index}`}
-              onClickCapture={handleSPAction.bind(this, action.name)}
+              onClickCapture={handleSPAction.bind(null, action.name)}
             />
           ))}
         </SpeedDial>
-        
-        <canvas
-          id="screenshot-canvas"
-          style={{ display: 'none' }} 
-        />
-        
+
+        <canvas id="screenshot-canvas" style={{ display: 'none' }} />
+
         <SelfieDialog
           Transition={Transition}
           open={state.selfieDialogOpen}
@@ -539,8 +514,7 @@ function Media(props) {
         />
       </Box>
     </StyledBox>
-  );
-  
+  )
 }
 
 export default Media
