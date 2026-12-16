@@ -140,9 +140,10 @@ function App() {
         backgroundColor: theme.palette.background.default
       }}
     >
-      {/* `width: 100%` : dans un parent flex, un Grid sans largeur se
-          contente de la largeur de son contenu. */}
-      <Grid container spacing={2} alignItems="stretch" sx={{ width: '100%' }}>
+      {/* `flexGrow` : dans un parent flex, un Grid sans croissance se contente
+          de la largeur de son contenu. On ne force pas `width: 100%` car le
+          container porte des marges négatives pour `spacing`. */}
+      <Grid container spacing={2} alignItems="stretch" sx={{ flexGrow: 1 }}>
         {
           <Grid size={12}>
             <Grid container spacing={2} sx={{ mb: 2 }}>
