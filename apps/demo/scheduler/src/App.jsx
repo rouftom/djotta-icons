@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { getMonth, parse } from 'date-fns'
+import { getMonth, getYear, parse } from 'date-fns'
 import { useTheme } from '@mui/material/styles'
 import {
   Grid,
@@ -13,8 +13,12 @@ import {
 import Scheduler from 'react-mui-scheduler'
 import './index.css'
 
-let month = getMonth(new Date())
-month++
+// Exemples calés sur le mois courant : ils restent visibles quelle que soit
+// la date d'ouverture de la démo.
+const today = new Date()
+const exampleDate = day =>
+  `${getYear(today)}-${String(getMonth(today) + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+
 const defaultEvents = [
   {
     id: `event-1`,
@@ -24,7 +28,7 @@ const defaultEvents = [
     color: '#f28f6a',
     startHour: '04:00 AM',
     endHour: '05:00 AM',
-    date: `2022-${month}-01`,
+    date: exampleDate(1),
     createdAt: new Date(),
     createdBy: 'Kristina Mayer'
   },
@@ -36,7 +40,7 @@ const defaultEvents = [
     color: '#099ce5',
     startHour: '09:00 AM',
     endHour: '10:00 AM',
-    date: `2022-${month}-02`,
+    date: exampleDate(2),
     createdAt: new Date(),
     createdBy: 'Kristina Mayer'
   },
@@ -48,7 +52,7 @@ const defaultEvents = [
     color: '#263686',
     startHour: '13:00 PM',
     endHour: '14:00 PM',
-    date: `2022-${month}-04`,
+    date: exampleDate(4),
     createdAt: new Date(),
     createdBy: 'Kristina Mayer'
   },
@@ -60,7 +64,7 @@ const defaultEvents = [
     color: '#f28f6a',
     startHour: '08:00 AM',
     endHour: '09:00 AM',
-    date: `2022-${month}-28`,
+    date: exampleDate(28),
     createdAt: new Date(),
     createdBy: 'Kristina Mayer'
   }
@@ -79,11 +83,7 @@ function App() {
     options: {
       transitionMode: 'zoom',
       startWeekOn: 'sun',
-      defaultMode: 'month',
-      minWidth: 540,
-      maxWidth: 540,
-      minHeight: 540,
-      maxHeight: 540
+      defaultMode: 'month'
     },
     alertProps: {
       open: false,
@@ -140,9 +140,11 @@ function App() {
         backgroundColor: theme.palette.background.default
       }}
     >
-      <Grid container spacing={2} alignItems="stretch" justifyContent="center">
+      {/* `width: 100%` : dans un parent flex, un Grid sans largeur se
+          contente de la largeur de son contenu. */}
+      <Grid container spacing={2} alignItems="stretch" sx={{ width: '100%' }}>
         {
-          <Grid size={{ xs: 12, sm: 10, md: 10 }}>
+          <Grid size={12}>
             <Grid container spacing={2} sx={{ mb: 2 }}>
               <Grid size={{ xs: 6, sm: 'grow' }}>
                 <FormControl size="small" fullWidth>
