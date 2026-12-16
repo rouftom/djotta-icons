@@ -1,16 +1,15 @@
-# Démo — react-mui-fileuploader
+# Demo - react-mui-fileuploader
 
-Playground de l'uploader de fichiers Material UI (MUI v9 + React 19) sous Vite.
+Playground for the Material UI file uploader (MUI v9 + React 19) under Vite.
 
 ```bash
-bun install        # depuis la racine du monorepo
+bun install        # from the monorepo root
 bun run dev        # http://localhost:3001
-bun run build      # build de production dans dist/
+bun run build      # production build into dist/
 ```
 
-La démo importe `react-mui-fileuploader` via un alias Vite pointant sur
-`packages/mui/fileuploader/src` : les modifications de la lib sont visibles sans
-rebuild.
+The demo imports `react-mui-fileuploader` through a Vite alias pointing at
+`packages/mui/fileuploader/src`: library changes are visible without a rebuild.
 
-Les options (multi-fichiers, base64, taille max, `acceptedType`) sont pilotables
-depuis la page ; les fichiers reçus par `onFilesChange` sont listés en dessous.
+The options (multiple files, base64, maximum size, `acceptedType`) can be driven
+from the page; the files received by `onFilesChange` are listed below.

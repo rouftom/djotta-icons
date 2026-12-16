@@ -2,7 +2,7 @@
   "name": "react-mui-webcam",
   "version": "0.0.0",
   "private": true,
-  "description": "Composant webcam React pour Material UI v9 (non publié — implémentation en Phase 3/4)",
+  "description": "React webcam component for Material UI v9 (not published yet)",
   "keywords": [
     "react",
     "mui",

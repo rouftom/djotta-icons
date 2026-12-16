@@ -2,7 +2,7 @@
   "name": "djotta-libs-oss",
   "version": "0.0.0",
   "private": true,
-  "description": "Monorepo des libs React open source Djotta : gamme Tailwind (@rouftomb/*) et gamme MUI historique",
+  "description": "React open source libraries monorepo: Tailwind line (@rouftomb/*) and MUI packages",
   "license": "MIT",
   "type": "module",
   "packageManager": "bun@1.4.2",

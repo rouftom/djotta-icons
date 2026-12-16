@@ -1,29 +1,28 @@
-# Démo `@rouftomb/scheduler` (Tailwind)
+# `@rouftomb/scheduler` demo (Tailwind)
 
-Playground Vite 8 + Tailwind v4 de la gamme Tailwind.
+Vite 8 + Tailwind v4 playground for the Tailwind line.
 
 ```bash
-bun run build            # depuis la racine : construit @rouftomb/core et @rouftomb/scheduler
+bun run build            # from the root: builds @rouftomb/core and @rouftomb/scheduler
 cd apps/demo/scheduler-tailwind && bun run dev   # http://localhost:3002
 ```
 
-Contrairement aux démos MUI, **aucun alias** vers la source : la démo importe le
-paquet construit (`dist/index.js`), donc elle valide ce que verra un utilisateur :
+Unlike the MUI demos, **no alias** to the source: the demo imports the built
+package (`dist/index.js`), so it validates what a user will see:
 
-- résolution `exports` (`import` → ESM, `require` → CJS) ;
-- contrat de styling `@source '../../../../packages/tailwind/scheduler/dist'`
-  dans `src/index.css` — sans lui, aucune classe Tailwind des composants n'est
-  générée ;
-- injection des tokens `--rt-*` par `tokensToCssText()` (`src/theme.js`).
+- `exports` resolution (`import` → ESM, `require` → CJS);
+- styling contract `@source '../../../../packages/tailwind/scheduler/dist'`
+  in `src/index.css` - without it, no Tailwind class from the components is
+  generated;
+- injection of the `--rt-*` tokens by `tokensToCssText()` (`src/theme.js`).
 
-Conséquence : après une modification de `packages/tailwind/**`, relancer
-`bun run build` avant de recharger la page.
+Consequence: after a change in `packages/tailwind/**`, run `bun run build` again
+before reloading the page.
 
-## Ce que montre la démo
+## What the demo shows
 
-- changement de langue (`fr-FR`, `en`, `de`, `es`, `ja`, `ar` — RTL) ;
-- début de semaine lundi / dimanche ;
-- thème à chaud (bleu, violet, vert, rose) sans rebuild ;
-- jeu de données couvrant chevauchements transitifs, journée entière et
-  événement de nuit ;
-- journal des interactions (`onEventClick`, `onDayClick`, `onShowMore`).
+- language switch (`fr-FR`, `en`, `de`, `es`, `ja`, `ar` - RTL);
+- Monday / Sunday week start;
+- live theme switch (blue, purple, green, pink) without a rebuild;
+- dataset covering transitive overlaps, all-day events and an overnight event;
+- interaction log (`onEventClick`, `onDayClick`, `onShowMore`).

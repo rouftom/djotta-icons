@@ -1,19 +1,17 @@
-# Démo — react-mui-scheduler
+# Demo - react-mui-scheduler
 
-Playground du scheduler Material UI (MUI v9 + React 19), migré de Create React
-App vers Vite.
+Playground for the Material UI scheduler (MUI v9 + React 19) under Vite.
 
 ```bash
-bun install        # depuis la racine du monorepo
+bun install        # from the monorepo root
 bun run dev        # http://localhost:3000
-bun run build      # build de production dans dist/
+bun run build      # production build into dist/
 ```
 
-La démo importe `react-mui-scheduler` via un alias Vite pointant sur
-`packages/mui/scheduler/src` : les modifications de la lib sont visibles sans
-rebuild.
+The demo imports `react-mui-scheduler` through a Vite alias pointing at
+`packages/mui/scheduler/src`: library changes are visible without a rebuild.
 
-La page permet de changer la locale (`ar`, `de`, `en`, `es`, `fr`, `ja`, `ko`,
-`zh`), le mode (jour / semaine / mois / timeline), le premier jour de semaine,
-le `legacyStyle` et les options de la toolbar. Les événements de démonstration
-sont définis dans `src/App.jsx`.
+The page lets you change the locale (`ar`, `de`, `en`, `es`, `fr`, `ja`, `ko`,
+`zh`), the mode (day / week / month / timeline), the first day of the week,
+`legacyStyle` and the toolbar options. The demo events are defined in
+`src/App.jsx`.

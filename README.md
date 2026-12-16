@@ -1,83 +1,81 @@
 # djotta-libs-oss
 
-Monorepo des libs open source Djotta : calendrier, upload de fichiers, webcam et
-génération de licences, en deux gammes.
+Djotta open source libraries monorepo: calendar, file upload, webcam and license
+key generation, in two product lines.
 
-| Gamme | Paquets | Statut |
+| Line | Packages | Status |
 |---|---|---|
-| **Tailwind** (principale) | `@rouftomb/core`, `@rouftomb/scheduler`, `@rouftomb/uploader`, `@rouftomb/webcam` | `core` (socle + i18n), `scheduler` (modèle, layout, 5 vues, toolbar, interaction), `uploader` (validation, dropzone, progression) et `webcam` (capture, enregistrement, galerie) |
-| **MUI** (maintenue) | `react-mui-scheduler@3.0.0`, `react-mui-fileuploader@1.0.0`, `react-mui-webcam` | **migrée en MUI v9** (webcam encore stub) |
-| **Node** | `license-keygen-next@0.2.2` | publiée, à moderniser (Phase 5) |
+| **Tailwind** (primary) | `@rouftomb/core`, `@rouftomb/scheduler`, `@rouftomb/uploader`, `@rouftomb/webcam` | `core` (foundation + i18n), `scheduler` (model, layout, 5 views, toolbar, interaction), `uploader` (validation, dropzone, progress) and `webcam` (capture, recording, gallery) |
+| **MUI** | `react-mui-scheduler@3.0.0`, `react-mui-fileuploader@1.0.0`, `react-mui-webcam` | MUI v9 + React 19 (webcam is still a stub) |
+| **Node** | `license-keygen-next@0.2.2` | published |
 
-Le plan complet, l'état des lieux et les décisions techniques sont dans
-[`PLAN.md`](./PLAN.md).
-
-## Arborescence
+## Layout
 
 ```
 packages/
   mui/
     scheduler/          react-mui-scheduler      v3 · MUI v9 + React 19
     fileuploader/       react-mui-fileuploader   v1 · MUI v9 + React 19
-    webcam/             react-mui-webcam         jamais publié, stub
+    webcam/             react-mui-webcam         stub, not published yet
   node/
-    license-keygen-next/ license-keygen-next     0.2.2 = version npm
+    license-keygen-next/ license-keygen-next     0.2.2 = npm version
   tailwind/
-    core/               @rouftomb/core          0.1.0 · cn/tokens/hooks/dates — zéro dépendance
-    scheduler/          @rouftomb/scheduler     0.1.0 · modèle, layout, 5 vues, toolbar
+    core/               @rouftomb/core          0.1.0 · cn/tokens/hooks/dates - zero dependency
+    scheduler/          @rouftomb/scheduler     0.1.0 · model, layout, 5 views, toolbar
     uploader/           @rouftomb/uploader      0.1.0 · validation, dropzone, useFileUpload
-    webcam/             @rouftomb/webcam        0.1.0 · capture, MediaRecorder, galerie
+    webcam/             @rouftomb/webcam        0.1.0 · capture, MediaRecorder, gallery
 apps/
   demo/
-    scheduler/          démo Vite 8 du scheduler MUI (alias source)
-    fileuploader/       démo Vite 8 de l'uploader MUI (alias source)
-    scheduler-tailwind/ démo Vite 8 + Tailwind v4 de @rouftomb/scheduler (dist)
-    uploader-tailwind/  démo Vite 8 + Tailwind v4 de @rouftomb/uploader (dist)
-    webcam-tailwind/    démo Vite 8 + Tailwind v4 de @rouftomb/webcam (dist)
+    scheduler/          Vite 8 demo of the MUI scheduler (source alias)
+    fileuploader/       Vite 8 demo of the MUI uploader (source alias)
+    scheduler-tailwind/ Vite 8 + Tailwind v4 demo of @rouftomb/scheduler (dist)
+    uploader-tailwind/  Vite 8 + Tailwind v4 demo of @rouftomb/uploader (dist)
+    webcam-tailwind/    Vite 8 + Tailwind v4 demo of @rouftomb/webcam (dist)
 ```
 
-Les démos MUI sont dans les workspaces : elles consomment les paquets via
-`workspace:*` et un alias Vite vers la **source**, donc pas besoin de rebuild ni
-de publication pour tester une modification. La démo Tailwind fait l'inverse :
-elle importe le paquet **construit**, pour valider le contrat de styling
-(`@source` sur `dist/`) exactement comme le ferait un utilisateur.
+The MUI demos live in the workspaces: they consume the packages through
+`workspace:*` and a Vite alias pointing at the **source**, so no rebuild and no
+publication is needed to test a change. The Tailwind demos do the opposite: they
+import the **built** package, to validate the styling contract (`@source` on
+`dist/`) exactly as a user would.
 
-## Outillage
+## Tooling
 
-| Rôle | Outil |
+| Role | Tool |
 |---|---|
-| Gestionnaire de paquets | bun 1.4 (workspaces, `bun.lock`) |
+| Package manager | bun 1.4 (workspaces, `bun.lock`) |
 | Orchestration | turbo 2.11 |
-| Build des libs | tsdown 0.23 (ESM + CJS + `.d.ts`, sourcemaps) |
-| Démos | Vite 8 + React 19 |
+| Library build | tsdown 0.23 (ESM + CJS + `.d.ts`, sourcemaps) |
+| Demos | Vite 8 + React 19 |
 | Lint / format | ESLint 9 (flat) + Prettier 3.10 |
-| Types | TypeScript 5.9 (typescript-eslint exige `<6.1`) |
+| Types | TypeScript 5.9 (typescript-eslint requires `<6.1`) |
 | Tests | `bun test` + happy-dom + Testing Library |
-| Versions / publication | changesets 3 + `publint` + `attw` |
+| Versions / publishing | changesets 3 + `publint` + `attw` |
 
-## Démarrage
+## Getting started
 
 ```bash
 bun install
 bun run check            # lint + typecheck + build + test
-bun run dev              # démos Vite (scheduler :3000, fileuploader :3001,
+bun run dev              # Vite demos (scheduler :3000, fileuploader :3001,
                          # scheduler-tailwind :3002, uploader-tailwind :3003
-                         # et webcam-tailwind :3004 après un `bun run build`)
+                         # and webcam-tailwind :3004 after a `bun run build`)
 ```
 
-Scripts par paquet : `build`, `dev`, `typecheck`, `lint`, `test`. Le paquet MUI
-`fileuploader` ajoute `assets`, qui régénère son placeholder SVG en data URI.
+Per-package scripts: `build`, `dev`, `typecheck`, `lint`, `test`. The MUI
+`fileuploader` package adds `assets`, which regenerates its SVG placeholder as a
+data URI.
 
-## Dépôts GitHub
+## GitHub repositories
 
-Le monorepo est la source de vérité (`origin` →
-<https://github.com/rouftom/djotta-libs-oss>, encore **privé**) ; chaque paquet
-a son dépôt dédié (npm `repository`, issues, étoiles) et sera alimenté par
-`scripts/mirror-packages.sh` sur une branche `monorepo` après la première
-release. Les dépôts MUI et `license-keygen-next` sont publics ; les quatre
-dépôts Tailwind sont **privés** jusqu'à leur première release npm :
+The monorepo is the source of truth (`origin` →
+<https://github.com/rouftom/djotta-libs-oss>, still **private**); each package
+has its own dedicated repository (npm `repository`, issues, stars) and will be
+fed by `scripts/mirror-packages.sh` on a `monorepo` branch after the first
+release. The MUI and `license-keygen-next` repositories are public; the four
+Tailwind repositories are **private** until their first npm release:
 
-| Paquet | Dépôt |
+| Package | Repository |
 |---|---|
 | `packages/mui/scheduler` | <https://github.com/rouftom/react-mui-scheduler> |
 | `packages/mui/fileuploader` | <https://github.com/rouftom/react-mui-fileuploader> |
@@ -88,24 +86,20 @@ dépôts Tailwind sont **privés** jusqu'à leur première release npm :
 | `packages/tailwind/webcam` | <https://github.com/rouftom/react-tailwind-webcam> |
 
 ```bash
-./scripts/mirror-packages.sh            # dry-run possible : DRY_RUN=1 ./scripts/mirror-packages.sh
-BRANCH=main ./scripts/mirror-packages.sh   # uniquement après validation explicite
+./scripts/mirror-packages.sh            # dry-run possible: DRY_RUN=1 ./scripts/mirror-packages.sh
+BRANCH=main ./scripts/mirror-packages.sh   # only after explicit approval
 ```
 
-## Historique
+## History
 
-Les paquets de `packages/mui/*` et `packages/node/*` ont été importés avec leur
-historique git complet depuis leurs dépôts d'origine, y compris le travail non
-commité qui y traînait. `apps/demo/scheduler` provient de
-`rouftom/react-mui-scheduler-demo`.
-
-L'import a été fait par `git merge -s ours` + `git read-tree --prefix`, donc
-pour suivre un fichier à travers l'import il faut `-m` :
+The `packages/mui/*` and `packages/node/*` trees keep their original git
+history. They were imported with `git merge -s ours` + `git read-tree --prefix`,
+so following a file across the import requires `-m`:
 
 ```bash
 git log --follow -m -- packages/mui/scheduler/src/MonthModeView.jsx
 ```
 
-## Licence
+## License
 
-MIT — voir `LICENSE`.
+MIT - see `LICENSE`.
