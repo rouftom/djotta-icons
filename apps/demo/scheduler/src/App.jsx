@@ -192,6 +192,24 @@ const formatTaskDate = (value, locale) =>
     month: 'long'
   })
 
+/** Date de début, heures, puis date de fin quand la tâche s'étale. */
+const formatTaskRange = (task, locale) => {
+  if (!task) return ''
+
+  const start = formatTaskDate(task.date, locale)
+  const endDate = task.endDate ?? task.date
+  const end = formatTaskDate(endDate, locale)
+
+  if (
+    format(parseTaskDate(endDate), 'yyyy-MM-dd') ===
+    format(parseTaskDate(task.date), 'yyyy-MM-dd')
+  ) {
+    return `${start} · ${task.startHour} – ${task.endHour}`
+  }
+
+  return `${start} ${task.startHour} → ${end} ${task.endHour}`
+}
+
 export default function App() {
   const [mode, setMode] = useState('light')
   const [locale, setLocale] = useState('fr')
@@ -260,6 +278,9 @@ export default function App() {
       id: `task-${Date.now()}`,
       label: `${task.label} (copie)`,
       date: format(addDays(parseTaskDate(task.date), 1), 'yyyy-MM-dd'),
+      endDate: task.endDate
+        ? format(addDays(parseTaskDate(task.endDate), 1), 'yyyy-MM-dd')
+        : undefined,
       createdAt: new Date()
     }
 
@@ -579,11 +600,10 @@ export default function App() {
                         {selected.label}
                       </Typography>
                       <Typography variant="caption" color="text.secondary">
-                        {formatTaskDate(
-                          selected.date,
+                        {formatTaskRange(
+                          selected,
                           locale === 'fr' ? 'fr-FR' : locale
-                        )}{' '}
-                        · {selected.startHour} – {selected.endHour}
+                        )}
                       </Typography>
                     </Box>
                     <IconButton
@@ -772,11 +792,10 @@ export default function App() {
           <DialogContent dividers>
             <Stack spacing={1}>
               <Typography variant="body2" color="text.secondary">
-                {formatTaskDate(
-                  dialogTask?.date,
+                {formatTaskRange(
+                  dialogTask,
                   locale === 'fr' ? 'fr-FR' : locale
-                )}{' '}
-                · {dialogTask?.startHour} – {dialogTask?.endHour}
+                )}
               </Typography>
               {dialogTask?.description ? (
                 <Typography variant="body2">
