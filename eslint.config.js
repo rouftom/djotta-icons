@@ -63,7 +63,7 @@ export default tseslint.config(
     }
   },
   {
-    // `license-keygen-next` est encore en CommonJS (modernisation en Phase 5).
+    // `license-keygen-next` est encore en CommonJS.
     files: ['packages/node/**/*.js'],
     rules: {
       '@typescript-eslint/no-require-imports': 'off'

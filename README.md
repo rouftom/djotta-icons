@@ -1,6 +1,6 @@
 # djotta-libs-oss
 
-Djotta open source libraries monorepo: calendar, file upload, webcam and license
+Open source React libraries monorepo: calendar, file upload, webcam and license
 key generation, in two product lines.
 
 | Line                   | Packages                                                                          | Status                                                                                                                                                                         |
