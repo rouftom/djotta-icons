@@ -3,11 +3,11 @@
 Djotta open source libraries monorepo: calendar, file upload, webcam and license
 key generation, in two product lines.
 
-| Line | Packages | Status |
-|---|---|---|
+| Line                   | Packages                                                                          | Status                                                                                                                                                                         |
+| ---------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Tailwind** (primary) | `@rouftomb/core`, `@rouftomb/scheduler`, `@rouftomb/uploader`, `@rouftomb/webcam` | `core` (foundation + i18n), `scheduler` (model, layout, 5 views, toolbar, interaction), `uploader` (validation, dropzone, progress) and `webcam` (capture, recording, gallery) |
-| **MUI** | `react-mui-scheduler@3.0.0`, `react-mui-fileuploader@1.0.0`, `react-mui-webcam` | MUI v9 + React 19 (webcam is still a stub) |
-| **Node** | `license-keygen-next@0.2.2` | published |
+| **MUI**                | `react-mui-scheduler@3.2.0`, `react-mui-fileuploader@1.2.0`, `react-mui-webcam`   | MUI v9 + React 19 (webcam is still a stub)                                                                                                                                     |
+| **Node**               | `license-keygen-next@0.2.2`                                                       | published                                                                                                                                                                      |
 
 ## Layout
 
@@ -20,10 +20,10 @@ packages/
   node/
     license-keygen-next/ license-keygen-next     0.2.2 = npm version
   tailwind/
-    core/               @rouftomb/core          0.1.0 · cn/tokens/hooks/dates - zero dependency
-    scheduler/          @rouftomb/scheduler     0.1.0 · model, layout, 5 views, toolbar
-    uploader/           @rouftomb/uploader      0.1.0 · validation, dropzone, useFileUpload
-    webcam/             @rouftomb/webcam        0.1.0 · capture, MediaRecorder, gallery
+    core/               @rouftomb/core          0.2.1 · cn/tokens/hooks/dates - zero dependency
+    scheduler/          @rouftomb/scheduler     0.3.0 · model, layout, 5 views, toolbar
+    uploader/           @rouftomb/uploader      0.2.0 · validation, dropzone, useFileUpload
+    webcam/             @rouftomb/webcam        0.2.0 · capture, MediaRecorder, gallery
 apps/
   demo/
     scheduler/          Vite 8 demo of the MUI scheduler (source alias)
@@ -41,16 +41,16 @@ import the **built** package, to validate the styling contract (`@source` on
 
 ## Tooling
 
-| Role | Tool |
-|---|---|
-| Package manager | bun 1.4 (workspaces, `bun.lock`) |
-| Orchestration | turbo 2.11 |
-| Library build | tsdown 0.23 (ESM + CJS + `.d.ts`, sourcemaps) |
-| Demos | Vite 8 + React 19 |
-| Lint / format | ESLint 9 (flat) + Prettier 3.10 |
-| Types | TypeScript 5.9 (typescript-eslint requires `<6.1`) |
-| Tests | `bun test` + happy-dom + Testing Library |
-| Versions / publishing | changesets 3 + `publint` + `attw` |
+| Role                  | Tool                                               |
+| --------------------- | -------------------------------------------------- |
+| Package manager       | bun 1.4 (workspaces, `bun.lock`)                   |
+| Orchestration         | turbo 2.11                                         |
+| Library build         | tsdown 0.23 (ESM + CJS + `.d.ts`, sourcemaps)      |
+| Demos                 | Vite 8 + React 19                                  |
+| Lint / format         | ESLint 9 (flat) + Prettier 3.10                    |
+| Types                 | TypeScript 5.9 (typescript-eslint requires `<6.1`) |
+| Tests                 | `bun test` + happy-dom + Testing Library           |
+| Versions / publishing | changesets 3 + `publint` + `attw`                  |
 
 ## Getting started
 
@@ -75,15 +75,15 @@ fed by `scripts/mirror-packages.sh` on a `monorepo` branch after the first
 release. The MUI and `license-keygen-next` repositories are public; the four
 Tailwind repositories are **private** until their first npm release:
 
-| Package | Repository |
-|---|---|
-| `packages/mui/scheduler` | <https://github.com/rouftom/react-mui-scheduler> |
-| `packages/mui/fileuploader` | <https://github.com/rouftom/react-mui-fileuploader> |
-| `packages/node/license-keygen-next` | <https://github.com/rouftom/license-keygen-next> |
-| `packages/tailwind/core` | <https://github.com/rouftom/react-tailwind-core> |
-| `packages/tailwind/scheduler` | <https://github.com/rouftom/react-tailwind-scheduler> |
-| `packages/tailwind/uploader` | <https://github.com/rouftom/react-tailwind-uploader> |
-| `packages/tailwind/webcam` | <https://github.com/rouftom/react-tailwind-webcam> |
+| Package                             | Repository                                            |
+| ----------------------------------- | ----------------------------------------------------- |
+| `packages/mui/scheduler`            | <https://github.com/rouftom/react-mui-scheduler>      |
+| `packages/mui/fileuploader`         | <https://github.com/rouftom/react-mui-fileuploader>   |
+| `packages/node/license-keygen-next` | <https://github.com/rouftom/license-keygen-next>      |
+| `packages/tailwind/core`            | <https://github.com/rouftom/react-tailwind-core>      |
+| `packages/tailwind/scheduler`       | <https://github.com/rouftom/react-tailwind-scheduler> |
+| `packages/tailwind/uploader`        | <https://github.com/rouftom/react-tailwind-uploader>  |
+| `packages/tailwind/webcam`          | <https://github.com/rouftom/react-tailwind-webcam>    |
 
 ```bash
 ./scripts/mirror-packages.sh            # dry-run possible: DRY_RUN=1 ./scripts/mirror-packages.sh
