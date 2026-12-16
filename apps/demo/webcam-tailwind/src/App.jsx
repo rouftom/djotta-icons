@@ -66,7 +66,7 @@ function HeadlessExample({ locale, onLog }) {
         </p>
       </div>
 
-      <p className="rounded-[var(--rt-radius-sm,0.25rem)] bg-[var(--rt-color-warning-muted,#fffbeb)] px-2 py-1 text-[var(--rt-color-warning,#b45309)]">
+      <p className="rounded-[var(--rt-radius-sm,0.25rem)] border border-[var(--rt-color-warning,#b45309)] bg-[var(--rt-color-warning-muted,#fffbeb)] px-2 py-1 text-[var(--rt-color-warning,#b45309)]">
         Une seule application peut ouvrir la caméra à la fois : arrête la caméra
         du haut avant de démarrer celle-ci.
       </p>

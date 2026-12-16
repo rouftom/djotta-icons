@@ -21,7 +21,13 @@ const darkColors = {
   foreground: '#f1f5f9',
   foregroundMuted: '#94a3b8',
   primaryForeground: '#ffffff',
-  focus: '#60a5fa'
+  focus: '#60a5fa',
+  success: '#4ade80',
+  successMuted: '#052e16',
+  warning: '#fbbf24',
+  warningMuted: '#3f2d0b',
+  danger: '#f87171',
+  dangerMuted: '#450a0a'
 }
 
 /**
