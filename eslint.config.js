@@ -62,12 +62,5 @@ export default tseslint.config(
       'no-unused-vars': 'off'
     }
   },
-  {
-    // `license-keygen-next` est encore en CommonJS.
-    files: ['packages/node/**/*.js'],
-    rules: {
-      '@typescript-eslint/no-require-imports': 'off'
-    }
-  },
   prettier
 )
