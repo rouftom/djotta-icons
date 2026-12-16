@@ -7,8 +7,10 @@
 #   ONLY=packages/tailwind ./scripts/mirror-packages.sh  # un sous-ensemble
 #
 # Le monorepo reste la source de vérité. Les dépôts historiques servent de
-# vitrine publique (npm "repository", étoiles, issues) : on n'y pousse jamais
-# sur "main" sans accord, ce serait une réécriture d'historique.
+# vitrine publique (npm "repository", étoiles, issues). La branche "monorepo"
+# est le miroir automatique du paquet ; les branches principales (main, dev,
+# test) sont gérées séparément. On ne pousse jamais sur "main" sans accord, ce
+# serait une réécriture d'historique.
 #
 set -euo pipefail
 
