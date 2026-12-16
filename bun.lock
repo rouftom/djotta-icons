@@ -133,10 +133,7 @@
     },
     "packages/mui/scheduler": {
       "name": "react-mui-scheduler",
-      "version": "3.2.0",
-      "dependencies": {
-        "prop-types": "^15.8.1",
-      },
+      "version": "3.3.0",
       "devDependencies": {
         "@emotion/react": "^11.14.0",
         "@emotion/styled": "^11.14.1",
@@ -176,16 +173,15 @@
     },
     "packages/node/license-keygen-next": {
       "name": "license-keygen-next",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "dependencies": {
         "md5": "^2.2.1",
         "moment": "^2.29.4",
-        "uid-safe": "^2.1.5",
       },
     },
     "packages/tailwind/core": {
       "name": "@rouftomb/core",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "devDependencies": {
         "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
@@ -198,7 +194,7 @@
     },
     "packages/tailwind/scheduler": {
       "name": "@rouftomb/scheduler",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "dependencies": {
         "@rouftomb/core": "workspace:^",
       },
@@ -213,7 +209,7 @@
     },
     "packages/tailwind/uploader": {
       "name": "@rouftomb/uploader",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "dependencies": {
         "@rouftomb/core": "workspace:^",
       },
@@ -228,7 +224,7 @@
     },
     "packages/tailwind/webcam": {
       "name": "@rouftomb/webcam",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "dependencies": {
         "@rouftomb/core": "workspace:^",
       },
@@ -1107,8 +1103,6 @@
 
     "quansync": ["quansync@1.0.0", "", {}, "sha512-5xZacEEufv3HSTPQuchrvV6soaiACMFnq1H8wkVioctoH3TRha9Sz66lOxRwPK/qZj7HPiSveih9yAyh98gvqA=="],
 
-    "random-bytes": ["random-bytes@1.0.0", "", {}, "sha512-iv7LhNVO047HzYR3InF6pUcUsPQiHTM1Qal51DcGSuZFBil1aBBWG5eHPNek7bvILMaYJ/8RU1e8w1AMdHmLQQ=="],
-
     "react": ["react@19.3.1", "", {}, "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw=="],
 
     "react-dom": ["react-dom@19.3.1", "", { "dependencies": { "scheduler": "^0.28.0" }, "peerDependencies": { "react": "^19.3.1" } }, "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ=="],
@@ -1240,8 +1234,6 @@
     "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
 
     "typescript-eslint": ["typescript-eslint@8.76.0", "", { "dependencies": { "@typescript-eslint/eslint-plugin": "8.76.0", "@typescript-eslint/parser": "8.76.0", "@typescript-eslint/typescript-estree": "8.76.0", "@typescript-eslint/utils": "8.76.0" }, "peerDependencies": { "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0", "typescript": ">=4.8.4 <6.1.0" } }, "sha512-PWauS8t9tmFysH7JwtWPnRc7Pw2B+b8v6YvqCJJFu4q6Sl5j42yIU3eCopRdEuH+H6O19G9esYBn0A1Xlcbq0g=="],
-
-    "uid-safe": ["uid-safe@2.1.5", "", { "dependencies": { "random-bytes": "~1.0.0" } }, "sha512-KPHm4VL5dDXKz01UuEd88Df+KzynaohSL9fBh096KWAxSKZQDI2uBrVqtvRM4rwrIrRRKsdLNML/lnaaVSRioA=="],
 
     "unbox-primitive": ["unbox-primitive@1.1.0", "", { "dependencies": { "call-bound": "^1.0.3", "has-bigints": "^1.0.2", "has-symbols": "^1.1.0", "which-boxed-primitive": "^1.1.1" } }, "sha512-nWJ91DjeOkej/TA8pXQ3myruKpKEYgqvpw9lz4OPHj/NWFNluYrjbz9j01CJ8yKQd2g4jFoOkINCTW2I5LEEyw=="],
 
