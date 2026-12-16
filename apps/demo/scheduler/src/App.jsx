@@ -25,7 +25,6 @@ import {
   Select,
   Stack,
   Switch,
-  TextField,
   ThemeProvider,
   Toolbar,
   Tooltip,
@@ -34,11 +33,13 @@ import {
 import Brightness4Icon from '@mui/icons-material/Brightness4'
 import Brightness7Icon from '@mui/icons-material/Brightness7'
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth'
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft'
+import ChevronRightIcon from '@mui/icons-material/ChevronRight'
 import DeleteSweepIcon from '@mui/icons-material/DeleteSweep'
 import EditIcon from '@mui/icons-material/Edit'
 import EventNoteIcon from '@mui/icons-material/EventNote'
 import MoreVertIcon from '@mui/icons-material/MoreVert'
-import Scheduler from 'react-mui-scheduler'
+import Scheduler, { EventEditorDialog } from 'react-mui-scheduler'
 
 import { buildTheme } from './theme'
 
@@ -168,26 +169,28 @@ const initials = name =>
     .join('')
     .toUpperCase()
 
-const formatTaskDate = (value, locale) => {
-  const parsed = value ? parse(value, 'yyyy-MM-dd', new Date()) : new Date()
+/**
+ * Les événements de la démo viennent de la vue mois (`Date`) ou du modèle v2
+ * (`yyyy-MM-dd`) : on normalise avant d'afficher ou d'ouvrir l'éditeur.
+ */
+const parseTaskDate = value => {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) return value
 
-  return Number.isNaN(parsed.getTime())
-    ? '—'
-    : parsed.toLocaleDateString(locale, {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long'
-      })
+  if (typeof value === 'string' && value) {
+    const parsed = parse(value.slice(0, 10), 'yyyy-MM-dd', new Date())
+
+    if (!Number.isNaN(parsed.getTime())) return parsed
+  }
+
+  return new Date()
 }
 
-const emptyDraft = date => ({
-  label: '',
-  date: date || format(new Date(), 'yyyy-MM-dd'),
-  startHour: '09:00 AM',
-  endHour: '10:00 AM',
-  groupLabel: '',
-  description: ''
-})
+const formatTaskDate = (value, locale) =>
+  parseTaskDate(value).toLocaleDateString(locale, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long'
+  })
 
 export default function App() {
   const [mode, setMode] = useState('light')
@@ -204,7 +207,10 @@ export default function App() {
   const [events, setEvents] = useState(defaultEvents)
   const [selectedId, setSelectedId] = useState(null)
   const [dialogId, setDialogId] = useState(null)
+  // `null` = fermé ; `{ task }` = édition ; `{ task: null, defaultDate }` = création.
   const [editor, setEditor] = useState(null)
+  const [leftOpen, setLeftOpen] = useState(true)
+  const [rightOpen, setRightOpen] = useState(true)
   const [menu, setMenu] = useState(null)
   const [log, setLog] = useState(['Clique une tâche pour ouvrir son menu.'])
   const pointer = useRef({ x: 0, y: 0 })
@@ -253,10 +259,7 @@ export default function App() {
       ...task,
       id: `task-${Date.now()}`,
       label: `${task.label} (copie)`,
-      date: format(
-        addDays(parse(task.date, 'yyyy-MM-dd', new Date()), 1),
-        'yyyy-MM-dd'
-      ),
+      date: format(addDays(parseTaskDate(task.date), 1), 'yyyy-MM-dd'),
       createdAt: new Date()
     }
 
@@ -267,26 +270,23 @@ export default function App() {
     pushLog(`« ${task.label} » dupliqué`)
   }
 
-  const submitEditor = () => {
+  const submitEditor = draft => {
     if (!editor) return
 
-    const draft = editor.draft
-
-    if (!draft.label.trim()) {
-      setEditor(current => ({ ...current, error: 'Le libellé est requis.' }))
-      return
-    }
+    // L'éditeur remonte aussi `start`/`end` parsés ; le modèle v2 garde
+    // `date`, `startHour` et `endHour`.
+    const { start, end, ...patch } = draft
 
     if (editor.task) {
       setEvents(current =>
         current.map(event =>
-          event.id === editor.task.id ? { ...event, ...draft } : event
+          event.id === editor.task.id ? { ...event, ...patch } : event
         )
       )
       pushLog(`« ${draft.label} » modifié`)
     } else {
       const created = {
-        ...draft,
+        ...patch,
         id: `task-${Date.now()}`,
         color: palette[events.length % palette.length],
         createdAt: new Date(),
@@ -301,11 +301,6 @@ export default function App() {
 
     setEditor(null)
   }
-
-  const dateLabel = formatTaskDate(
-    editor?.draft?.date,
-    locale === 'fr' ? 'fr-FR' : locale
-  )
 
   return (
     <ThemeProvider theme={theme}>
@@ -335,9 +330,7 @@ export default function App() {
               size="small"
               variant="contained"
               startIcon={<EventNoteIcon fontSize="small" />}
-              onClick={() =>
-                setEditor({ task: null, draft: emptyDraft(), error: '' })
-              }
+              onClick={() => setEditor({ task: null, defaultDate: new Date() })}
             >
               Nouvelle tâche
             </Button>
@@ -358,6 +351,44 @@ export default function App() {
                 )}
               </IconButton>
             </Tooltip>
+            <Tooltip
+              title={leftOpen ? 'Masquer les options' : 'Afficher les options'}
+            >
+              <IconButton
+                size="small"
+                color="inherit"
+                aria-label={
+                  leftOpen ? 'Masquer les options' : 'Afficher les options'
+                }
+                aria-pressed={leftOpen}
+                onClick={() => setLeftOpen(current => !current)}
+              >
+                {leftOpen ? (
+                  <ChevronLeftIcon fontSize="small" />
+                ) : (
+                  <ChevronRightIcon fontSize="small" />
+                )}
+              </IconButton>
+            </Tooltip>
+            <Tooltip
+              title={rightOpen ? 'Masquer le détail' : 'Afficher le détail'}
+            >
+              <IconButton
+                size="small"
+                color="inherit"
+                aria-label={
+                  rightOpen ? 'Masquer le détail' : 'Afficher le détail'
+                }
+                aria-pressed={rightOpen}
+                onClick={() => setRightOpen(current => !current)}
+              >
+                {rightOpen ? (
+                  <ChevronRightIcon fontSize="small" />
+                ) : (
+                  <ChevronLeftIcon fontSize="small" />
+                )}
+              </IconButton>
+            </Tooltip>
           </Toolbar>
           <Divider />
         </AppBar>
@@ -365,104 +396,110 @@ export default function App() {
         <Box sx={{ display: 'flex', flex: 1, minHeight: 0 }}>
           <Box
             component="aside"
+            aria-hidden={!leftOpen}
+            inert={!leftOpen}
             sx={{
-              width: 240,
+              width: leftOpen ? 240 : 0,
               flexShrink: 0,
-              borderRight: 1,
+              borderRight: leftOpen ? 1 : 0,
               borderColor: 'divider',
               bgcolor: 'background.paper',
-              overflowY: 'auto',
-              p: 2
+              overflow: 'hidden',
+              transition: 'width 200ms ease'
             }}
           >
-            <Typography variant="overline" color="text.secondary">
-              Affichage
-            </Typography>
-            <Stack spacing={1.5} sx={{ mt: 1 }}>
-              <FormControl fullWidth size="small">
-                <InputLabel id="mode-select">Vue</InputLabel>
-                <Select
-                  labelId="mode-select"
-                  label="Vue"
-                  value={viewMode}
-                  onChange={event => {
-                    setViewMode(event.target.value)
-                    updateOptions({ defaultMode: event.target.value })
-                  }}
-                >
-                  {viewOptions.map(option => (
-                    <MenuItem key={option.value} value={option.value}>
-                      {option.label}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
+            <Box sx={{ width: 240, height: '100%', overflowY: 'auto', p: 2 }}>
+              <Typography variant="overline" color="text.secondary">
+                Affichage
+              </Typography>
+              <Stack spacing={1.5} sx={{ mt: 1 }}>
+                <FormControl fullWidth size="small">
+                  <InputLabel id="mode-select">Vue</InputLabel>
+                  <Select
+                    labelId="mode-select"
+                    label="Vue"
+                    value={viewMode}
+                    onChange={event => {
+                      setViewMode(event.target.value)
+                      updateOptions({ defaultMode: event.target.value })
+                    }}
+                  >
+                    {viewOptions.map(option => (
+                      <MenuItem key={option.value} value={option.value}>
+                        {option.label}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
 
-              <FormControl fullWidth size="small">
-                <InputLabel id="week-start-select">Début de semaine</InputLabel>
-                <Select
-                  labelId="week-start-select"
-                  label="Début de semaine"
-                  value={weekStart}
-                  onChange={event => {
-                    setWeekStart(event.target.value)
-                    updateOptions({ startWeekOn: event.target.value })
-                  }}
-                >
-                  {weekStartOptions.map(option => (
-                    <MenuItem key={option.value} value={option.value}>
-                      {option.label}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
+                <FormControl fullWidth size="small">
+                  <InputLabel id="week-start-select">
+                    Début de semaine
+                  </InputLabel>
+                  <Select
+                    labelId="week-start-select"
+                    label="Début de semaine"
+                    value={weekStart}
+                    onChange={event => {
+                      setWeekStart(event.target.value)
+                      updateOptions({ startWeekOn: event.target.value })
+                    }}
+                  >
+                    {weekStartOptions.map(option => (
+                      <MenuItem key={option.value} value={option.value}>
+                        {option.label}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
 
-              <FormControl fullWidth size="small">
-                <InputLabel id="transition-select">Transition</InputLabel>
-                <Select
-                  labelId="transition-select"
-                  label="Transition"
-                  value={transition}
-                  onChange={event => {
-                    setTransition(event.target.value)
-                    updateOptions({ transitionMode: event.target.value })
-                  }}
-                >
-                  {transitionOptions.map(option => (
-                    <MenuItem key={option.value} value={option.value}>
-                      {option.label}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
+                <FormControl fullWidth size="small">
+                  <InputLabel id="transition-select">Transition</InputLabel>
+                  <Select
+                    labelId="transition-select"
+                    label="Transition"
+                    value={transition}
+                    onChange={event => {
+                      setTransition(event.target.value)
+                      updateOptions({ transitionMode: event.target.value })
+                    }}
+                  >
+                    {transitionOptions.map(option => (
+                      <MenuItem key={option.value} value={option.value}>
+                        {option.label}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
 
-              <FormControl fullWidth size="small">
-                <InputLabel id="locale-select">Langue</InputLabel>
-                <Select
-                  labelId="locale-select"
-                  label="Langue"
-                  value={locale}
-                  onChange={event => setLocale(event.target.value)}
-                >
-                  {localeOptions.map(option => (
-                    <MenuItem key={option.value} value={option.value}>
-                      {option.label}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
+                <FormControl fullWidth size="small">
+                  <InputLabel id="locale-select">Langue</InputLabel>
+                  <Select
+                    labelId="locale-select"
+                    label="Langue"
+                    value={locale}
+                    onChange={event => setLocale(event.target.value)}
+                  >
+                    {localeOptions.map(option => (
+                      <MenuItem key={option.value} value={option.value}>
+                        {option.label}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
 
-              <FormControlLabel
-                control={
-                  <Switch
-                    size="small"
-                    checked={legacyStyle}
-                    onChange={event => setLegacyStyle(event.target.checked)}
-                  />
-                }
-                label={<Typography variant="body2">legacyStyle</Typography>}
-              />
-            </Stack>
+                <FormControlLabel
+                  control={
+                    <Switch
+                      size="small"
+                      checked={legacyStyle}
+                      onChange={event => setLegacyStyle(event.target.checked)}
+                    />
+                  }
+                  label={<Typography variant="body2">legacyStyle</Typography>}
+                />
+              </Stack>
+            </Box>
           </Box>
 
           <Box
@@ -500,11 +537,7 @@ export default function App() {
               }}
               onCellClick={(event, row, day) => {
                 if (day?.data?.length === 0 && day?.date) {
-                  setEditor({
-                    task: null,
-                    draft: emptyDraft(day.date),
-                    error: ''
-                  })
+                  setEditor({ task: null, defaultDate: day.date })
                 }
               }}
             />
@@ -512,166 +545,161 @@ export default function App() {
 
           <Box
             component="aside"
+            aria-hidden={!rightOpen}
+            inert={!rightOpen}
             sx={{
-              width: 340,
+              width: rightOpen ? 340 : 0,
               flexShrink: 0,
-              borderLeft: 1,
+              borderLeft: rightOpen ? 1 : 0,
               borderColor: 'divider',
               bgcolor: 'background.paper',
-              overflowY: 'auto',
-              p: 2
+              overflow: 'hidden',
+              transition: 'width 200ms ease'
             }}
           >
-            <Typography variant="overline" color="text.secondary">
-              Tâche sélectionnée
-            </Typography>
+            <Box sx={{ width: 340, height: '100%', overflowY: 'auto', p: 2 }}>
+              <Typography variant="overline" color="text.secondary">
+                Tâche sélectionnée
+              </Typography>
 
-            {selected ? (
-              <Paper variant="outlined" sx={{ p: 1.5, mt: 1 }}>
-                <Stack direction="row" spacing={1} alignItems="flex-start">
-                  <Box
-                    sx={{
-                      width: 8,
-                      height: 40,
-                      borderRadius: 1,
-                      flexShrink: 0,
-                      bgcolor: selected.color || 'primary.main'
-                    }}
-                  />
-                  <Box sx={{ minWidth: 0, flex: 1 }}>
-                    <Typography variant="subtitle2" noWrap>
-                      {selected.label}
-                    </Typography>
-                    <Typography variant="caption" color="text.secondary">
-                      {formatTaskDate(
-                        selected.date,
-                        locale === 'fr' ? 'fr-FR' : locale
-                      )}{' '}
-                      · {selected.startHour} – {selected.endHour}
-                    </Typography>
-                  </Box>
-                  <IconButton
-                    size="small"
-                    aria-label="Actions de la tâche"
-                    onClick={event => openMenu(selected, event)}
-                  >
-                    <MoreVertIcon fontSize="small" />
-                  </IconButton>
-                </Stack>
+              {selected ? (
+                <Paper variant="outlined" sx={{ p: 1.5, mt: 1 }}>
+                  <Stack direction="row" spacing={1} alignItems="flex-start">
+                    <Box
+                      sx={{
+                        width: 8,
+                        height: 40,
+                        borderRadius: 1,
+                        flexShrink: 0,
+                        bgcolor: selected.color || 'primary.main'
+                      }}
+                    />
+                    <Box sx={{ minWidth: 0, flex: 1 }}>
+                      <Typography variant="subtitle2" noWrap>
+                        {selected.label}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {formatTaskDate(
+                          selected.date,
+                          locale === 'fr' ? 'fr-FR' : locale
+                        )}{' '}
+                        · {selected.startHour} – {selected.endHour}
+                      </Typography>
+                    </Box>
+                    <IconButton
+                      size="small"
+                      aria-label="Actions de la tâche"
+                      onClick={event => openMenu(selected, event)}
+                    >
+                      <MoreVertIcon fontSize="small" />
+                    </IconButton>
+                  </Stack>
 
-                {selected.description ? (
-                  <Typography
-                    variant="body2"
-                    color="text.secondary"
+                  {selected.description ? (
+                    <Typography
+                      variant="body2"
+                      color="text.secondary"
+                      sx={{ mt: 1 }}
+                    >
+                      {selected.description}
+                    </Typography>
+                  ) : null}
+
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    alignItems="center"
+                    justifyContent="space-between"
                     sx={{ mt: 1 }}
                   >
-                    {selected.description}
-                  </Typography>
-                ) : null}
+                    <Typography variant="caption" color="text.secondary">
+                      Participants
+                    </Typography>
+                    {selected.attendees?.length ? (
+                      <AvatarGroup
+                        max={4}
+                        sx={{
+                          '& .MuiAvatar-root': {
+                            width: 22,
+                            height: 22,
+                            fontSize: 10
+                          }
+                        }}
+                      >
+                        {selected.attendees.map((attendee, index) => (
+                          <Tooltip
+                            key={`${attendee.name}-${index}`}
+                            title={attendee.name}
+                          >
+                            <Avatar
+                              alt={attendee.name}
+                              sx={{ bgcolor: attendee.color }}
+                            >
+                              {initials(attendee.name)}
+                            </Avatar>
+                          </Tooltip>
+                        ))}
+                      </AvatarGroup>
+                    ) : (
+                      <Typography variant="caption" color="text.secondary">
+                        Aucun
+                      </Typography>
+                    )}
+                  </Stack>
 
-                <Stack
-                  direction="row"
-                  spacing={1}
-                  alignItems="center"
-                  justifyContent="space-between"
+                  <Stack direction="row" spacing={1} sx={{ mt: 1.5 }}>
+                    <Button
+                      size="small"
+                      variant="outlined"
+                      startIcon={<EditIcon fontSize="small" />}
+                      onClick={() => setEditor({ task: selected })}
+                    >
+                      Modifier
+                    </Button>
+                    <Button
+                      size="small"
+                      color="error"
+                      variant="outlined"
+                      startIcon={<DeleteSweepIcon fontSize="small" />}
+                      onClick={() => deleteTask(selected)}
+                    >
+                      Supprimer
+                    </Button>
+                  </Stack>
+                </Paper>
+              ) : (
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
                   sx={{ mt: 1 }}
                 >
-                  <Typography variant="caption" color="text.secondary">
-                    Participants
-                  </Typography>
-                  {selected.attendees?.length ? (
-                    <AvatarGroup
-                      max={4}
-                      sx={{
-                        '& .MuiAvatar-root': {
-                          width: 22,
-                          height: 22,
-                          fontSize: 10
-                        }
-                      }}
-                    >
-                      {selected.attendees.map((attendee, index) => (
-                        <Tooltip
-                          key={`${attendee.name}-${index}`}
-                          title={attendee.name}
-                        >
-                          <Avatar
-                            alt={attendee.name}
-                            sx={{ bgcolor: attendee.color }}
-                          >
-                            {initials(attendee.name)}
-                          </Avatar>
-                        </Tooltip>
-                      ))}
-                    </AvatarGroup>
-                  ) : (
-                    <Typography variant="caption" color="text.secondary">
-                      Aucun
-                    </Typography>
-                  )}
-                </Stack>
-
-                <Stack direction="row" spacing={1} sx={{ mt: 1.5 }}>
-                  <Button
-                    size="small"
-                    variant="outlined"
-                    startIcon={<EditIcon fontSize="small" />}
-                    onClick={() =>
-                      setEditor({
-                        task: selected,
-                        draft: {
-                          label: selected.label,
-                          date: selected.date,
-                          startHour: selected.startHour,
-                          endHour: selected.endHour,
-                          groupLabel: selected.groupLabel ?? '',
-                          description: selected.description ?? ''
-                        },
-                        error: ''
-                      })
-                    }
-                  >
-                    Modifier
-                  </Button>
-                  <Button
-                    size="small"
-                    color="error"
-                    variant="outlined"
-                    startIcon={<DeleteSweepIcon fontSize="small" />}
-                    onClick={() => deleteTask(selected)}
-                  >
-                    Supprimer
-                  </Button>
-                </Stack>
-              </Paper>
-            ) : (
-              <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-                Clique une tâche : son menu s’ouvre au pointeur et son détail
-                s’affiche ici.
-              </Typography>
-            )}
-
-            <Divider sx={{ my: 2 }} />
-
-            <Typography variant="overline" color="text.secondary">
-              Journal
-            </Typography>
-            <Stack spacing={0.5} sx={{ mt: 1 }} aria-live="polite">
-              {log.map((entry, index) => (
-                <Typography
-                  key={`${entry}-${index}`}
-                  variant="caption"
-                  sx={{
-                    px: 1,
-                    py: 0.5,
-                    borderRadius: 1,
-                    bgcolor: 'action.hover'
-                  }}
-                >
-                  {entry}
+                  Clique une tâche : son menu s’ouvre au pointeur et son détail
+                  s’affiche ici.
                 </Typography>
-              ))}
-            </Stack>
+              )}
+
+              <Divider sx={{ my: 2 }} />
+
+              <Typography variant="overline" color="text.secondary">
+                Journal
+              </Typography>
+              <Stack spacing={0.5} sx={{ mt: 1 }} aria-live="polite">
+                {log.map((entry, index) => (
+                  <Typography
+                    key={`${entry}-${index}`}
+                    variant="caption"
+                    sx={{
+                      px: 1,
+                      py: 0.5,
+                      borderRadius: 1,
+                      bgcolor: 'action.hover'
+                    }}
+                  >
+                    {entry}
+                  </Typography>
+                ))}
+              </Stack>
+            </Box>
           </Box>
         </Box>
 
@@ -698,18 +726,7 @@ export default function App() {
               const task = menu.task
 
               setMenu(null)
-              setEditor({
-                task,
-                draft: {
-                  label: task.label,
-                  date: task.date,
-                  startHour: task.startHour,
-                  endHour: task.endHour,
-                  groupLabel: task.groupLabel ?? '',
-                  description: task.description ?? ''
-                },
-                error: ''
-              })
+              setEditor({ task })
             }}
           >
             <ListItemIcon>
@@ -809,18 +826,7 @@ export default function App() {
                 const task = dialogTask
 
                 setDialogId(null)
-                setEditor({
-                  task,
-                  draft: {
-                    label: task.label,
-                    date: task.date,
-                    startHour: task.startHour,
-                    endHour: task.endHour,
-                    groupLabel: task.groupLabel ?? '',
-                    description: task.description ?? ''
-                  },
-                  error: ''
-                })
+                setEditor({ task })
               }}
             >
               Modifier
@@ -831,101 +837,22 @@ export default function App() {
           </DialogActions>
         </Dialog>
 
-        <Dialog
+        <EventEditorDialog
           open={Boolean(editor)}
+          event={editor?.task ?? null}
+          defaultDate={editor?.defaultDate}
+          locale={locale}
           onClose={() => setEditor(null)}
-          fullWidth
-          maxWidth="xs"
-        >
-          <DialogTitle>
-            {editor?.task ? 'Modifier la tâche' : 'Nouvelle tâche'}
-          </DialogTitle>
-          <DialogContent dividers>
-            <Stack spacing={1.5} sx={{ pt: 0.5 }}>
-              <TextField
-                autoFocus
-                label="Libellé"
-                value={editor?.draft?.label ?? ''}
-                error={Boolean(editor?.error)}
-                helperText={editor?.error}
-                onChange={event =>
-                  setEditor(current => ({
-                    ...current,
-                    draft: { ...current.draft, label: event.target.value },
-                    error: ''
-                  }))
+          onSubmit={submitEditor}
+          onDelete={
+            editor?.task
+              ? task => {
+                  deleteTask(task)
+                  setEditor(null)
                 }
-              />
-              <TextField
-                label="Date"
-                type="date"
-                value={editor?.draft?.date ?? ''}
-                slotProps={{ inputLabel: { shrink: true } }}
-                onChange={event =>
-                  setEditor(current => ({
-                    ...current,
-                    draft: { ...current.draft, date: event.target.value }
-                  }))
-                }
-              />
-              <Stack direction="row" spacing={1}>
-                <TextField
-                  label="Début"
-                  value={editor?.draft?.startHour ?? ''}
-                  onChange={event =>
-                    setEditor(current => ({
-                      ...current,
-                      draft: { ...current.draft, startHour: event.target.value }
-                    }))
-                  }
-                  fullWidth
-                />
-                <TextField
-                  label="Fin"
-                  value={editor?.draft?.endHour ?? ''}
-                  onChange={event =>
-                    setEditor(current => ({
-                      ...current,
-                      draft: { ...current.draft, endHour: event.target.value }
-                    }))
-                  }
-                  fullWidth
-                />
-              </Stack>
-              <TextField
-                label="Groupe"
-                value={editor?.draft?.groupLabel ?? ''}
-                onChange={event =>
-                  setEditor(current => ({
-                    ...current,
-                    draft: { ...current.draft, groupLabel: event.target.value }
-                  }))
-                }
-              />
-              <TextField
-                label="Description"
-                value={editor?.draft?.description ?? ''}
-                multiline
-                minRows={2}
-                onChange={event =>
-                  setEditor(current => ({
-                    ...current,
-                    draft: { ...current.draft, description: event.target.value }
-                  }))
-                }
-              />
-              <Typography variant="caption" color="text.secondary">
-                {dateLabel}
-              </Typography>
-            </Stack>
-          </DialogContent>
-          <DialogActions>
-            <Button onClick={() => setEditor(null)}>Annuler</Button>
-            <Button variant="contained" onClick={submitEditor}>
-              Enregistrer
-            </Button>
-          </DialogActions>
-        </Dialog>
+              : undefined
+          }
+        />
       </Box>
     </ThemeProvider>
   )
