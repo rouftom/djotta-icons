@@ -585,7 +585,11 @@ export default function App() {
 
               {selected ? (
                 <Paper variant="outlined" sx={{ p: 1.5, mt: 1 }}>
-                  <Stack direction="row" spacing={1} alignItems="flex-start">
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    sx={{ alignItems: 'flex-start' }}
+                  >
                     <Box
                       sx={{
                         width: 8,
@@ -628,9 +632,11 @@ export default function App() {
                   <Stack
                     direction="row"
                     spacing={1}
-                    alignItems="center"
-                    justifyContent="space-between"
-                    sx={{ mt: 1 }}
+                    sx={{
+                      mt: 1,
+                      alignItems: 'center',
+                      justifyContent: 'space-between'
+                    }}
                   >
                     <Typography variant="caption" color="text.secondary">
                       Participants
@@ -728,7 +734,7 @@ export default function App() {
           onClose={() => setMenu(null)}
           anchorReference="anchorPosition"
           anchorPosition={menu ? { top: menu.y, left: menu.x } : undefined}
-          MenuListProps={{ dense: true }}
+          slotProps={{ list: { dense: true } }}
         >
           <MenuItem
             onClick={() => {
