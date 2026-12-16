@@ -127,6 +127,7 @@ export default function App() {
   const [locale, setLocale] = useState('fr-FR')
   const [theme, setTheme] = useState('blue')
   const [withDefaults, setWithDefaults] = useState(false)
+  const [layout, setLayout] = useState('list')
   const [log, setLog] = useState([])
 
   const tokens = useMemo(() => createThemeTokens(theme), [theme])
@@ -186,6 +187,20 @@ export default function App() {
               </select>
             </label>
 
+            <label className="flex flex-col gap-1">
+              <span className="text-xs font-medium text-slate-500">
+                Disposition
+              </span>
+              <select
+                value={layout}
+                onChange={event => setLayout(event.target.value)}
+                className="rounded border border-slate-300 bg-white px-2 py-1"
+              >
+                <option value="list">Liste</option>
+                <option value="cards">Cartes</option>
+              </select>
+            </label>
+
             <label className="flex items-center gap-2 pb-1 text-xs text-slate-600">
               <input
                 type="checkbox"
@@ -204,6 +219,7 @@ export default function App() {
               maxFileSize={5 * 1024 * 1024}
               maxFiles={5}
               locale={locale}
+              layout={layout}
               uploadFile={fakeUpload}
               defaultFiles={withDefaults ? preloadedFiles() : undefined}
               onReject={rejections => {
