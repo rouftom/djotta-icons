@@ -78,10 +78,12 @@ while the release workflow listens to `main` only.
 
 The monorepo is the source of truth (`origin` →
 <https://github.com/rouftom/djotta-libs-oss>, still **private**); each package
-has its own dedicated repository (npm `repository`, issues, stars), kept in
-sync by `scripts/mirror-packages.sh` on a `monorepo` branch after each release.
-The package repositories also carry the `main` (default), `dev` and `test`
-branches. All packages are published on npm:
+has its own dedicated mirror repository (issues, stars), kept in sync by
+`scripts/mirror-packages.sh` on a `monorepo` branch after each release.
+`license-keygen-next` declares the monorepo as its npm `repository` so npm
+trusted publishing (OIDC) can authenticate the release; the other packages still
+declare their mirror repository. The package repositories also carry the `main`
+(default), `dev` and `test` branches. All packages are published on npm:
 
 | Package                             | Repository                                            |
 | ----------------------------------- | ----------------------------------------------------- |

@@ -25,6 +25,14 @@ jobs:
         with:
           bun-version: latest
 
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Update npm
+        run: npm install --global npm@latest
+
       - name: Install
         run: bun install --frozen-lockfile
 
@@ -38,5 +46,5 @@ jobs:
           publish: bun run release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # npm trusted publishing (OIDC) : pas de NPM_TOKEN, provenance signée.
-          NPM_CONFIG_PROVENANCE: true
+          # npm trusted publishing (OIDC) : aucune authentification longue durée.
+          # Le dépôt étant privé, npm ne génère pas d'attestation de provenance.
