@@ -6,7 +6,7 @@ key generation, in two product lines.
 | Line                   | Packages                                                                          | Status                                                                                                                                                                         |
 | ---------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Tailwind** (primary) | `@rouftomb/core`, `@rouftomb/scheduler`, `@rouftomb/uploader`, `@rouftomb/webcam` | `core` (foundation + i18n), `scheduler` (model, layout, 5 views, toolbar, interaction), `uploader` (validation, dropzone, progress) and `webcam` (capture, recording, gallery) |
-| **MUI**                | `react-mui-scheduler@3.3.0`, `react-mui-fileuploader@1.2.0`, `react-mui-webcam`   | MUI v9 + React 19 (webcam is still a stub)                                                                                                                                     |
+| **MUI**                | `react-mui-scheduler@3.4.0`, `react-mui-fileuploader@1.2.0`, `react-mui-webcam`   | MUI v9 + React 19 (webcam is still a stub)                                                                                                                                     |
 | **Node**               | `license-keygen-next@1.0.0`                                                       | published                                                                                                                                                                      |
 
 ## Layout
@@ -21,9 +21,9 @@ packages/
     license-keygen-next/ license-keygen-next     1.0.0 = npm version
   tailwind/
     core/               @rouftomb/core          0.3.0 · cn/tokens/hooks/dates - zero dependency
-    scheduler/          @rouftomb/scheduler     0.4.0 · model, layout, 5 views, toolbar
-    uploader/           @rouftomb/uploader      0.2.1 · validation, dropzone, useFileUpload
-    webcam/             @rouftomb/webcam        0.2.1 · capture, MediaRecorder, gallery
+    scheduler/          @rouftomb/scheduler     0.5.1 · model, layout, 5 views, toolbar
+    uploader/           @rouftomb/uploader      0.2.2 · validation, dropzone, useFileUpload
+    webcam/             @rouftomb/webcam        0.2.2 · capture, MediaRecorder, gallery
 apps/
   demo/
     scheduler/          Vite 8 demo of the MUI scheduler (source alias)
@@ -38,6 +38,14 @@ The MUI demos live in the workspaces: they consume the packages through
 publication is needed to test a change. The Tailwind demos do the opposite: they
 import the **built** package, to validate the styling contract (`@source` on
 `dist/`) exactly as a user would.
+
+## Live demos
+
+The two scheduler demos are published on GitHub Pages, built from the npm
+packages:
+
+- MUI: <https://rouftom.github.io/react-mui-scheduler-demo/>
+- Tailwind: <https://rouftom.github.io/react-tailwind-scheduler-demo/>
 
 ## Tooling
 
