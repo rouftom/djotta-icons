@@ -123,12 +123,15 @@ describe('FileUpload (MUI v9)', () => {
     expect(container.querySelector('img')).toBeNull()
   })
 
+  /**
+   * Dépose un fichier et attend son apparition : `FileReader.readAsDataURL`
+   * répond dans une tâche suivante, dont le délai varie selon la machine.
+   */
   const dropFile = async (file: File) => {
     await act(async () => {
       fireEvent.drop(dropzone(), {
         dataTransfer: { files: [file], types: ['Files'] }
       })
-      await Bun.sleep(20)
     })
   }
 
@@ -137,14 +140,14 @@ describe('FileUpload (MUI v9)', () => {
     renderUploader({ allowedExtensions: ['jpg', 'xlsx'] })
 
     await dropFile(new File(['photo'], 'photo.jpg', { type: 'image/jpeg' }))
+    expect(await screen.findByText('photo.jpg')).toBeDefined()
+
     await dropFile(
       new File(['tableur'], 'budget.xlsx', {
         type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
       })
     )
-
-    expect(screen.getByText('photo.jpg')).toBeDefined()
-    expect(screen.getByText('budget.xlsx')).toBeDefined()
+    expect(await screen.findByText('budget.xlsx')).toBeDefined()
   })
 
   test('refuse une extension absente de la liste et la nomme correctement', async () => {
