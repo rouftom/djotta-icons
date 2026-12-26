@@ -123,6 +123,40 @@ describe('FileUpload (MUI v9)', () => {
     expect(container.querySelector('img')).toBeNull()
   })
 
+  const dropFile = async (file: File) => {
+    await act(async () => {
+      fireEvent.drop(dropzone(), {
+        dataTransfer: { files: [file], types: ['Files'] }
+      })
+      await Bun.sleep(20)
+    })
+  }
+
+  test('allowedExtensions compare l’extension du nom, pas le type MIME', async () => {
+    // `image/jpeg` ne doit pas faire échouer une liste `['jpg']`.
+    renderUploader({ allowedExtensions: ['jpg', 'xlsx'] })
+
+    await dropFile(new File(['photo'], 'photo.jpg', { type: 'image/jpeg' }))
+    await dropFile(
+      new File(['tableur'], 'budget.xlsx', {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      })
+    )
+
+    expect(screen.getByText('photo.jpg')).toBeDefined()
+    expect(screen.getByText('budget.xlsx')).toBeDefined()
+  })
+
+  test('refuse une extension absente de la liste et la nomme correctement', async () => {
+    const onError = mock((_message: string) => {})
+    renderUploader({ allowedExtensions: ['pdf'], onError })
+
+    await dropFile(new File(['notes'], 'notes.txt', { type: 'text/plain' }))
+
+    expect(screen.queryByText('notes.txt')).toBeNull()
+    expect(onError).toHaveBeenCalledWith('Extension .txt has been excluded')
+  })
+
   test('liste les pièces jointes en lignes par défaut', () => {
     const { container } = renderUploader({ defaultFiles: [pdf] })
 
