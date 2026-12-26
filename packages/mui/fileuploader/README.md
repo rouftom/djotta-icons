@@ -185,7 +185,8 @@ root.render(<MuiFileUploader />)
 |    messages  	|  `object` 	|  `false` 	|  Text overrides, merged with the English defaults (see **Texts**) 	| 
 |    disabled  	|  `boolean` 	|  `false` 	|  This property enables or disables the component. Default value `false` 	|  
 |    maxFileSize  	|  `number` 	|  `false` 	|  Maximum size (in mb) for files to add. Default value `0`. Value `0` means `unlimited size` 	| 
-|    maxUploadFiles  	|  `number` 	|  `false` 	|  Maximum files to add. Default to `0`. Value `0` means `unlimited size` 	| 
+|    maxUploadFiles  	|  `number` 	|  `false` 	|  Maximum files to add. Default to `0`. Value `0` means `unlimited size`. A selection larger than the remaining room is truncated and reports `tooManyFiles` 	| 
+|    defaultFiles  	|  `array` 	|  `false` 	|  Initial attachments. A new list replaces the current ones, even at equal length; removing a file does not bring it back 	| 
 |    errorSizeMessage  	|  `string` 	|  `false` 	|  Error returned when a file exceeds `maxFileSize` limit 	| 
 |    acceptedType  	|  `string` 	|  `false` 	|  Accepted file type. Default value `image/*` 	| 
 |    allowedExtensions  	|  `array` 	|  `false` 	|  Array of allowed extensions. For example, you can specify `['jpg', 'jpeg', 'png']`as allowedExtensions. Extensions are read from the file name (`photo.jpg` -> `jpg`), the MIME subtype is only a fallback 	| 
