@@ -3,9 +3,32 @@ import type { PaperProps } from '@mui/material'
 
 import type { FileUploadMessages } from './messages'
 
+/**
+ * Classes personnalisées, ajoutées aux classes stables du composant.
+ * Chaque clé cible une partie précise : le conteneur, la zone de dépôt,
+ * la liste, une pièce jointe, ses libellés et ses boutons.
+ */
+export interface FileUploadClassNames {
+  root?: string
+  header?: string
+  dropzone?: string
+  placeholder?: string
+  chooseButton?: string
+  input?: string
+  error?: string
+  list?: string
+  item?: string
+  fileName?: string
+  fileSize?: string
+  removeButton?: string
+  removeAllButton?: string
+}
+
 export interface FileAttachmentProps {
   /** taille formatée de la pièce jointe (ex. `12.34 Kb`) */
   size: string
+  /** classes effectives, classes stables et surcharges comprises */
+  classNames: Required<FileUploadClassNames>
   /** `list` (défaut) ou `cards` : cartes sur des colonnes responsives. */
   layout?: 'list' | 'cards'
   /** fichier affiché */
@@ -123,6 +146,11 @@ export interface FileUploadProps extends Omit<PaperProps, 'onError'> {
    * @deprecated Use `PlaceholderImageDimension`.
    */
   placeholderImageDimension?: PlaceholderImageDimensionProps
+  /**
+   * Classes supplémentaires par partie du composant. Les classes stables
+   * (`react-mui-fileuploader__…`) restent posées, ces valeurs s'y ajoutent.
+   */
+  classNames?: FileUploadClassNames
   /** @deprecated No effect. */
   LabelsGridProps?: object
   /** @deprecated No effect. */

@@ -76,6 +76,46 @@ return (
 )
 ```
 
+## Styling
+
+Every part carries a stable class, so an external stylesheet can target it
+without relying on MUI generated names:
+
+| Class                                   | Element                                |
+| --------------------------------------- | -------------------------------------- |
+| `react-mui-fileuploader`                | root card (also receives `className`, `id`, `sx`) |
+| `react-mui-fileuploader__header`        | title row with the file counter        |
+| `react-mui-fileuploader__dropzone`      | drop area                              |
+| `react-mui-fileuploader__placeholder`   | image plus labels inside the drop area |
+| `react-mui-fileuploader__choose-button` | file picker button                     |
+| `react-mui-fileuploader__input`         | hidden native input                    |
+| `react-mui-fileuploader__error`         | error alert                            |
+| `react-mui-fileuploader__list`          | attachment list or grid                |
+| `react-mui-fileuploader__item`          | one attachment                         |
+| `react-mui-fileuploader__file-name`     | attachment name                        |
+| `react-mui-fileuploader__file-size`     | attachment size and extension          |
+| `react-mui-fileuploader__remove-button` | remove button of one attachment        |
+| `react-mui-fileuploader__remove-all-button` | remove all button                  |
+
+```css
+.react-mui-fileuploader__dropzone {
+  border-radius: 12px;
+}
+
+.react-mui-fileuploader__file-name {
+  font-weight: 600;
+}
+```
+
+The `classNames` prop adds a class next to the stable one, so both keep
+working:
+
+```jsx
+<FileUpload
+  classNames={{ dropzone: 'company-dropzone', item: 'company-attachment' }}
+/>
+```
+
 ## Drag and drop
 
 Files are dropped on the soft tinted area (the header), not on the file list.
@@ -197,6 +237,7 @@ root.render(<MuiFileUploader />)
 |    onContextReady  	|  `function` 	|  `false` 	|  Returns the component context api  	| 
 |    BannerProps  	|  `object` 	|  `false` 	|  Banner props. Only MUI props are accepted 	| 
 |    ContainerProps  	|  `object` 	|  `false` 	|  Container props. Only MUI props are accepted 	| 
+|    classNames  	|  `object` 	|  `false` 	|  Extra classes per part (`root`, `header`, `dropzone`, `placeholder`, `chooseButton`, `input`, `error`, `list`, `item`, `fileName`, `fileSize`, `removeButton`, `removeAllButton`). They add to the stable classes, they do not replace them 	| 
 |    PlaceholderImageDimension  	|  `object` 	|  `false` 	|  Dimensions (width and height) of the placeholder image. You can specify them in the properties `xs: {width: 64, height: 64}`, `sm: {width: 64, height: 64}`, `md: {width: 64, height: 64}`, `lg: {width: 64, height: 64}`, etc. |
 |    PlaceholderGridProps  	|  `object` 	|  `false` 	|  Customize the placeholder Grid `xs`, `sm`, `md`, `lg`, `xl` sizes |
 |    LabelsGridProps  	|  `object` 	|  `false` 	|  Customize the labels Grid `xs`, `sm`, `md`, `lg`, `xl` sizes |
