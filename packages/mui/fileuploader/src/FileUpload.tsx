@@ -169,9 +169,17 @@ function FileUpload(props: FileUploadProps) {
       return false
     }
 
-    if (maxUploadFiles && maxUploadFiles - files.length <= 0) {
+    // `maxUploadFiles` compte les fichiers déjà retenus, pas la taille d'une
+    // sélection : trois fichiers déposés d'un coup avec un maximum de un
+    // doivent en garder un seul. `multiFile={false}` plafonne à un fichier.
+    const limit =
+      maxUploadFiles && maxUploadFiles > 0 ? maxUploadFiles : Infinity
+    const perSelection = multiFile ? limit : 1
+    const capacity = Math.min(limit - files.length, perSelection)
+
+    if (capacity <= 0) {
       const errorMessage = formatMessage(text.tooManyFiles, {
-        max: maxUploadFiles
+        max: maxUploadFiles || 1
       })
 
       setError(errorMessage)
@@ -179,12 +187,28 @@ function FileUpload(props: FileUploadProps) {
       return false
     }
 
+    // `filesTab` peut déjà contenir des fichiers convertis (path en data URI),
+    // d'où l'assertion : seules les propriétés communes sont lues ici.
+    const candidates = Array.from(
+      (selectedFiles ?? []) as unknown as ArrayLike<unknown>
+    ) as File[]
+    const acceptedFiles = candidates.slice(0, capacity)
+
+    if (candidates.length > acceptedFiles.length) {
+      const errorMessage = formatMessage(text.tooManyFiles, {
+        max: maxUploadFiles || 1
+      })
+
+      setError(errorMessage)
+      onError?.(errorMessage)
+    }
+
     if (window.File && window.FileReader && window.FileList && window.Blob) {
       try {
-        for (let i = 0; i < (selectedFiles?.length ?? 0); i++) {
+        for (let i = 0; i < acceptedFiles.length; i++) {
           // `filesTab` vient soit d'un FileList (input, drop), soit de fichiers
           // déjà convertis (path en data URI) : seul le premier cas est relu ici.
-          const file = selectedFiles![i] as File
+          const file = acceptedFiles[i]
           const reader = new FileReader()
           // Le nom fait foi (`photo.jpg` -> `jpg`) ; le sous-type MIME ne sert
           // que de repli quand le fichier n'a pas d'extension (`image/jpeg`
@@ -430,16 +454,23 @@ function FileUpload(props: FileUploadProps) {
     // eslint-disable-next-line
   }, [inputRef.current])
 
+  // Signature du contenu : une nouvelle liste de `defaultFiles` remplace la
+  // liste interne même à longueur égale, alors qu'une suppression faite par
+  // l'utilisateur ne la ressuscite pas.
+  const defaultFilesSignature = defaultFiles
+    .map(file => `${file.name}:${file.size}:${file.lastModified ?? ''}`)
+    .join('|')
+  const defaultFilesRef = useRef<string | null>(null)
+
   useEffect(() => {
-    if (
-      defaultFiles &&
-      defaultFiles.length > 0 &&
-      files.length !== defaultFiles.length
-    ) {
-      setFiles(defaultFiles)
-    }
-    // eslint-disable-next-line
-  }, [defaultFiles])
+    if (!defaultFiles || defaultFiles.length === 0) return
+    if (defaultFilesRef.current === defaultFilesSignature) return
+
+    defaultFilesRef.current = defaultFilesSignature
+    setFiles([...defaultFiles])
+    setOriginalFiles([...defaultFiles])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [defaultFilesSignature])
 
   useEffect(() => {
     if (action?.event && action?.files) {
