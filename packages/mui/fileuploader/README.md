@@ -120,8 +120,8 @@ Every visible string is in English by default and can be replaced. Two options:
 ```
 
 `{count}`, `{max}`, `{name}` and `{extension}` are replaced at render time.
-`defaultMessages`, `formatMessage` and the `FileUploadMessages` type are
-exported too.
+`defaultMessages`, `formatMessage`, the `FileUploadMessages` type and the
+`getExtension` helper (same rule as `allowedExtensions`) are exported too.
 
 ## 🎨 Possible application
 
@@ -188,7 +188,7 @@ root.render(<MuiFileUploader />)
 |    maxUploadFiles  	|  `number` 	|  `false` 	|  Maximum files to add. Default to `0`. Value `0` means `unlimited size` 	| 
 |    errorSizeMessage  	|  `string` 	|  `false` 	|  Error returned when a file exceeds `maxFileSize` limit 	| 
 |    acceptedType  	|  `string` 	|  `false` 	|  Accepted file type. Default value `image/*` 	| 
-|    allowedExtensions  	|  `array` 	|  `false` 	|  Array of allowed extensions. For example, you can specify `['jpg', 'jpeg', 'png']`as allowedExtensions 	| 
+|    allowedExtensions  	|  `array` 	|  `false` 	|  Array of allowed extensions. For example, you can specify `['jpg', 'jpeg', 'png']`as allowedExtensions. Extensions are read from the file name (`photo.jpg` -> `jpg`), the MIME subtype is only a fallback 	| 
 |    filesContainerHeight  	|  `number` 	|  `false` 	|  Container Height 	| 
 |    maxFilesContainerHeight  	|  `number` 	|  `false` 	|  Container max height. Default value `300` 	| 
 |    onError  	|  `function` 	|  `false` 	|  Returned error message when error occurs 	| 

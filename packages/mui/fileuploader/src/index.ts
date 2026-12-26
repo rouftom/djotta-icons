@@ -15,5 +15,6 @@ export type {
 
 export { defaultMessages, formatMessage } from './messages'
 export type { FileUploadMessages } from './messages'
+export { getExtension } from './getExtension'
 
 export default FileUpload

@@ -27,6 +27,7 @@ import {
   RemoveFileHandler
 } from './index.types'
 import FileAttachment from './FileAttachment'
+import { getExtension } from './getExtension'
 import { placeholderImage } from './generated/placeholder'
 import { formatMessage, resolveMessages } from './messages'
 
@@ -185,7 +186,10 @@ function FileUpload(props: FileUploadProps) {
           // déjà convertis (path en data URI) : seul le premier cas est relu ici.
           const file = selectedFiles![i] as File
           const reader = new FileReader()
-          const extension = file.type.split('/')[1]
+          // Le nom fait foi (`photo.jpg` -> `jpg`) ; le sous-type MIME ne sert
+          // que de repli quand le fichier n'a pas d'extension (`image/jpeg`
+          // donnerait `jpeg`, ce qui casse une liste `['jpg']`).
+          const extension = getExtension(file.name) || file.type.split('/')[1]
 
           if (maxFileSize && maxFileSize > 0) {
             if (file.size > 1024 * 1024 * maxFileSize) {
