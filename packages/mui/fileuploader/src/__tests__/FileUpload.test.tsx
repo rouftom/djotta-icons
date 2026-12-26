@@ -4,7 +4,11 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { createTheme, ThemeProvider } from '@mui/material/styles'
 
 import FileUpload from '../index'
-import type { ExtendedFileProps } from '../index.types'
+import type {
+  ContextProps,
+  ExtendedFileProps,
+  FileUploadProps
+} from '../index.types'
 
 afterEach(cleanup)
 
@@ -181,5 +185,114 @@ describe('FileUpload (MUI v9)', () => {
     // Le conteneur en grille puis la carte de la pièce jointe.
     expect(cards).toHaveLength(2)
     expect(cards[1].textContent).toContain('contrat.pdf')
+  })
+
+  const annexe = {
+    name: 'annexe.pdf',
+    size: 2_048,
+    path: 'data:application/pdf;base64,BBBB',
+    type: 'application/pdf',
+    extension: 'pdf'
+  } as ExtendedFileProps
+
+  const dropFiles = async (files: File[]) => {
+    await act(async () => {
+      fireEvent.drop(dropzone(), {
+        dataTransfer: { files, types: ['Files'] }
+      })
+    })
+  }
+
+  test('maxUploadFiles ne garde que la place disponible dans une sélection', async () => {
+    const onError = mock((_message: string) => {})
+    renderUploader({ maxUploadFiles: 1, onError })
+
+    // Régression de l'issue #24 : trois fichiers déposés avec un maximum de
+    // un doivent en garder un seul.
+    await dropFiles([
+      new File(['a'], 'a.pdf', { type: 'application/pdf' }),
+      new File(['b'], 'b.pdf', { type: 'application/pdf' }),
+      new File(['c'], 'c.pdf', { type: 'application/pdf' })
+    ])
+
+    expect(await screen.findByText('a.pdf')).toBeDefined()
+    expect(screen.queryByText('b.pdf')).toBeNull()
+    expect(screen.queryByText('c.pdf')).toBeNull()
+    expect(onError).toHaveBeenCalledWith(
+      'You cannot attach more than 1 files'
+    )
+  })
+
+  test('multiFile=false limite aussi le dépôt à un fichier', async () => {
+    renderUploader({ multiFile: false })
+
+    await dropFiles([
+      new File(['a'], 'a.pdf', { type: 'application/pdf' }),
+      new File(['b'], 'b.pdf', { type: 'application/pdf' })
+    ])
+
+    expect(await screen.findByText('a.pdf')).toBeDefined()
+    expect(screen.queryByText('b.pdf')).toBeNull()
+  })
+
+  test('accepte yaml et un fichier sans type MIME connu', async () => {
+    renderUploader({ allowedExtensions: ['json', 'yaml', 'heic'] })
+
+    // Issue #32 : `application/x-yaml` n'est pas l'extension `yaml`.
+    await dropFiles([
+      new File(['config'], 'config.yaml', { type: 'application/x-yaml' })
+    ])
+    expect(await screen.findByText('config.yaml')).toBeDefined()
+
+    // Issue #30 : un fichier que le navigateur ne sait pas typer n'a pas de
+    // `file.type`, l'extension vient du nom.
+    await dropFiles([new File(['photo'], 'IMG.HEIC', { type: '' })])
+    expect(await screen.findByText('IMG.HEIC')).toBeDefined()
+  })
+
+  test('remplace les defaultFiles quand la liste change à longueur égale', async () => {
+    const view = (props: Partial<FileUploadProps>) => (
+      <ThemeProvider theme={theme}>
+        <FileUpload {...props} />
+      </ThemeProvider>
+    )
+    const { rerender } = render(view({ defaultFiles: [pdf] }))
+
+    expect(await screen.findByText('contrat.pdf')).toBeDefined()
+
+    // Issue #31 : une nouvelle liste de même longueur doit remplacer l'ancienne.
+    rerender(view({ defaultFiles: [annexe] }))
+
+    expect(await screen.findByText('annexe.pdf')).toBeDefined()
+    expect(screen.queryByText('contrat.pdf')).toBeNull()
+  })
+
+  test('conserve l’ordre des fichiers et retire selon l’index du contexte', async () => {
+    let context: ContextProps | undefined
+    const onFilesChange = mock((_files: ExtendedFileProps[]) => {})
+    const zeta = { ...pdf, name: 'zeta.pdf' }
+
+    renderUploader({
+      defaultFiles: [zeta, annexe],
+      onFilesChange,
+      onContextReady: (value: ContextProps) => {
+        context = value
+      }
+    })
+
+    expect(await screen.findByText('zeta.pdf')).toBeDefined()
+
+    // Issue #26 : l'ordre de `onFilesChange` est celui de la sélection, sans
+    // tri alphabétique, donc les index du contexte restent valides.
+    const last = onFilesChange.mock.calls.at(-1)?.[0] as ExtendedFileProps[]
+
+    expect(last.map(file => file.name)).toEqual(['zeta.pdf', 'annexe.pdf'])
+
+    await act(async () => {
+      context?.removeFile(undefined, 0)
+    })
+
+    expect(screen.queryByText('zeta.pdf')).toBeNull()
+    expect(screen.getByText('annexe.pdf')).toBeDefined()
   })
 })
