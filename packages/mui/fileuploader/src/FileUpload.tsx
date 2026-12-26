@@ -16,6 +16,7 @@ import {
   Stack
 } from '@mui/material'
 import { alpha, useTheme, styled } from '@mui/material/styles'
+import type { SxProps, Theme } from '@mui/material'
 import {
   AddFileHandler,
   ContextProps,
@@ -30,6 +31,7 @@ import FileAttachment from './FileAttachment'
 import { getExtension } from './getExtension'
 import { placeholderImage } from './generated/placeholder'
 import { formatMessage, resolveMessages } from './messages'
+import { cx, mergeClassNames } from './classNames'
 
 const StyledContainer = styled('div')(() => ({
   '&::-webkit-scrollbar': {
@@ -102,8 +104,15 @@ function FileUpload(props: FileUploadProps) {
     maxFilesContainerHeight = 300,
     filesLayout = 'list',
     placeholderImageDimension,
-    PlaceholderImageDimension
+    PlaceholderImageDimension,
+    classNames,
+    LabelsGridProps: _LabelsGridProps,
+    PlaceholderGridProps: _PlaceholderGridProps,
+    ...rootProps
   } = props
+
+  // Classes stables plus surcharges de l'appelant, posées sur chaque partie.
+  const classes = mergeClassNames(classNames)
 
   const theme = useTheme()
 
@@ -119,6 +128,13 @@ function FileUpload(props: FileUploadProps) {
   // Compatibilité : les props dépréciées sont fusionnées dans les nouvelles.
   const bannerCompatibilityProps = { ...bannerProps, ...BannerProps }
   const containerCompatibilityProps = { ...containerProps, ...ContainerProps }
+  // Le conteneur garde son padding, puis les surcharges historiques, puis
+  // celles passées directement au composant.
+  const rootSx = [
+    { p: 1 },
+    rootProps.sx,
+    containerCompatibilityProps.sx
+  ].filter(Boolean) as SxProps<Theme>
   const { lg, md, sm, xs }: PlaceholderImageDimensionProps = {
     ...placeholderImageDimension,
     ...PlaceholderImageDimension
@@ -497,14 +513,17 @@ function FileUpload(props: FileUploadProps) {
 
   return (
     <Paper
-      sx={{ p: 1 }}
-      elevation={0}
-      variant="outlined"
+      {...rootProps}
       {...containerCompatibilityProps}
+      className={cx(classes.root, rootProps.className)}
+      sx={rootSx}
+      elevation={rootProps.elevation ?? 0}
+      variant={rootProps.variant ?? 'outlined'}
     >
       <Typography
         gutterBottom
         component="div"
+        className={classes.header}
         sx={{ display: 'flex', color: 'text.secondary' }}
       >
         <Box sx={{ flexGrow: 1, fontSize: 12 }}>{panelTitle}</Box>
@@ -525,6 +544,7 @@ function FileUpload(props: FileUploadProps) {
 
       <Paper
         elevation={0}
+        className={classes.dropzone}
         sx={{
           p: 1,
           transition: 'background-color 200ms ease',
@@ -540,7 +560,11 @@ function FileUpload(props: FileUploadProps) {
         onDrop={handleDrop}
       >
         {showPlaceholderImage && (
-          <Stack direction="column" sx={{ textAlign: 'center' }}>
+          <Stack
+            direction="column"
+            className={classes.placeholder}
+            sx={{ textAlign: 'center' }}
+          >
             <Box sx={{ textAlign: 'center' }}>
               <img
                 alt={placeholderAlt}
@@ -568,6 +592,7 @@ function FileUpload(props: FileUploadProps) {
                   size="small"
                   color="primary"
                   variant="text"
+                  className={classes.chooseButton}
                   disabled={disabled}
                   onClick={(): void => inputRef.current?.click()}
                   sx={{ m: 0.5 }}
@@ -579,6 +604,7 @@ function FileUpload(props: FileUploadProps) {
               <input
                 type="file"
                 ref={inputRef}
+                className={classes.input}
                 multiple={multiFile}
                 accept={acceptedType}
                 style={{ display: 'none' }}
@@ -592,7 +618,12 @@ function FileUpload(props: FileUploadProps) {
       </Paper>
 
       {error && (
-        <Alert severity="error" sx={{ mt: 1 }} onClose={() => setError(null)}>
+        <Alert
+          severity="error"
+          className={classes.error}
+          sx={{ mt: 1 }}
+          onClose={() => setError(null)}
+        >
           {error}
         </Alert>
       )}
@@ -601,6 +632,7 @@ function FileUpload(props: FileUploadProps) {
         <React.Fragment>
           <StyledContainer
             data-layout={filesLayout}
+            className={classes.list}
             sx={{
               overflowY: 'auto',
               mt: 2,
@@ -635,6 +667,7 @@ function FileUpload(props: FileUploadProps) {
                   size={size}
                   index={index}
                   layout={filesLayout}
+                  classNames={classes}
                   disabled={disabled}
                   removeFileLabel={formatMessage(text.removeFile, {
                     name: file.name
@@ -652,6 +685,7 @@ function FileUpload(props: FileUploadProps) {
           <Typography component="div" align="right" sx={{ mt: 1 }}>
             <Button
               size="small"
+              className={classes.removeAllButton}
               disabled={disabled}
               onClick={() => removeFile()}
               ref={buttonDeleteRef}
