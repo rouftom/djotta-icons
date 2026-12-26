@@ -1,5 +1,15 @@
 
 
+## 1.2.1
+
+### Patch Changes
+
+- 4d67a68: `allowedExtensions` lit désormais l'extension dans le nom du fichier : un
+  `photo.jpg` (`image/jpeg`) passe une liste `['jpg']` et un `budget.xlsx` passe
+  `['xlsx']`. Le sous-type MIME ne sert plus que de repli pour les fichiers sans
+  extension, au lieu de produire des valeurs comme `jpeg` ou un type bureautique
+  complet. Le calcul est exposé par le nouvel utilitaire `getExtension`.
+
 ## 1.2.0
 
 ### Minor Changes
