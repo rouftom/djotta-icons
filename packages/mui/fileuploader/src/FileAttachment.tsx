@@ -15,6 +15,7 @@ function FileAttachment(props: FileAttachmentProps) {
     disabled,
     layout = 'list',
     removeFileLabel,
+    classNames,
     handleRemoveFile
   } = props
 
@@ -47,6 +48,7 @@ function FileAttachment(props: FileAttachmentProps) {
     return (
       <Box
         data-layout="cards"
+        className={classNames.item}
         sx={{
           display: 'flex',
           flexDirection: 'column',
@@ -83,6 +85,7 @@ function FileAttachment(props: FileAttachmentProps) {
           </Avatar>
           <IconButton
             size="small"
+            className={classNames.removeButton}
             disabled={disabled}
             aria-label={removeFileLabel}
             title={removeFileLabel}
@@ -95,6 +98,7 @@ function FileAttachment(props: FileAttachmentProps) {
         <Typography
           variant="body2"
           title={file.name}
+          className={classNames.fileName}
           sx={{
             display: '-webkit-box',
             WebkitLineClamp: 2,
@@ -106,7 +110,11 @@ function FileAttachment(props: FileAttachmentProps) {
           {file.name}
         </Typography>
 
-        <Typography variant="caption" color="text.secondary">
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          className={classNames.fileSize}
+        >
           <b>{size}</b>
           {extension ? (
             <>
@@ -123,6 +131,7 @@ function FileAttachment(props: FileAttachmentProps) {
     <>
       <Box
         data-layout="list"
+        className={classNames.item}
         sx={{
           mb: 0,
           display: 'flex',
@@ -152,10 +161,18 @@ function FileAttachment(props: FileAttachmentProps) {
             component="div"
             sx={{ display: 'inline-grid', alignItems: 'center' }}
           >
-            <Typography variant="body2" noWrap>
+            <Typography
+              variant="body2"
+              noWrap
+              className={classNames.fileName}
+            >
               {file.name}
             </Typography>
-            <Typography variant="caption" noWrap>
+            <Typography
+              variant="caption"
+              noWrap
+              className={classNames.fileSize}
+            >
               <React.Fragment>
                 <b>{size}</b> |{' '}
                 <b>{file?.extension ? file.extension.toLowerCase() : ''}</b>
@@ -166,6 +183,7 @@ function FileAttachment(props: FileAttachmentProps) {
 
         <Typography component="div" sx={{ mr: -0.5, textAlign: 'right' }}>
           <IconButton
+            className={classNames.removeButton}
             disabled={disabled}
             aria-label={removeFileLabel}
             title={removeFileLabel}
