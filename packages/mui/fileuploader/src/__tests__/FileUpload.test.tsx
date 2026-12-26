@@ -267,6 +267,87 @@ describe('FileUpload (MUI v9)', () => {
     expect(screen.queryByText('contrat.pdf')).toBeNull()
   })
 
+  test('pose des classes stables sur chaque partie', () => {
+    const { container } = renderUploader({ defaultFiles: [pdf] })
+
+    const root = container.querySelector('.react-mui-fileuploader')
+
+    expect(root).not.toBeNull()
+    expect(root?.querySelector('.react-mui-fileuploader__header')).not.toBeNull()
+    expect(
+      root?.querySelector('.react-mui-fileuploader__dropzone')
+    ).not.toBeNull()
+    expect(
+      root?.querySelector('.react-mui-fileuploader__choose-button')
+    ).not.toBeNull()
+    expect(root?.querySelector('.react-mui-fileuploader__list')).not.toBeNull()
+    expect(root?.querySelector('.react-mui-fileuploader__item')).not.toBeNull()
+    expect(
+      root?.querySelector('.react-mui-fileuploader__file-name')
+    ).not.toBeNull()
+    expect(
+      root?.querySelector('.react-mui-fileuploader__file-size')
+    ).not.toBeNull()
+    expect(
+      root?.querySelector('.react-mui-fileuploader__remove-button')
+    ).not.toBeNull()
+    expect(
+      root?.querySelector('.react-mui-fileuploader__remove-all-button')
+    ).not.toBeNull()
+  })
+
+  test('ajoute les classes demandées sans retirer les classes stables', () => {
+    const { container } = renderUploader({
+      defaultFiles: [pdf],
+      classNames: {
+        root: 'ma-carte',
+        dropzone: 'ma-zone',
+        item: 'ma-piece',
+        fileName: 'mon-nom',
+        removeButton: 'mon-bouton'
+      }
+    })
+
+    const root = container.querySelector('.react-mui-fileuploader')
+
+    expect(root?.classList.contains('ma-carte')).toBe(true)
+    expect(
+      root
+        ?.querySelector('.react-mui-fileuploader__dropzone')
+        ?.classList.contains('ma-zone')
+    ).toBe(true)
+    expect(
+      root?.querySelector('.react-mui-fileuploader__item')?.classList.contains(
+        'ma-piece'
+      )
+    ).toBe(true)
+    expect(
+      root
+        ?.querySelector('.react-mui-fileuploader__file-name')
+        ?.classList.contains('mon-nom')
+    ).toBe(true)
+    expect(
+      root
+        ?.querySelector('.react-mui-fileuploader__remove-button')
+        ?.classList.contains('mon-bouton')
+    ).toBe(true)
+  })
+
+  test('transmet className, id et sx au conteneur', () => {
+    const { container } = renderUploader({
+      id: 'pieces',
+      className: 'ma-classe',
+      sx: { maxWidth: 420 }
+    })
+
+    const root = container.querySelector<HTMLElement>('#pieces')
+
+    expect(root).not.toBeNull()
+    expect(root?.classList.contains('react-mui-fileuploader')).toBe(true)
+    expect(root?.classList.contains('ma-classe')).toBe(true)
+    expect(window.getComputedStyle(root as HTMLElement).maxWidth).toBe('420px')
+  })
+
   test('conserve l’ordre des fichiers et retire selon l’index du contexte', async () => {
     let context: ContextProps | undefined
     const onFilesChange = mock((_files: ExtendedFileProps[]) => {})
