@@ -59,10 +59,10 @@ Every SVG property passes through too: `className`, `style`, `onClick`, `ref`.
 
 ## Two or three colors
 
-Set two variables on a container and every icon inside follows:
+Set two variables on a container and every icon inside follows. Keep your own class names under a prefix, here `ibd-`, so they cannot shadow a `.menu` or another class from Tailwind or a UI kit:
 
 ```css
-.menu {
+.ibd-menu {
   color: #0a1e26;
   --dj-2: #1c8fad;
   --dj-3: #e0355e;
