@@ -97,7 +97,7 @@
     "url": "git+https://github.com/rouftom/djotta-libs-oss.git",
     "directory": "packages/djotta/icons"
   },
-  "homepage": "https://brand.djotta.com",
+  "homepage": "https://icons.djotta.com",
   "bugs": {
     "url": "https://github.com/rouftom/djotta-libs-oss/issues"
   },
