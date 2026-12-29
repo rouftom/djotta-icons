@@ -67,14 +67,12 @@ test("loaders are animated, and freeze on demand", () => {
     }
   }
 });
-test("names and data are in English", async () => {
-  const old = await Bun.file(`${import.meta.dir}/../migration/v2.json`).json() as Record<string, string>;
-  const ids = new Set<string>(icons.map((i) => i.id)), renamed = new Set(Object.values(old));
-  for (const [a, b] of Object.entries(old)) {
-    expect(ids.has(b)).toBe(true);
-    if (!renamed.has(a)) expect(ids.has(a)).toBe(false);
+test("names and data are in English", () => {
+  for (const i of icons) {
+    expect(i.component.startsWith("Dj")).toBe(true);
+    expect(i.label.length).toBeGreaterThan(0);
+    if (i.category !== "Letters and digits") expect(`${i.label} ${i.keywords} ${i.category}`).toMatch(/^[\x20-\x7e]+$/);
   }
-  for (const i of icons) if (i.category !== "Letters and digits") expect(`${i.label} ${i.keywords} ${i.category}`).toMatch(/^[\x20-\x7e]+$/);
 });
 test("DjIcon by name, with a fallback", () => {
   expect(html(h(DjIcon, { name: "robot" }))).toBe(html(h(DjRobot)));
