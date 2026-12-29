@@ -1,7 +1,7 @@
 {
   "name": "@djotta/icons",
   "version": "1.4.0",
-  "description": "2181 original Djotta icons: Cameroon, African cultures, monuments, apps and interface. React, SVG and web component.",
+  "description": "Icons By Djotta: 2181 original icons of the Djotta ecosystem, born in Cameroon. React, SVG and web component.",
   "keywords": [
     "icons",
     "react",
@@ -97,7 +97,7 @@
     "url": "git+https://github.com/rouftom/djotta-libs-oss.git",
     "directory": "packages/djotta/icons"
   },
-  "homepage": "https://brand.djotta.com",
+  "homepage": "https://icons.djotta.com",
   "bugs": {
     "url": "https://github.com/rouftom/djotta-libs-oss/issues"
   },
