@@ -1,5 +1,11 @@
 # @djotta/icons
 
+## 2.1.0
+
+### Minor Changes
+
+- Two icons for delivery apps, asked for by the community: `water-jerrycan` (`DjWaterJerrycan`) and `motorcycle-parcels` (`DjMotorcycleParcels`).
+
 ## 2.0.1
 
 ### Patch Changes
