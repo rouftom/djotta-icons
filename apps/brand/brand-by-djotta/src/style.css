@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "@fontsource/poppins/latin-400.css";
+@import "@fontsource/poppins/latin-500.css";
+@import "@fontsource/poppins/latin-600.css";
+@import "@fontsource/poppins/latin-700.css";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme inline {
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-djotta: var(--djotta);
+}
+:root { --background: #ffffff; --surface: #ffffff; --sunken: #f1f4f5; --ink: #0a1a20; --muted: #55666e; --line: #dde4e7; --djotta: #17788f; color-scheme: light; }
+.dark { --background: #0a0e10; --surface: #10161a; --sunken: #182026; --ink: #eef4f6; --muted: #9babb3; --line: #26323a; --djotta: #3fb1cc; color-scheme: dark; }
+@layer base {
+  html, body, #root { height: 100%; }
+  body { margin: 0; background: var(--background); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--djotta); outline-offset: 1px; }
+  * { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+}
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+/* Scrollbar of the category menu: thin, rounded, in Djotta colors. Hidden when the menu is horizontal. */
+@utility scroll-pane {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+  @media (width >= 64rem) {
+    scrollbar-gutter: stable;
+    @supports not selector(::-webkit-scrollbar) { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--djotta) 45%, transparent) transparent; }
+    @supports selector(::-webkit-scrollbar) {
+      scrollbar-width: auto; scrollbar-color: auto;
+      &::-webkit-scrollbar { display: block; width: 10px; }
+      &::-webkit-scrollbar-track { margin-block: 8px; background: transparent; }
+      &::-webkit-scrollbar-thumb { min-height: 48px; border: 3px solid transparent; border-radius: 99px; background: color-mix(in srgb, var(--djotta) 38%, transparent) padding-box; }
+      &:hover::-webkit-scrollbar-thumb { background-color: color-mix(in srgb, var(--djotta) 65%, transparent); }
+      &::-webkit-scrollbar-thumb:hover, &::-webkit-scrollbar-thumb:active { border-width: 2px; background-color: var(--djotta); }
+    }
+  }
+}
+/* Tour progress bar. */
+.tour-time { appearance: none; height: 28px; background: transparent; cursor: pointer; }
+.tour-time::-webkit-slider-runnable-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, #ffc24d var(--p, 0%), rgb(255 255 255 / .22) var(--p, 0%)); }
+.tour-time::-moz-range-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, #ffc24d var(--p, 0%), rgb(255 255 255 / .22) var(--p, 0%)); }
+.tour-time::-webkit-slider-thumb { appearance: none; position: relative; z-index: 20; width: 14px; height: 14px; margin-top: -4px; border: 0; border-radius: 50%; background: #fff; }
+.tour-time::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
+.tour-time:focus-visible { outline: 2px solid #fff; outline-offset: 0; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

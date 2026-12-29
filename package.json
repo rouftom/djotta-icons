@@ -14,7 +14,9 @@
     "packages/mui/*",
     "packages/node/*",
     "packages/tailwind/*",
-    "apps/demo/*"
+    "apps/demo/*",
+    "packages/djotta/*",
+    "apps/brand/*"
   ],
   "scripts": {
     "build": "turbo run build",

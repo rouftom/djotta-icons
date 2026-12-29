@@ -1,0 +1,107 @@
+{
+  "name": "@djotta/icons",
+  "version": "1.4.0",
+  "description": "2181 original Djotta icons: Cameroon, African cultures, monuments, apps and interface. React, SVG and web component.",
+  "keywords": [
+    "icons",
+    "react",
+    "svg",
+    "africa",
+    "cameroon",
+    "djotta",
+    "web-component"
+  ],
+  "author": "Djotta <contact@djotta.com>",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/element.js",
+    "./dist/palettes.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icon.d.ts",
+      "default": "./dist/icons/*.js"
+    },
+    "./dynamic": {
+      "types": "./dist/dynamic.d.ts",
+      "default": "./dist/dynamic.js"
+    },
+    "./motion": {
+      "types": "./dist/motion.d.ts",
+      "default": "./dist/motion.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "default": "./dist/core.js"
+    },
+    "./data": {
+      "types": "./dist/data.d.ts",
+      "default": "./dist/data.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "default": "./dist/element.js"
+    },
+    "./palettes": {
+      "types": "./dist/palettes.d.ts",
+      "default": "./dist/palettes.js"
+    },
+    "./palettes.css": "./dist/palettes.css",
+    "./svg/*": "./dist/svg/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "test": "bun run build && bun test",
+    "lint": "eslint src scripts test",
+    "prepublishOnly": "bun run build && bun test"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "framer-motion": ">=11"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "framer-motion": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "framer-motion": "^12",
+    "react": "^19",
+    "react-dom": "^19",
+    "typescript": "^5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rouftom/djotta-libs-oss.git",
+    "directory": "packages/djotta/icons"
+  },
+  "homepage": "https://brand-by-djotta.workers.dev",
+  "bugs": {
+    "url": "https://github.com/rouftom/djotta-libs-oss/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -5,3 +5,6 @@ coverage
 bun.lock
 CHANGELOG.md
 apps/demo/*/public
+packages/djotta/icons/data
+packages/djotta/icons/dist
+apps/brand/*/dist

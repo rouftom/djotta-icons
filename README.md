@@ -1,13 +1,14 @@
 # djotta-libs-oss
 
-Open source React libraries monorepo: calendar, file upload, webcam and license
-key generation, in two product lines.
+Open source React libraries monorepo: icon library, calendar, file upload,
+webcam and license key generation, in three product lines.
 
 | Line                   | Packages                                                                          | Status                                                                                                                                                                         |
 | ---------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Tailwind** (primary) | `@rouftomb/core`, `@rouftomb/scheduler`, `@rouftomb/uploader`, `@rouftomb/webcam` | `core` (foundation + i18n), `scheduler` (model, layout, 5 views, toolbar, interaction), `uploader` (validation, dropzone, progress) and `webcam` (capture, recording, gallery) |
 | **MUI**                | `react-mui-scheduler@3.7.0`, `react-mui-fileuploader@1.3.0`, `react-mui-webcam`   | MUI v9 + React 19 (webcam is still a stub)                                                                                                                                     |
 | **Node**               | `license-keygen-next@1.0.0`                                                       | published                                                                                                                                                                      |
+| **Djotta**             | `@djotta/icons@1.4.0`                                                             | 2 181 original icons (Cameroon, African cultures, landmarks, apps, interface) as React, SVG and web component                                                                  |
 
 ## Layout
 
@@ -19,6 +20,8 @@ packages/
     webcam/             react-mui-webcam         stub, not published yet
   node/
     license-keygen-next/ license-keygen-next     1.0.0 = npm version
+  djotta/
+    icons/              @djotta/icons            1.4.0 · React, SVG, web component
   tailwind/
     core/               @rouftomb/core          0.3.0 · cn/tokens/hooks/dates - zero dependency
     scheduler/          @rouftomb/scheduler     0.5.1 · model, layout, 5 views, toolbar
@@ -31,6 +34,8 @@ apps/
     scheduler-tailwind/ Vite 8 + Tailwind v4 demo of @rouftomb/scheduler (dist)
     uploader-tailwind/  Vite 8 + Tailwind v4 demo of @rouftomb/uploader (dist)
     webcam-tailwind/    Vite 8 + Tailwind v4 demo of @rouftomb/webcam (dist)
+  brand/
+    brand-by-djotta/    Brand By Djotta site: icon browser, tour, guide
 ```
 
 The MUI demos live in the workspaces: they consume the packages through
@@ -95,6 +100,7 @@ declare their mirror repository. The package repositories also carry the `main`
 
 | Package                             | Repository                                            |
 | ----------------------------------- | ----------------------------------------------------- |
+| `packages/djotta/icons`             | <https://github.com/rouftom/djotta-icons>             |
 | `packages/mui/scheduler`            | <https://github.com/rouftom/react-mui-scheduler>      |
 | `packages/mui/fileuploader`         | <https://github.com/rouftom/react-mui-fileuploader>   |
 | `packages/node/license-keygen-next` | <https://github.com/rouftom/license-keygen-next>      |
