@@ -47,5 +47,5 @@ jobs:
           publish: bun run release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # npm trusted publishing (OIDC) : aucune authentification longue durée.
-          # Le dépôt étant privé, npm ne génère pas d'attestation de provenance.
+          # npm trusted publishing (OIDC): no long-lived token.
+          # The repository is private, so npm issues no provenance attestation.
