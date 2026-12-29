@@ -46,11 +46,12 @@ import the **built** package, to validate the styling contract (`@source` on
 
 ## Live demos
 
-The two scheduler demos are published on GitHub Pages, built from the npm
-packages:
+The scheduler demos and the icon showcase run as Cloudflare Workers, built from
+the npm packages:
 
-- MUI: <https://rouftom.github.io/react-mui-scheduler-demo/>
-- Tailwind: <https://rouftom.github.io/react-tailwind-scheduler-demo/>
+- MUI: <https://react-mui-scheduler-demo.muller-roufaou.workers.dev/>
+- Tailwind: <https://react-tailwind-scheduler-demo.muller-roufaou.workers.dev/>
+- Djotta icons: <https://brand-by-djotta.muller-roufaou.workers.dev/>
 
 ## Tooling
 
