@@ -4,7 +4,7 @@
 
 ### Minor Changes
 
-- Two icons for delivery apps, asked for by the community: `water-jerrycan` (`DjWaterJerrycan`) and `motorcycle-parcels` (`DjMotorcycleParcels`).
+- Eight icons for delivery apps, asked for by the community: `water-jerrycan` and seven loaded motorcycles (`motorcycle-parcels`, `motorcycle-parcels-stacked`, `motorcycle-parcels-two-tone`, `motorcycle-parcels-two-straps`, `motorcycle-box`, `motorcycle-box-strapped`, `motorcycle-bundle`).
 
 ## 2.0.1
 

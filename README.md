@@ -3,10 +3,10 @@
 Package: `@djotta/icons`
 
 <p align="center">
-  <img src="https://icons.djotta.com/assets/icons-by-djotta-banner.gif" alt="Icons By Djotta: 2,183 original icons born in Cameroon, for React and SVG" width="800">
+  <img src="https://icons.djotta.com/assets/icons-by-djotta-banner.gif" alt="Icons By Djotta: 2,189 original icons born in Cameroon, for React and SVG" width="800">
 </p>
 
-2,183 original Djotta icons: Cameroon, African monuments and cultures, food, animals, countries, apps and interface.
+2,189 original Djotta icons: Cameroon, African monuments and cultures, food, animals, countries, apps and interface.
 
 Showcase: <https://icons.djotta.com>
 
