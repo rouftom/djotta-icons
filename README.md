@@ -3,10 +3,10 @@
 Package: `@djotta/icons`
 
 <p align="center">
-  <img src="https://icons.djotta.com/assets/icons-by-djotta-banner.gif" alt="Icons By Djotta: 2181 original icons born in Cameroon, for React and SVG" width="800">
+  <img src="https://icons.djotta.com/assets/icons-by-djotta-banner.gif" alt="Icons By Djotta: 2,181 original icons born in Cameroon, for React and SVG" width="800">
 </p>
 
-2181 original Djotta icons: Cameroon, African monuments and cultures, food, animals, countries, apps and interface.
+2,181 original Djotta icons: Cameroon, African monuments and cultures, food, animals, countries, apps and interface.
 
 Showcase: <https://icons.djotta.com>
 
@@ -25,10 +25,10 @@ yarn add @djotta/icons
 31 loaders animate on their own, with no framer-motion and no CSS. They take the text color, like every other icon.
 
 ```jsx
-import { DjLoaderToile } from "@djotta/icons";
+import { DjLoaderWeb } from "@djotta/icons";
 
-<DjLoaderToile size={32} title="Loading" />
-<DjLoaderToile animated={false} /> {/* frozen */}
+<DjLoaderWeb size={32} title="Loading" />
+<DjLoaderWeb animated={false} /> {/* frozen */}
 ```
 
 When the device asks for less motion, the loader breathes gently instead of spinning. The `svg/loader-*.svg` files are animated too.
@@ -36,7 +36,7 @@ When the device asks for less motion, the loader breathes gently instead of spin
 ## React
 
 ```jsx
-import { DjRobot, DjChefferie, DjPaiementMobile } from '@djotta/icons'
+import { DjRobot, DjChiefdom, DjMobilePayment } from '@djotta/icons'
 
 ;<button className="text-sky-700">
   <DjRobot size={20} /> Chat
@@ -75,10 +75,11 @@ Or use a brand palette: `import "@djotta/icons/palettes.css"`, then `class="dj-s
 
 ```jsx
 import { LazyMotion, domAnimation } from 'framer-motion'
-import { DjAnime } from '@djotta/icons/motion'
+import { DjRobot } from '@djotta/icons'
+import { DjAnimated } from '@djotta/icons/motion'
 
 ;<LazyMotion features={domAnimation}>
-  <DjAnime icon={DjRobot} effect="trace" size={48} />
+  <DjAnimated icon={DjRobot} effect="trace" size={48} />
 </LazyMotion>
 ```
 
@@ -109,6 +110,10 @@ import { toSvg, colors, strokeScale, roundTo } from '@djotta/icons/core'
 import { exists } from '@djotta/icons/dynamic'
 import { palettes, paletteVars } from '@djotta/icons/palettes'
 ```
+
+## Coming from 1.x
+
+Version 2 gives every icon an English name. The table of old and new names and the script that renames a whole project are in [`migration/`](https://github.com/rouftom/djotta-libs-oss/tree/main/packages/djotta/icons/migration).
 
 ## License
 

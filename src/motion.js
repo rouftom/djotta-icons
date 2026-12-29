@@ -15,7 +15,7 @@ const EFFECTS = {
  * Animated icon using framer-motion. Place it under <LazyMotion features={domAnimation}> or in an app that uses `motion`.
  * Respects the device "reduce motion" setting.
  */
-export function DjAnime({ icon, effect = "trace", delay = 0, size = 24, color, secondary, accent, strokeWidth, absoluteStrokeWidth, title, ...rest }) {
+export function DjAnimated({ icon, effect = "trace", delay = 0, size = 24, color, secondary, accent, strokeWidth, absoluteStrokeWidth, title, ...rest }) {
   const calm = useReducedMotion();
   const c = colors({ color, secondary, accent });
   const k = strokeScale({ size, strokeWidth, absoluteStrokeWidth });

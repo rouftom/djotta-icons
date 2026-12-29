@@ -12,7 +12,7 @@ export const Animated = /* @__PURE__ */ forwardRef(({ node, animated = true, ...
   const breathe = animated && calm ? createElement("animate", { key: "breathe", attributeName: "opacity", values: "1;.45;1", dur: "2.4s", repeatCount: "indefinite" }) : null;
   return render(node, { ...props, animated: animated && !calm, children: breathe ? [breathe, props.children] : props.children }, ref);
 });
-Animated.displayName = "DjAnime";
+Animated.displayName = "DjAnimated";
 
 /** Creates a React loader from an animated node. */
 export function createDjottaLoader(name, node) {

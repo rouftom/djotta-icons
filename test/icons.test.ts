@@ -1,10 +1,10 @@
 import { expect, test } from "bun:test";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as html } from "react-dom/server";
-import { DjLoaderAnneau, DjRobot, DjNdop } from "../dist/index.js";
-import DjMasque from "../dist/icons/masque.js";
+import { DjLoaderRing, DjRobot, DjNdop } from "../dist/index.js";
+import DjMask from "../dist/icons/mask.js";
 import { DjIcon } from "../dist/dynamic.js";
-import { DjAnime } from "../dist/motion.js";
+import { DjAnimated } from "../dist/motion.js";
 import { icons, nodes } from "../dist/data.js";
 import { toSvg } from "../dist/core.js";
 import * as lib from "../dist/index.js";
@@ -45,16 +45,16 @@ test("size, color, accent, strokeWidth, className and title", () => {
 });
 test("absolute stroke width: same on-screen stroke at 48 px", () => {
   const e = (s: string) => Number(s.match(/stroke-width="([\d.]+)"/)![1]);
-  const a = html(h(DjMasque, { size: 24 })), b = html(h(DjMasque, { size: 48, absoluteStrokeWidth: true }));
+  const a = html(h(DjMask, { size: 24 })), b = html(h(DjMask, { size: 48, absoluteStrokeWidth: true }));
   expect(e(b)).toBeCloseTo(e(a) / 2, 1);
 });
 test("loaders are animated, and freeze on demand", () => {
-  const s = html(h(DjLoaderAnneau, { size: 32 }));
+  const s = html(h(DjLoaderRing, { size: 32 }));
   expect(s).toContain("<animateTransform");
   expect(s).toContain('repeatCount="indefinite"');
   expect(s).toContain("currentColor");
-  expect(html(h(DjIcon, { name: "loader-anneau", size: 32 }))).toBe(s);
-  expect(html(h(DjLoaderAnneau, { animated: false }))).not.toContain("<animate");
+  expect(html(h(DjIcon, { name: "loader-ring", size: 32 }))).toBe(s);
+  expect(html(h(DjLoaderRing, { animated: false }))).not.toContain("<animate");
   for (const i of icons.filter((x) => x.category === "Loaders")) {
     const svg = toSvg(nodes[i.id]);
     expect(svg).toMatch(/<animate/);
@@ -67,12 +67,21 @@ test("loaders are animated, and freeze on demand", () => {
     }
   }
 });
+test("names and data are in English", async () => {
+  const old = await Bun.file(`${import.meta.dir}/../migration/v2.json`).json() as Record<string, string>;
+  const ids = new Set<string>(icons.map((i) => i.id)), renamed = new Set(Object.values(old));
+  for (const [a, b] of Object.entries(old)) {
+    expect(ids.has(b)).toBe(true);
+    if (!renamed.has(a)) expect(ids.has(a)).toBe(false);
+  }
+  for (const i of icons) if (i.category !== "Letters and digits") expect(`${i.label} ${i.keywords} ${i.category}`).toMatch(/^[\x20-\x7e]+$/);
+});
 test("DjIcon by name, with a fallback", () => {
   expect(html(h(DjIcon, { name: "robot" }))).toBe(html(h(DjRobot)));
   expect(html(h(DjIcon, { name: "unknown", fallback: "?" }))).toBe("?");
 });
-test("DjAnime renders the icon, toSvg escapes the title", () => {
-  expect(html(h(DjAnime, { icon: DjRobot }))).toContain("<svg");
+test("DjAnimated renders the icon, toSvg escapes the title", () => {
+  expect(html(h(DjAnimated, { icon: DjRobot }))).toContain("<svg");
   expect(toSvg(nodes.robot, { title: '"<b>' })).toContain("&quot;&lt;b&gt;");
 });
 test("importing a single icon does not bundle the others", async () => {
@@ -80,6 +89,6 @@ test("importing a single icon does not bundle the others", async () => {
   await Bun.write(f, `export { DjRobot } from "../dist/index.js";`);
   const r = await Bun.build({ entrypoints: [f], minify: true, external: ["react"] });
   await Bun.file(f).delete();
-  const ko = (await r.outputs[0].text()).length / 1024;
-  expect(ko).toBeLessThan(4);
+  const kb = (await r.outputs[0].text()).length / 1024;
+  expect(kb).toBeLessThan(4);
 });
