@@ -1,5 +1,11 @@
 # @djotta/icons
 
+## 2.0.1
+
+### Patch Changes
+
+- 814c927: The README documents the current English API only.
+
 ## 2.0.0
 
 ### Major Changes
