@@ -2,6 +2,8 @@
 
 2181 original Djotta icons: Cameroon, African monuments and cultures, food, animals, countries, apps and interface.
 
+Showcase: <https://brand-by-djotta.muller-roufaou.workers.dev>
+
 ## Install
 
 ```sh
