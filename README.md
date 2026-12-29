@@ -111,10 +111,6 @@ import { exists } from '@djotta/icons/dynamic'
 import { palettes, paletteVars } from '@djotta/icons/palettes'
 ```
 
-## Coming from 1.x
-
-Version 2 gives every icon an English name. The table of old and new names and the script that renames a whole project are in [`migration/`](https://github.com/rouftom/djotta-libs-oss/tree/main/packages/djotta/icons/migration).
-
 ## License
 
 MIT. The code and the drawings are free to use, modify and redistribute.
