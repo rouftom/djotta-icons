@@ -21,6 +21,7 @@ ONLY="${ONLY:-}"
 
 # paquet:remote (les remotes sont déclarés dans .git/config)
 MIRRORS=(
+  "packages/djotta/icons:icons"
   "packages/mui/scheduler:scheduler"
   "packages/mui/fileuploader:fileuploader"
   "packages/node/license-keygen-next:license-keygen"

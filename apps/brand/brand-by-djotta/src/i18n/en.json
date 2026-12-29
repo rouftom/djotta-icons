@@ -1,0 +1,196 @@
+{
+  "pages": {
+    "label": "Pages",
+    "icons": "Icons",
+    "apps": "Apps",
+    "guide": "Guide"
+  },
+  "search": {
+    "placeholder": "Search",
+    "aria": "Search for an icon",
+    "clear": "Clear"
+  },
+  "language": {
+    "label": "Language",
+    "switch": "Passer en français"
+  },
+  "theme": {
+    "label": "Theme",
+    "auto": "Automatic theme",
+    "light": "Light theme",
+    "dark": "Dark theme",
+    "toLight": "Switch to light",
+    "toDark": "Switch to dark",
+    "lightShort": "Light",
+    "darkShort": "Dark"
+  },
+  "intro": {
+    "title": "Icons of the Djotta ecosystem",
+    "text": "{{n}} original icons, inspired by Cameroon and Africa. They take on the color of the app that hosts them."
+  },
+  "icons": {
+    "categories": "Categories",
+    "all": "All",
+    "colors": "Colors",
+    "host": "App color",
+    "hostDefault": "App text color (default)",
+    "appText": "App text",
+    "size": "Size",
+    "stroke": "Stroke",
+    "variants": "Variants",
+    "reset": "Reset settings",
+    "zip": "{{n}} as zip",
+    "empty": "Nothing for “{{q}}”. Try a shorter word.",
+    "emptyIn": "Nothing for “{{q}}” in {{category}}. Try a shorter word.",
+    "everywhere": "Search everywhere",
+    "details": "Icon details"
+  },
+  "groups": {
+    "cameroon": "Cameroon and cultures",
+    "africa": "Africa",
+    "apps": "Apps",
+    "interface": "Interface"
+  },
+  "categories": {
+    "Cameroun": "Cameroon",
+    "Culture": "Culture",
+    "Motifs tissés": "Woven patterns",
+    "Instruments": "Instruments",
+    "Cuisine": "Food",
+    "Personnes": "People",
+    "Régions du Cameroun": "Regions of Cameroon",
+    "Monuments": "Landmarks",
+    "Pays d’Afrique": "African countries",
+    "Animaux": "Animals",
+    "Nature": "Nature",
+    "Météo": "Weather",
+    "Monnaies": "Currencies",
+    "Djotta": "Djotta",
+    "Communication": "Communication",
+    "Commerce": "Commerce",
+    "Transport": "Transport",
+    "Santé": "Health",
+    "École et sciences": "School and science",
+    "Bureau": "Office",
+    "Médias": "Media",
+    "Appareils": "Devices",
+    "Code et IA": "Code and AI",
+    "Sécurité": "Security",
+    "Maison": "Home",
+    "Sport et jeux": "Sports and games",
+    "Interface": "Interface",
+    "Loaders": "Loaders",
+    "Actions": "Actions",
+    "Flèches": "Arrows",
+    "Mise en page": "Layout",
+    "États": "States",
+    "Lettres et chiffres": "Letters and digits",
+    "Formes": "Shapes",
+    "Visages": "Faces"
+  },
+  "details": {
+    "close": "Close details",
+    "replay": "Replay animation",
+    "animation": "Animation",
+    "family": "Same family",
+    "category": "In the same category",
+    "loader": "This icon animates by itself, in React and in the SVG file."
+  },
+  "effects": {
+    "trace": "Draw",
+    "appear": "Appear",
+    "bounce": "Bounce",
+    "beat": "Pulse",
+    "spin": "Spin"
+  },
+  "code": {
+    "copy": "Copy code"
+  },
+  "toast": {
+    "nameCopied": "Name copied",
+    "saved": "{{name}} saved",
+    "cancelled": "Download canceled",
+    "unavailable": "Download unavailable here, use Copy"
+  },
+  "appsPage": {
+    "title": "The icons in your apps",
+    "text": "Tap the tabs. Each app sets its text color and the icons follow. Sample content.",
+    "theme": "App theme",
+    "tabs": "{{name}} tabs"
+  },
+  "guide": {
+    "title": "Install and use the library",
+    "text": "The package is called <c>@djotta/icons</c>. You only load the icons you import: the rest adds nothing to your app.",
+    "install": "Install",
+    "installText": "The package is published on npm. Install it with the package manager of your choice.",
+    "packageManager": "Package manager",
+    "published": "From npm",
+    "color": "Color comes from your app",
+    "colorText": "By default, each icon takes the color of the text around it. Change the button color and the icon follows.",
+    "colorTry": "Try the swatches: no color prop is passed to the icons.",
+    "colors": "Colors {{n}}",
+    "chat": "Chat",
+    "add": "Add",
+    "send": "Send",
+    "delete": "Delete",
+    "trio": "Two or three colors, if you like",
+    "trioText": "Set <c>--dj-2</c> (details) and <c>--dj-3</c> (accent) on a container. The palettes of the six brands come as CSS.",
+    "animate": "Animate with framer-motion",
+    "animateText": "Five effects: trace, appear, bounce, beat, spin. They stop when the device asks for reduced motion.",
+    "noReact": "Without React",
+    "noReactText": "A web component for simple pages, and one SVG file per icon for everything else.",
+    "rules": "Drawing rules",
+    "rulesText": "To add an icon without breaking the set.",
+    "items": [
+      "24 grid, margin of 1",
+      "Main stroke of 2, details at 1.5",
+      "Rounded ends and corners",
+      "Three roles: stroke, detail, accent",
+      "One accent per icon",
+      "Readable at 20 px, or simplify"
+    ],
+    "loaders": "Animated loaders",
+    "loadersText": "Any icon from the Loaders category moves on its own, with no framer-motion and no CSS. It takes the text color and calms down when the device asks for reduced motion. <c>animated={false}</c> freezes it.",
+    "loading": "Loading"
+  },
+  "tour": {
+    "name": "The icon tour, with music",
+    "launch": "Play the tour with music",
+    "description": "Animation: the library’s icons move to the Djotta jingle.",
+    "play": "Play",
+    "pause": "Pause",
+    "progress": "Tour progress",
+    "mute": "Mute",
+    "sound": "Unmute",
+    "close": "Close the tour",
+    "explore": "Explore",
+    "replay": "Replay",
+    "icons": "icons",
+    "cart": "Add to cart",
+    "subtitle": "{{n}} original icons",
+    "sizes": {
+      "label": "Tour size",
+      "s": "Mini, in the corner",
+      "m": "Medium",
+      "l": "Large",
+      "full": "Full frame",
+      "next": "Change size",
+      "free": "Drag to set the size"
+    },
+    "captions": {
+      "stroke": "It starts with a line.",
+      "detail": "Then a detail.",
+      "accent": "And an accent.",
+      "title": "Djotta Icons",
+      "cameroon": "Cameroon, icon by icon.",
+      "africa": "Africa, landmark by landmark.",
+      "people": "Faces and trades.",
+      "color": "The color comes from your app.",
+      "size": "Set the size.",
+      "strokeWidth": "Set the stroke.",
+      "three": "Or use three colors.",
+      "ai": "All you need for code and AI.",
+      "beat": "And they’ve got rhythm."
+    }
+  }
+}

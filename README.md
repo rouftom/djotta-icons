@@ -1,13 +1,14 @@
 # djotta-libs-oss
 
-Open source React libraries monorepo: calendar, file upload, webcam and license
-key generation, in two product lines.
+Open source React libraries monorepo: icon library, calendar, file upload,
+webcam and license key generation, in three product lines.
 
 | Line                   | Packages                                                                          | Status                                                                                                                                                                         |
 | ---------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Tailwind** (primary) | `@rouftomb/core`, `@rouftomb/scheduler`, `@rouftomb/uploader`, `@rouftomb/webcam` | `core` (foundation + i18n), `scheduler` (model, layout, 5 views, toolbar, interaction), `uploader` (validation, dropzone, progress) and `webcam` (capture, recording, gallery) |
 | **MUI**                | `react-mui-scheduler@3.7.0`, `react-mui-fileuploader@1.3.0`, `react-mui-webcam`   | MUI v9 + React 19 (webcam is still a stub)                                                                                                                                     |
 | **Node**               | `license-keygen-next@1.0.0`                                                       | published                                                                                                                                                                      |
+| **Djotta**             | `@djotta/icons@1.4.0`                                                             | 2 181 original icons (Cameroon, African cultures, landmarks, apps, interface) as React, SVG and web component                                                                  |
 
 ## Layout
 
@@ -19,6 +20,8 @@ packages/
     webcam/             react-mui-webcam         stub, not published yet
   node/
     license-keygen-next/ license-keygen-next     1.0.0 = npm version
+  djotta/
+    icons/              @djotta/icons            1.4.0 · React, SVG, web component
   tailwind/
     core/               @rouftomb/core          0.3.0 · cn/tokens/hooks/dates - zero dependency
     scheduler/          @rouftomb/scheduler     0.5.1 · model, layout, 5 views, toolbar
@@ -31,6 +34,8 @@ apps/
     scheduler-tailwind/ Vite 8 + Tailwind v4 demo of @rouftomb/scheduler (dist)
     uploader-tailwind/  Vite 8 + Tailwind v4 demo of @rouftomb/uploader (dist)
     webcam-tailwind/    Vite 8 + Tailwind v4 demo of @rouftomb/webcam (dist)
+  brand/
+    brand-by-djotta/    Brand By Djotta site: icon browser, tour, guide
 ```
 
 The MUI demos live in the workspaces: they consume the packages through
@@ -41,11 +46,12 @@ import the **built** package, to validate the styling contract (`@source` on
 
 ## Live demos
 
-The two scheduler demos are published on GitHub Pages, built from the npm
-packages:
+The scheduler demos and the icon showcase run as Cloudflare Workers, built from
+the npm packages:
 
-- MUI: <https://rouftom.github.io/react-mui-scheduler-demo/>
-- Tailwind: <https://rouftom.github.io/react-tailwind-scheduler-demo/>
+- MUI: <https://react-mui-scheduler-demo.muller-roufaou.workers.dev/>
+- Tailwind: <https://react-tailwind-scheduler-demo.muller-roufaou.workers.dev/>
+- Djotta icons: <https://brand-by-djotta.muller-roufaou.workers.dev/>
 
 ## Tooling
 
@@ -88,13 +94,14 @@ The monorepo is the source of truth (`origin` →
 <https://github.com/rouftom/djotta-libs-oss>, still **private**); each package
 has its own dedicated mirror repository (issues, stars), kept in sync by
 `scripts/mirror-packages.sh` on a `monorepo` branch after each release.
-`license-keygen-next` declares the monorepo as its npm `repository` so npm
-trusted publishing (OIDC) can authenticate the release; the other packages still
-declare their mirror repository. The package repositories also carry the `main`
+`@djotta/icons` and `license-keygen-next` declare the monorepo as their npm
+`repository` so npm trusted publishing (OIDC) can authenticate the release; the
+other packages still declare their mirror repository. The package repositories also carry the `main`
 (default), `dev` and `test` branches. All packages are published on npm:
 
 | Package                             | Repository                                            |
 | ----------------------------------- | ----------------------------------------------------- |
+| `packages/djotta/icons`             | <https://github.com/rouftom/djotta-icons>             |
 | `packages/mui/scheduler`            | <https://github.com/rouftom/react-mui-scheduler>      |
 | `packages/mui/fileuploader`         | <https://github.com/rouftom/react-mui-fileuploader>   |
 | `packages/node/license-keygen-next` | <https://github.com/rouftom/license-keygen-next>      |

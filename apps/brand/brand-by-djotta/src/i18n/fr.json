@@ -1,0 +1,196 @@
+{
+  "pages": {
+    "label": "Pages",
+    "icons": "Icônes",
+    "apps": "Applis",
+    "guide": "Guide"
+  },
+  "search": {
+    "placeholder": "Chercher",
+    "aria": "Chercher une icône",
+    "clear": "Effacer"
+  },
+  "language": {
+    "label": "Langue",
+    "switch": "Switch to English"
+  },
+  "theme": {
+    "label": "Thème",
+    "auto": "Thème automatique",
+    "light": "Thème clair",
+    "dark": "Thème sombre",
+    "toLight": "Passer en clair",
+    "toDark": "Passer en sombre",
+    "lightShort": "Clair",
+    "darkShort": "Sombre"
+  },
+  "intro": {
+    "title": "Les icônes de l’écosystème Djotta",
+    "text": "{{n}} icônes originales, inspirées du Cameroun et de l’Afrique. Elles prennent la couleur de l’app qui les accueille."
+  },
+  "icons": {
+    "categories": "Catégories",
+    "all": "Toutes",
+    "colors": "Couleurs",
+    "host": "Couleur de l’app",
+    "hostDefault": "Couleur du texte de l’app (par défaut)",
+    "appText": "Texte de l’app",
+    "size": "Taille",
+    "stroke": "Trait",
+    "variants": "Déclinaisons",
+    "reset": "Réglages d’origine",
+    "zip": "{{n}} en zip",
+    "empty": "Rien pour « {{q}} ». Essayez un mot plus court.",
+    "emptyIn": "Rien pour « {{q}} » dans {{category}}. Essayez un mot plus court.",
+    "everywhere": "Chercher partout",
+    "details": "Fiche de l’icône"
+  },
+  "groups": {
+    "cameroon": "Cameroun et cultures",
+    "africa": "Afrique",
+    "apps": "Applis",
+    "interface": "Interface"
+  },
+  "categories": {
+    "Cameroun": "Cameroun",
+    "Culture": "Culture",
+    "Motifs tissés": "Motifs tissés",
+    "Instruments": "Instruments",
+    "Cuisine": "Cuisine",
+    "Personnes": "Personnes",
+    "Régions du Cameroun": "Régions du Cameroun",
+    "Monuments": "Monuments",
+    "Pays d’Afrique": "Pays d’Afrique",
+    "Animaux": "Animaux",
+    "Nature": "Nature",
+    "Météo": "Météo",
+    "Monnaies": "Monnaies",
+    "Djotta": "Djotta",
+    "Communication": "Communication",
+    "Commerce": "Commerce",
+    "Transport": "Transport",
+    "Santé": "Santé",
+    "École et sciences": "École et sciences",
+    "Bureau": "Bureau",
+    "Médias": "Médias",
+    "Appareils": "Appareils",
+    "Code et IA": "Code et IA",
+    "Sécurité": "Sécurité",
+    "Maison": "Maison",
+    "Sport et jeux": "Sport et jeux",
+    "Interface": "Interface",
+    "Loaders": "Loaders",
+    "Actions": "Actions",
+    "Flèches": "Flèches",
+    "Mise en page": "Mise en page",
+    "États": "États",
+    "Lettres et chiffres": "Lettres et chiffres",
+    "Formes": "Formes",
+    "Visages": "Visages"
+  },
+  "details": {
+    "close": "Fermer la fiche",
+    "replay": "Rejouer l’animation",
+    "animation": "Animation",
+    "family": "Même famille",
+    "category": "Dans la même catégorie",
+    "loader": "Cette icône s’anime toute seule, dans React comme dans le fichier SVG."
+  },
+  "effects": {
+    "trace": "Tracer",
+    "appear": "Apparaître",
+    "bounce": "Rebond",
+    "beat": "Battre",
+    "spin": "Tourner"
+  },
+  "code": {
+    "copy": "Copier le code"
+  },
+  "toast": {
+    "nameCopied": "Nom copié",
+    "saved": "{{name}} enregistré",
+    "cancelled": "Téléchargement annulé",
+    "unavailable": "Téléchargement indisponible ici, utilisez Copier"
+  },
+  "appsPage": {
+    "title": "Les icônes dans vos applis",
+    "text": "Touchez les onglets. Chaque appli donne sa couleur de texte, les icônes suivent. Contenus d’exemple.",
+    "theme": "Thème des applis",
+    "tabs": "Onglets {{name}}"
+  },
+  "guide": {
+    "title": "Installer et utiliser la librairie",
+    "text": "Le paquet s’appelle <c>@djotta/icons</c>. Une icône importée, c’est une icône chargée : le reste ne pèse rien dans votre app.",
+    "install": "Installer",
+    "installText": "Le paquet est publié sur npm. Installez-le avec le gestionnaire de votre choix.",
+    "packageManager": "Gestionnaire de paquets",
+    "published": "Depuis npm",
+    "color": "La couleur vient de votre app",
+    "colorText": "Par défaut, chaque icône prend la couleur du texte qui l’entoure. Changez la couleur du bouton, l’icône suit.",
+    "colorTry": "Essayez les pastilles : aucune propriété de couleur n’est passée aux icônes.",
+    "colors": "Couleurs {{n}}",
+    "chat": "Discuter",
+    "add": "Ajouter",
+    "send": "Envoyer",
+    "delete": "Supprimer",
+    "trio": "Deux ou trois couleurs, si vous voulez",
+    "trioText": "Posez <c>--dj-2</c> (détails) et <c>--dj-3</c> (accent) sur un conteneur. Les palettes des six marques sont fournies en CSS.",
+    "animate": "Animer avec framer-motion",
+    "animateText": "Cinq effets : tracer, apparaître, rebond, battre, tourner. Ils s’arrêtent si l’appareil demande moins d’animations.",
+    "noReact": "Sans React",
+    "noReactText": "Un composant web pour les pages simples, et un fichier SVG par icône pour le reste.",
+    "rules": "Règles de dessin",
+    "rulesText": "Pour ajouter une icône sans casser la série.",
+    "items": [
+      "Grille de 24, marge de 1",
+      "Trait principal de 2, détails de 1,5",
+      "Bouts et angles arrondis",
+      "Trois rôles : trait, détail, accent",
+      "Un seul accent par icône",
+      "Lisible à 20 px, sinon simplifier"
+    ],
+    "loaders": "Loaders animés",
+    "loadersText": "Une icône de la catégorie Loaders bouge toute seule, sans framer-motion ni CSS. Elle prend la couleur du texte et se calme si l’appareil demande moins d’animations. <c>animated={false}</c> la fige.",
+    "loading": "Chargement"
+  },
+  "tour": {
+    "name": "Le tour des icônes en musique",
+    "launch": "Lancer le tour en musique",
+    "description": "Animation : les icônes de la librairie défilent sur le jingle Djotta.",
+    "play": "Lire",
+    "pause": "Pause",
+    "progress": "Avancement du tour",
+    "mute": "Couper le son",
+    "sound": "Remettre le son",
+    "close": "Fermer le tour",
+    "explore": "Explorer",
+    "replay": "Rejouer",
+    "icons": "icônes",
+    "cart": "Ajouter au panier",
+    "subtitle": "{{n}} icônes originales",
+    "sizes": {
+      "label": "Taille du tour",
+      "s": "Mini, dans le coin",
+      "m": "Moyenne",
+      "l": "Grande",
+      "full": "Plein cadre",
+      "next": "Changer de taille",
+      "free": "Tirer pour régler la taille"
+    },
+    "captions": {
+      "stroke": "Tout part d’un trait.",
+      "detail": "Puis un détail.",
+      "accent": "Et un accent.",
+      "title": "Djotta Icons",
+      "cameroon": "Le Cameroun, icône par icône.",
+      "africa": "L’Afrique, monument par monument.",
+      "people": "Des visages et des métiers.",
+      "color": "La couleur vient de votre app.",
+      "size": "Réglez la taille.",
+      "strokeWidth": "Réglez le trait.",
+      "three": "Ou posez trois couleurs.",
+      "ai": "Tout pour le code et l’IA.",
+      "beat": "Et elles ont du rythme."
+    }
+  }
+}

@@ -7,5 +7,5 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["demo-*", "@rouftom/demo-*"]
+  "ignore": ["demo-*", "@rouftom/demo-*", "@rouftom/brand-by-djotta"]
 }
