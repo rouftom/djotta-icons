@@ -1,8 +1,12 @@
 # @djotta/icons
 
+<p align="center">
+  <img src="https://brand.djotta.com/assets/djotta-icons-banner.gif" alt="Djotta Icons: 2181 original icons born in Cameroon, for React and SVG" width="800">
+</p>
+
 2181 original Djotta icons: Cameroon, African monuments and cultures, food, animals, countries, apps and interface.
 
-Showcase: <https://brand-by-djotta.muller-roufaou.workers.dev>
+Showcase: <https://brand.djotta.com>
 
 ## Install
 
